@@ -36,6 +36,66 @@ runWhenReady(function fixHeadingTags() {
     });
 });
 
+// --- Intro video modal ---
+// [data-modal-trigger="modal-intro"] opens .intro_modal_wrap. The YouTube src is
+// only set while open, so closing stops playback and nothing plays in the background.
+runWhenReady(function initIntroModal() {
+    const modal = document.querySelector(".intro_modal_wrap");
+    const triggers = document.querySelectorAll('[data-modal-trigger="modal-intro"]');
+    if (!modal || !triggers.length) return;
+    const iframe = modal.querySelector("iframe");
+    const src = iframe && (iframe.dataset.src || iframe.src);
+    if (iframe) iframe.removeAttribute("src");
+    const content = modal.querySelector(".intro_modal_content");
+    const closeBtn = modal.querySelector(".intro_modal_close button");
+    const animate = typeof gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Intro video");
+    let opener = null;
+
+    function open(trigger) {
+        opener = trigger;
+        if (iframe && src) iframe.src = src + (src.includes("?") ? "&" : "?") + "autoplay=1&rel=0";
+        modal.style.display = "flex";
+        document.documentElement.style.overflow = "hidden";
+        if (window.lenis) window.lenis.stop();
+        if (animate) {
+            gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" });
+            gsap.fromTo(content, { y: 24, scale: 0.97 }, { y: 0, scale: 1, duration: 0.5, ease: "power3.out" });
+        }
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+        const done = () => {
+            modal.style.display = "";
+            if (iframe) iframe.removeAttribute("src");
+            document.documentElement.style.overflow = "";
+            if (window.lenis) window.lenis.start();
+            if (opener) opener.focus();
+        };
+        if (animate) gsap.to(modal, { opacity: 0, duration: 0.25, ease: "power2.in", onComplete: done });
+        else done();
+    }
+
+    const isOpen = () => modal.style.display === "flex";
+    triggers.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); open(t); }));
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (!content.contains(e.target) && !e.target.closest(".intro_modal_close")) close(); });
+    document.addEventListener("keydown", (e) => {
+        if (!isOpen()) return;
+        if (e.key === "Escape") close();
+        // ponytail: two focusable things (iframe, close), so Tab just bounces between them.
+        if (e.key === "Tab" && closeBtn) {
+            const els = [iframe, closeBtn].filter(Boolean);
+            const i = els.indexOf(document.activeElement);
+            e.preventDefault();
+            els[(i + (e.shiftKey ? els.length - 1 : 1)) % els.length].focus();
+        }
+    });
+});
+
 // --- Review card order ---
 // The review list is laid out with CSS columns, which fill top to bottom, so
 // CMS order 1-2-3 runs down the first column. Deal the visible cards into one
