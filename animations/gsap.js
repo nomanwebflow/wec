@@ -224,7 +224,7 @@ runWhenReady(function initContentToc() {
 
     // Blog posts: the Designer ships one placeholder link. Build the list from
     // the article's H2s, cloning that link so the Designer styling carries over.
-    const article = toc.classList.contains("is-blog") && document.querySelector(".blog_content_text");
+    const article = toc.classList.contains("is-blog") && document.querySelector(".blog_content_text, .blog_content_wrap .content_text");
     if (article) {
         const template = toc.querySelector(".content_toc_list_wrap > li");
         const headings = [...article.querySelectorAll("h2")].filter((h) => h.textContent.trim());
@@ -3033,9 +3033,9 @@ runWhenReady(() => {
     deferredInits.push(function initStrayHeadings() {
         document.querySelectorAll(".page_main .u-heading, .page_main h2").forEach((el) => {
             const h = el.matches("h1, h2, h3, p") ? el : el.querySelector("h1, h2, h3, p") || el;
-            // Callout titles ride in with their box, and article body headings
-            // (blog rich text) read better static; splitting either is noise.
-            if (h.tagName === "H1" || h.dataset.split || h.closest("[data-split], .card_quote_wrap, .blog_content_text")) return;
+            // Callout titles ride in with their box, and everything in the blog
+            // post body stays static (only the blog header animates).
+            if (h.tagName === "H1" || h.dataset.split || h.closest("[data-split], .card_quote_wrap, .blog_content_text, .blog_content_wrap")) return;
             const words = splitHeadingIntoWords({ querySelector: () => h }, "");
             if (!words.length) return;
             const tl = gsap.timeline({ paused: true });
