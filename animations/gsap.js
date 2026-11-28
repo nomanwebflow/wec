@@ -2877,6 +2877,16 @@ runWhenReady(() => {
         );
     })();
 
+    // --- Resources slider dots: keep the 8px dot, give it a 24px tap area ---
+    // ponytail: CSS injected here because Webflow styles can't set ::after.
+    if (document.querySelector(".resources_slider_dots")) {
+        const s = document.createElement("style");
+        s.textContent =
+            ".resources_slider_dot{position:relative}" +
+            ".resources_slider_dot::after{content:'';position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%)}";
+        document.head.appendChild(s);
+    }
+
     // --- Resources hero: eyebrow -> headline -> copy + author -> featured card -> slider controls ---
     (function initResourcesHero() {
         document.querySelectorAll('[data-animation-trigger="resources-hero"]').forEach((sectionRoot) => {
