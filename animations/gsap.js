@@ -614,11 +614,13 @@ runWhenReady(() => {
 
     // Inject word-mask rules once instead of writing inline style.cssText on
     // hundreds of span elements per page.
+    // vertical-align: bottom, not top: headings carry text-box: cap alphabetic,
+    // and Safari trims the first line box so top-aligned masks pull line 2 up.
     if (!document.getElementById("gsap-word-mask-styles")) {
         const maskStyle = document.createElement("style");
         maskStyle.id = "gsap-word-mask-styles";
         maskStyle.textContent =
-            ".word-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:0.15em;margin-bottom:-0.15em}.word-inner{display:inline-block}";
+            ".word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:0.15em;margin-bottom:-0.15em}.word-inner{display:inline-block}";
         document.head.appendChild(maskStyle);
     }
 
