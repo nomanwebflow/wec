@@ -2947,6 +2947,30 @@ runWhenReady(() => {
         document.head.appendChild(s);
     }
 
+    // --- Blog post header: crumbs -> headline -> dek -> meta -> photo. The post body stays static. ---
+    (function initBlogHeader() {
+        document.querySelectorAll(".blog_header_wrap").forEach((sectionRoot) => {
+            const top = sectionRoot.querySelector(".blog_header_top");
+            if (!top) return;
+            const crumbs = top.querySelectorAll(".blog_header_crums_wrap");
+            const words = splitHeadingIntoWords(top, ".blog_header_title");
+            const dek = top.querySelector(".blog_header_text");
+            const meta = top.querySelector(".blog_header_meta");
+            const visual = sectionRoot.querySelector(".blog_header_visual");
+            const caption = sectionRoot.querySelector(".blog_header_caption");
+
+            const tl = gsap.timeline({ paused: true });
+            rise(tl, crumbs, 0, { y: 10, duration: 0.45, stagger: 0.06 });
+            riseWords(tl, words, 0.1);
+            rise(tl, dek, 0.45, { ease: "power1.out" });
+            rise(tl, meta, 0.6, { y: 10, duration: 0.5 });
+            rise(tl, visual, 0.65, { y: 32, duration: 1, ease: "power3.out" });
+            rise(tl, caption, 0.95, { y: 8, duration: 0.45 });
+
+            revealSectionOnScroll(sectionRoot, tl, "top 100%");
+        });
+    })();
+
     // --- Resources hero: eyebrow -> headline -> copy + author -> featured card -> slider controls ---
     (function initResourcesHero() {
         document.querySelectorAll('[data-animation-trigger="resources-hero"]').forEach((sectionRoot) => {
