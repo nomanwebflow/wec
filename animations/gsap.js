@@ -295,6 +295,7 @@ runWhenReady(function initContentToc() {
   .is-collapsible .content_toc_header { cursor: pointer; }
   .is-collapsible .content_toc_title { white-space: nowrap; }
   .is-collapsible.is-flipping .content_toc_header { overflow: hidden; }
+  .content_toc_wrap.is-flipping { transition: none !important; }
   .is-collapsible .content_toc_icon { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
   .is-collapsible.is-open .content_toc_icon { transform: rotate(180deg); }
   .is-collapsible .content_toc_body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -369,7 +370,12 @@ runWhenReady(function initContentToc() {
         setOpen(false);
         const state = FlipPlugin && !reduceMotion ? FlipPlugin.getState(toc, { props: "borderRadius,boxShadow" }) : null;
         if (on) {
-            placeholder.style.height = `${toc.offsetHeight}px`;
+            // The blog sidebar is display: contents, so the bar is a flex item of
+            // the layout and sits first via order (u-order-first). The placeholder
+            // must take the same order and margins or it lands at the end and the
+            // page jumps (and the FAB check reads the wrong spot and flickers).
+            const cs = getComputedStyle(toc);
+            placeholder.style.cssText = `height:${toc.offsetHeight}px;order:${cs.order};margin:${cs.margin};flex:none;`;
             toc.before(placeholder);
             // Float from <body>: an ancestor with container-type or z-index
             // (the blog layout has both) would trap position: fixed and z-index.
@@ -390,8 +396,8 @@ runWhenReady(function initContentToc() {
                 ease: "power3.inOut",
                 scale: false,
                 onComplete: () => {
-                    toc.classList.remove("is-flipping");
                     gsap.set(toc, { clearProps: "transform,width,height,top,left" });
+                    toc.classList.remove("is-flipping");
                 }
             });
             if (!on) gsap.to(barContent, { opacity: 1, duration: 0.25, delay: 0.38, ease: "power1.out", clearProps: "opacity" });
