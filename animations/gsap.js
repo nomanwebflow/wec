@@ -199,8 +199,9 @@ runWhenReady(function initContentToc() {
         sections.set(section.id, section);
     });
 
-    // Terms: the list points at H3 subheads inside one long legal section.
-    document.querySelectorAll(".legal_section h3").forEach((heading) => {
+    // Terms: the list points at H3 subheads, either inside a legal section or
+    // in the single rich text block the Terms page now uses.
+    document.querySelectorAll(".legal_section h3, .legal_body > .content_text h3").forEach((heading) => {
         const id = heading.id || slug(heading.textContent);
         if (!id || sections.has(id)) return;
         heading.id = id;
