@@ -347,3 +347,10 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 - **`/new-patients` graph labels:** eyebrows (OPTIMAL HEALTH, SYMPTOM ZONE, THE PLAN, THEN) now 14px minimum on mobile (page head CSS). Body lines left at 12.5px on purpose: at 14px "The moment you fell off the horse" and "Years of slowly beating yourself up" run into the graph lines at 375px.
 - **Duplicate assets:** the 14 temporary `*-1600.avif` uploads deleted from the Assets panel after confirming no page referenced them; the CMS keeps its own copies.
 - **Date/time screen:** still waits on the booking error (see launch-blockers Booking).
+
+### Share images (OG) (2026-11-29)
+
+- New share image on all 36 static pages, from Figma node 16823:25999 (copy file) without the subline: logo, review row, two-tone headline (last part red `#e33629`), page hero photo fading in from the right. 1200×630 JPEG, 34-67 KB each.
+- Template: `mockups/og-template.html` (render with headless Chrome at 1200×630, `?t1=&t2=&img=&pos=`). Headline/photo per page: `mockups/og-pages.json`.
+- Clarksville, West Austin, Rosedale, Adjustments, Digital X-ray and Personal Injury now also copy their SEO title/description into OG (they had none).
+- CMS pages keep their bound images: blog posts use the featured image; the 8 topic pages share one image.
