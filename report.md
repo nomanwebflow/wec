@@ -401,7 +401,7 @@ From the 61-page link scan. Verified on staging after publishing.
 - Blog posts: "Or call (512) 472-1116" → `tel:+15124721116` (was `tel:512-472-1116`).
 
 **Fixed by script (the API can't edit these)**
-- `/thank-you` (page footer): top "Get Directions" and the address tag → Google Maps; "Add to Calendar" becomes a Google Calendar event for the booked time (30 min, America/Chicago) and is hidden when the page has no `?date=&time=`. The Thank You Hero elements return "Element not found" through the API.
+- `/thank-you` (page footer): top "Get Directions" and the address tag → Google Maps; "Add to Calendar" becomes a Google Calendar event for the booked time (30 min, America/Chicago) and is hidden when the page has no `?date=&time=`; the time tag is hidden too when there is no date (it used to say "Your confirmation is on its way"). The Thank You Hero elements return "Element not found" through the API.
 - Blog posts (template footer): topic breadcrumb, header kicker and "More on <Topic>" were bound to the current post; script points them at `/categories/<slug>` (topic name lowercased, "&" dropped; all 8 topics match). Checked on all 15 posts: every link lands on a 200 topic page. Proper fix in the Designer: set those 3 links to the Topic collection page.
 - ReviewWave privacy link on the forms pages → `/privacy-policy` (site footer patch, alongside the alt/title fix).
 
