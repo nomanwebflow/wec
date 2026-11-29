@@ -406,3 +406,19 @@ From the 61-page link scan. Verified on staging after publishing.
 - ReviewWave privacy link on the forms pages → `/privacy-policy` (site footer patch, alongside the alt/title fix).
 
 **Still open:** TBCE links (US check).
+
+### Asset alt text and folders, component groups (2026-11-29)
+
+**Alt text** (following SKILL.md where it applies to photos: no "Image of…", plain language, say what matters on the page)
+- 118 of 320 assets had no alt text. 25 were content images and now have alt text: the 15 blog featured originals, `blog.avif`, 5 credentials images (license, Florida telehealth letter, notice to the public, plus their 2x copies), and 4 condition/service photos (`disc-find`, `sciatica-find`, `headaches-cost`, `headaches-first-visit`).
+- The rest stay empty on purpose (decorative): icons and topic icons, watermarks, favicons, hero backgrounds, review avatars (the reviewer's name sits next to them), and the 40 share images (only used as og:image, never shown on a page).
+- Checked 10 pages after publishing: every `<img>` has an `alt` attribute; the only empty ones are decorative.
+
+**Asset folders**
+- All 180 root-level assets filed; root is now empty. New folders: Blog, Share Images, Credentials (Webflow can't delete folders, so kept to three). "Service Images" renamed "Page Images" (it now holds condition, service and auto-accident page photos too).
+- Final folders: Blog 19, Credentials 5, Fonts 1, Hero Avatars 8, Hero Images 48, Insurance Logo 24, Page Images 95, Review Avatars 13, Section Backgrounds 30, Share Images 40, Site Icons 24, Team Photos 14.
+
+**Component groups**
+- New groups: Hero (7 heroes, incl. Hero Tertiary moved from Services), Blog (5, four had no group), Legal (Credentials, Privacy, Terms content), Page Sections (24 one-page sections). "Section" now holds only shared sections (CTA, FAQs, Reviews CMS, Card Group, Split, Cost Panel, Contact, Location, Employers, Warning, Timeline Cover, New Patient Form).
+- Renamed "Blot Related" → "Blog Related"; fixed Terms Content's description (it had the Privacy Policy text).
+- Unused (0 instances, left in place): Personal Injury Form, Services Who (Auto Accident), Blog Related, Starter JS/CSS, Page Starter, Block, Visual Video, Typography Plain.
