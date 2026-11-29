@@ -1531,20 +1531,27 @@ runWhenReady(() => {
             tl.set(sectionRoot, { visibility: "visible" }, 0)
                 .set(headerWords, { yPercent: 115, rotate: 3 }, 0)
                 .set(headerCopy, { opacity: 0, y: 14 }, 0)
-                .set(cards, { clipPath: roundedClip("100% 0px 0px 0px") }, 0)
                 .set(content, { y: 24 }, 0)
                 .set(imgs, { scale: 1.15, yPercent: 6 }, 0)
                 // Headline rises word by word out of its mask.
                 .to(headerWords, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0)
                 // Paragraph settles in slower and plainer — it's secondary, not a feature.
                 .to(headerCopy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.4)
-                // Cards wipe up out of their own frames one after another, same
-                // beat as the Team hero portraits, while their contents settle.
-                .to(cards, { clipPath: roundedClip("0% 0px 0px 0px"), duration: 1.2, stagger: 0.14, ease: "power4.inOut" }, 0.5)
                 .to(content, { y: 0, duration: 1.3, stagger: 0.14, ease: "power3.out" }, 0.55)
-                .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.5)
-                // Drop the clip once open so hover states and focus rings aren't cropped.
-                .set(cards, { clearProps: "clipPath" });
+                .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.5);
+            // Cards wipe up out of their own frames one after another, same beat
+            // as the Team hero portraits. Tween one number and write the whole
+            // inset string each frame: Chrome reads "inset(... round 1rem)" back
+            // without the radius, so a direct clipPath tween pairs the wrong
+            // values and the corners and left edge jump mid-wipe.
+            cards.forEach((card, i) => {
+                const wipe = { top: 100 };
+                const draw = () => { card.style.clipPath = roundedClip(`${wipe.top}% 0px 0px 0px`); };
+                tl.call(() => { wipe.top = 100; draw(); }, null, 0)
+                    .to(wipe, { top: 0, duration: 1.2, ease: "power4.inOut", onUpdate: draw }, 0.5 + i * 0.14)
+                    // Drop the clip once open so hover states and focus rings aren't cropped.
+                    .call(() => { card.style.clipPath = ""; }, null, 0.5 + i * 0.14 + 1.2);
+            });
 
             revealSectionOnScroll(sectionRoot, tl);
         });
