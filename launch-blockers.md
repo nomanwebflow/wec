@@ -42,9 +42,9 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 ## Content (from qa-report-2026-11-28.md)
 
 - [x] `/insurance`: restore "The fine print, up front" and "In a wreck? Different rules apply", and remove the duplicate "We look into your coverage" section. The Cigna disclosure has to be on the page. (Done 11-28. The wreck line now uses the doc's softened wording.)
-- [ ] `/insurance`: add the missing comma in the HMO line: "when we look at your coverage, so you are not turned away".
+- [x] `/insurance`: add the missing comma in the HMO line: "when we look at your coverage, so you are not turned away". (Done 11-29.)
 - [x] `/privacy-policy`: remove the duplicated "Your Rights" and "Your Choices" sections. (Done 11-28.)
-- [ ] No placeholder blog posts go live. Remove the Lorem ipsum CTA and the "Link" TOC item from `how-to-document-injuries-for-a-claim`, or launch Resources with real posts only.
+- [x] No placeholder blog posts go live. Remove the Lorem ipsum CTA and the "Link" TOC item from `how-to-document-injuries-for-a-claim`, or launch Resources with real posts only. (Done 11-28: CTA copy set, TOC builds from H2s.)
 - [x] Thank You: set noindex. Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
 - [x] Blog post template: bind the OG image in the Designer. (Done 11-28. Re-check the Thank You noindex tag on the live domain.)
 - [ ] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases").
