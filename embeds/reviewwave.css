@@ -101,6 +101,15 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field textarea.rw-form-field { height: 88px; min-height: 88px; padding: 14px 16px; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:not([type=checkbox]):hover { border-color: #cfc9bd; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:not([type=checkbox]):focus { border-color: #e8512a; box-shadow: 0 0 0 .5px #e8512a !important; outline: 0; }
+/* Browser autofill: keep the white field and dark text (Chrome paints its own fill otherwise) */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:is(:-webkit-autofill, :autofill),
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:is(:-webkit-autofill, :autofill):hover {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important; box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #0f2d40 !important; caret-color: #0f2d40; transition: background-color 9999s ease 0s;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:is(:-webkit-autofill, :autofill):focus {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset, 0 0 0 .5px #e8512a !important; box-shadow: 0 0 0 1000px #fff inset, 0 0 0 .5px #e8512a !important;
+}
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field :is(input, textarea).required { border-color: #e8512a; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field input.invalid { border-color: #c1272d; color: #c1272d; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-cell-with-icon input { padding-left: 44px !important; }
