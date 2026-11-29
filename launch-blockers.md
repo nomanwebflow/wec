@@ -29,7 +29,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
   - `/testimonials-category/*` (8 archive pages): they currently go to `/reviews`.
   - `/dev`: WordPress returns 410, which Webflow can't send. Drop it or point it at `/`.
   - `/contact.html`: WordPress sends a 302 to `mailto:`, which Webflow can't do. Drop it.
-- [ ] **Blog URL change.** If the Blog Posts collection URL is changed from `resources` to `blog`, add `/resources/(.*)` → `/blog/%1`. The `/resources` index page keeps its URL.
+- [ ] **Blog URL change.** Blog Posts collection URL is now `post` (posts live at `/post/...`). Old staging-era `/resources/<slug>` post URLs were never public, so no redirect needed unless one was shared; the `/resources` index page keeps its URL.
 - [ ] **Spot-check after cutover:** the GBP links `/scheduling/` and `/scheduling-1/new-patient/` land on `/schedule-appointment`, and the auto accident cluster under `/services-treatments/auto-accident/...` returns 200 with no redirect.
 
 ## Structured data

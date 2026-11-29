@@ -366,3 +366,10 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 
 - Site footer script patches the widget as it renders: the "By ReviewWave" logo gets `alt="ReviewWave"`, the privacy iframe gets `title="ReviewWave privacy policy"`. It exits on pages without the widget.
 - Verified on `/schedule-appointment`, `/forms` and `/personal-injury-forms`: 0 images without alt, 0 iframes without title.
+
+### Blog TOC and empty images re-check (2026-11-29)
+
+- **"Link" → `#chiropractic-license` on 2 posts** (`/post/how-to-lift-without-hurting-your-back`, `/post/5-desk-stretches-under-two-minutes`): those posts have no H2s, so the TOC was hidden but the Designer placeholder link stayed in the DOM. gsap.js now removes the whole TOC in that case (`8e5352d`).
+- **Empty `src` topic images** (3 on document-injuries, 2 on lower-back-sitting): gsap.js removes `img[src=""]` on load.
+- Verified rendered on 5 posts: 0 `#chiropractic-license` links, 0 empty images; posts with H2s still build their TOC.
+- Raw HTML (no JS) still contains both. Designer fix if wanted: blank the placeholder link's href in the blog TOC, and set conditional visibility "image is set" on the topic card image (or give New Patients, Posture & Desk Work and Pregnancy an image).
