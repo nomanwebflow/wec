@@ -1,0 +1,64 @@
+# Launch blockers
+
+Do these before or during the DNS cutover. Check each item off when it's done.
+
+## Tracking
+
+- [ ] **Install GTM-PKW9T35C. Install nothing else.**
+  - **Where:** Webflow, Site settings, Custom code. Head snippet in head, noscript iframe right after `<body>`.
+  - **What the container already holds:** GA4 (`G-XLSYH1YS68`), the Google Ads tags and CallRail. Add no separate GA4, Ads or CallRail scripts.
+  - **Leave off GTM-MTDRQTX.** That's the old container the WordPress site also loads. Nobody has access to it, and it only holds old Universal Analytics, an older GA4 property and a duplicate Ads tag.
+  - **Why it waits for launch:** on staging, test traffic from webflow.io would land in GA4, Ads and CallRail. If it has to go in earlier, exclude the `webflow.io` hostname in GA4 first.
+  - **Source:** Corey's DM approving the quote (Nov 4), and ClickUp task 17tkuw63n6y.
+  - **Check after launch:** GTM Preview / Tag Assistant shows the container firing, GA4 Realtime shows a visit, and CallRail swaps the number (512) 472-1116.
+
+## Search engines
+
+- [ ] **Keep Search Console and Bing verified.** Yoast outputs these meta tags today:
+  - Google: `JuWRygIyBxJ_vLcl9iiPUiMvhiD0rt93NXETXLlrTvc`
+  - Bing: `B21166683C04CF2661C7BBB5CE5A1026`
+  - If either property is verified by meta tag (not DNS), add the tag to the Webflow head before cutover, or it drops out of verification.
+- [ ] **Submit the new sitemap.** After launch, submit `https://austin-chiropractor.com/sitemap.xml` in Search Console and Bing, then watch the Pages report for 404s in week one.
+
+## Redirects
+
+- [ ] **Load the 301s from `seo-export/redirect-map-v2.csv`.** It has 80 rows, already flattened to final pages, and every destination returns 200 on staging. Webflow: Site settings, Publishing, 301 redirects.
+- [ ] **Get Corey's call on 5 rows, then update the map.** Asked in ClickUp subtask [17tkuw6ar97](https://app.clickup.com/t/17tkuw6ar97).
+  - `/services-treatments/`: no hub page. It currently goes to `/`.
+  - `/online-hot-tub-prescriptions/`: no equivalent page. It currently goes to `/`.
+  - `/testimonials-category/*` (8 archive pages): they currently go to `/reviews`.
+  - `/dev`: WordPress returns 410, which Webflow can't send. Drop it or point it at `/`.
+  - `/contact.html`: WordPress sends a 302 to `mailto:`, which Webflow can't do. Drop it.
+- [ ] **Blog URL change.** If the Blog Posts collection URL is changed from `resources` to `blog`, add `/resources/(.*)` → `/blog/%1`. The `/resources` index page keeps its URL.
+- [ ] **Spot-check after cutover:** the GBP links `/scheduling/` and `/scheduling-1/new-patient/` land on `/schedule-appointment`, and the auto accident cluster under `/services-treatments/auto-accident/...` returns 200 with no redirect.
+
+## Structured data
+
+- [ ] **Rebuild the business schema** (`MedicalBusiness`/`Chiropractor` JSON-LD). WordPress outputs it from the "WP SEO Structured Data Schema" plugin, which doesn't come across. Fix while rebuilding:
+  - Hours: use Mon-Thu 8:00-13:00 and 15:00-17:00. WordPress has 9-1 and 3-6.
+  - Latitude: use `30.275490`. WordPress has `30,275490`, which is invalid.
+  - sameAs: add Instagram (`https://www.instagram.com/westendchiropracticaustin/`) next to Facebook.
+
+## Content (from qa-report-2026-11-28.md)
+
+- [x] `/insurance`: restore "The fine print, up front" and "In a wreck? Different rules apply", and remove the duplicate "We look into your coverage" section. The Cigna disclosure has to be on the page. (Done 11-28. The wreck line now uses the doc's softened wording.)
+- [ ] `/insurance`: add the missing comma in the HMO line: "when we look at your coverage, so you are not turned away".
+- [x] `/privacy-policy`: remove the duplicated "Your Rights" and "Your Choices" sections. (Done 11-28.)
+- [ ] No placeholder blog posts go live. Remove the Lorem ipsum CTA and the "Link" TOC item from `how-to-document-injuries-for-a-claim`, or launch Resources with real posts only.
+- [x] Thank You: set noindex. Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
+- [x] Blog post template: bind the OG image in the Designer. (Done 11-28. Re-check the Thank You noindex tag on the live domain.)
+- [ ] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases").
+
+## Booking (Aloha / ReviewWave widget on /schedule-appointment)
+
+- [ ] **Booking fails on staging with "Oops! An error occurred. Please reload this page and try again."** That is the widget's generic message when ReviewWave's server (`app.reviewwave.com/embed/scheduler`) rejects a step. The page loads fine; the failure comes after submitting patient details. Our styling and redirect hook don't touch the request.
+  - **Likely cause:** the embed only accepts requests from `austin-chiropractor.com`, so anything sent from `west-end-chiropractic-staging.webflow.io` fails. Less likely: Aloha rejects non-US phone numbers, or the widget's own Back bug sends a mixed-up request.
+  - **Ask:** Corey checks the embed settings in Aloha (or with Aloha support) for a domain whitelist, adds the staging domain if possible, and confirms US-only phone validation. Message sent 2026-11-29.
+  - **If the domain can't be added:** do one real test booking right after cutover (US number, "TEST BOOKING, please cancel" in the note, cancel it afterwards).
+- [ ] **Confirm the full booking flow end to end once it works:** date and time screen looks right (only checked on a mock so far), success lands on `/thank-you?date=…&time=…` showing the booked time, and the test booking is cancelled in Aloha.
+
+## Accounts and DNS
+
+- [ ] **Webflow CMS site plan,** billed to Casey.
+- [ ] **Cloudflare.** Corey moves the nameservers from GoDaddy and adds Noman to the account. Then set the Webflow DNS records and the Workers.
+- [ ] **Cutover only after Corey signs off on staging.**
