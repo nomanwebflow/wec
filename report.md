@@ -389,3 +389,20 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 - `seo-export/redirects-webflow-import.csv` (84 rows) imported in Webflow. Checked on staging: 84/84 return 301 to the expected target.
 - Old WordPress URLs with a trailing slash take 2 hops (Webflow strips the slash first, then applies the redirect) and land on a 200. That's Webflow's normal behaviour; Google follows it fine.
 - Re-run the same check against the live domain after DNS cutover.
+
+### Link audit fixes (2026-11-29)
+
+From the 61-page link scan. Verified on staging after publishing.
+
+**Fixed in Webflow (API)**
+- `/our-team`: "Read Dr. Morgan's full story" → `/about-dr-morgan` (was `/schedule-appointment`).
+- `/categories/*`: "See All" → `/resources`; breadcrumb divider moved out of the Resources link (label no longer "Resources/").
+- `/forms`, `/personal-injury-forms`: "Fill Out the Form" → `#form` (the New Patient Form section now has `id="form"`); "Existing Patients" on `/forms` → the patient portal, same as `/personal-injury-forms`.
+- Blog posts: "Or call (512) 472-1116" → `tel:+15124721116` (was `tel:512-472-1116`).
+
+**Fixed by script (the API can't edit these)**
+- `/thank-you` (page footer): top "Get Directions" and the address tag → Google Maps; "Add to Calendar" becomes a Google Calendar event for the booked time (30 min, America/Chicago) and is hidden when the page has no `?date=&time=`. The Thank You Hero elements return "Element not found" through the API.
+- Blog posts (template footer): topic breadcrumb, header kicker and "More on <Topic>" were bound to the current post; script points them at `/categories/<slug>` (topic name lowercased, "&" dropped; all 8 topics match). Checked on all 15 posts: every link lands on a 200 topic page. Proper fix in the Designer: set those 3 links to the Topic collection page.
+- ReviewWave privacy link on the forms pages → `/privacy-policy` (site footer patch, alongside the alt/title fix).
+
+**Still open:** TBCE links (US check).
