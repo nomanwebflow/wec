@@ -36,6 +36,27 @@ runWhenReady(function fixHeadingTags() {
     });
 });
 
+// --- FAQ structured data ---
+// Each page's FAQ section is a CMS list filtered by page, so build FAQPage
+// JSON-LD from the rendered accordion. It stays in sync when FAQs change.
+runWhenReady(function addFaqSchema() {
+    const items = [...document.querySelectorAll(".faq_wrap .accordion_item")]
+        .map((item) => ({
+            q: item.querySelector(".accordion_toggle_text")?.textContent.trim(),
+            a: item.querySelector(".accordion_content_text")?.textContent.trim(),
+        }))
+        .filter((x) => x.q && x.a);
+    if (!items.length) return;
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+    });
+    document.head.appendChild(s);
+});
+
 // --- Intro video modal ---
 // [data-modal-trigger="modal-intro"] opens .intro_modal_wrap. The YouTube src is
 // only set while open, so closing stops playback and nothing plays in the background.
