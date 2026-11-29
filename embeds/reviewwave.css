@@ -129,7 +129,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-field.rw-privacy-agree-chkbox:focus-visible { outline: 2px solid #e8512a; outline-offset: 2px; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom .rw-form-button { width: 300px; max-width: 100%; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom .rw-form-button { width: 100%; }
 
 /* Step: date & time */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker { background: transparent; font-size: 10px; }
@@ -184,7 +184,6 @@
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section .rw-section-inner { padding: 24px 20px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner { grid-template-columns: 1fr; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.rw-half .rw-field { width: 100%; }
-  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom .rw-form-button { width: 100%; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range { gap: 4px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day { width: 40px; height: 48px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day { grid-template-columns: repeat(2, 1fr); }
