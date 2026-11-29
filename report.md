@@ -378,3 +378,8 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 
 - The share script (Blog Posts Template footer code) bound only the first `.blog_share_wrap`, so the new second set did nothing. It now uses one click handler on the document for every `.blog_share_wrap [data-share]`, and the "Link copied" label flashes in the set that was clicked.
 - Verified on staging, both sets: Facebook, X and LinkedIn open their share windows; copy puts the post URL on the clipboard.
+
+### Blog TOC skips card headings (2026-11-29)
+
+- The TOC picked up the H2 of the CTA card embedded in some post bodies ("Hurt in a car accident?"). It now uses only H2s sitting directly in the rich text (`:scope > h2`), gsap.js `1d35931`.
+- Verified on all 15 posts: only document-injuries and lower-back-sitting changed (the CTA heading dropped); every other TOC is unchanged. The Designer placeholder link (`#chiropractic-license`) is also gone from the raw HTML.
