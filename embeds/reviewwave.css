@@ -29,11 +29,19 @@
   display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0;
   border-radius: 50%; background: #f3f1ec; color: #2c536d; font-size: 12px; font-weight: 600; line-height: 1;
 }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-number { background: #e8512a; color: #fff; }
+/* Step state comes from which screen is showing, not from ReviewWave's active class
+   (the widget marks step 2 active after "Back" to the first screen). Step 1 = patient type + info, step 2 = date/time. */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left .rw-header-progress-number { background: #e8512a; color: #fff; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left .rw-header-progress-title { color: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left .rw-header-progress-title::before { font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form:has(.rw-slide-wrap [data-section="calendar"], .rw-slide-wrap [data-section="confirmation"]) .rw-section-header-wrap .rw-section-header .rw-header-progress-left .rw-header-progress-number { background: #0f2d40 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat; color: transparent; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form:has(.rw-slide-wrap [data-section="calendar"], .rw-slide-wrap [data-section="confirmation"]) .rw-section-header-wrap .rw-section-header .rw-header-progress-left .rw-header-progress-title { color: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form:has(.rw-slide-wrap [data-section="calendar"], .rw-slide-wrap [data-section="confirmation"]) .rw-section-header-wrap .rw-section-header .rw-header-progress-left .rw-header-progress-title::before { font-weight: 500; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form:has(.rw-slide-wrap [data-section="calendar"], .rw-slide-wrap [data-section="confirmation"]) .rw-section-header-wrap .rw-section-header .rw-header-progress-right .rw-header-progress-number { background: #e8512a; color: #fff; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form:has(.rw-slide-wrap [data-section="calendar"], .rw-slide-wrap [data-section="confirmation"]) .rw-section-header-wrap .rw-section-header .rw-header-progress-right .rw-header-progress-title { color: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form:has(.rw-slide-wrap [data-section="calendar"], .rw-slide-wrap [data-section="confirmation"]) .rw-section-header-wrap .rw-section-header .rw-header-progress-right .rw-header-progress-title::before { font-weight: 600; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { display: block !important; font-size: 0; line-height: 0; white-space: nowrap; color: #2c536d; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title::before { content: attr(aria-description); font-size: 16px; line-height: 1.8; font-weight: 500; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-title { color: #0f2d40; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-title::before { font-weight: 600; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title br { display: none; }
 
 /* Back link sits where the design has the right-aligned header note */
