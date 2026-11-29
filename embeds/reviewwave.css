@@ -1,0 +1,166 @@
+/* ReviewWave (Aloha) scheduler skin for /schedule-appointment.
+   Matches Figma "Booking Embed (ReviewWave widget, Reverse Flow) · 960 × auto".
+   The widget renders into the page DOM, so we restyle it; the script still runs the booking.
+   Every rule is scoped under S = `.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form`
+   so it outranks ReviewWave's own `[data-id]` rules. If ReviewWave renames its rw- classes the
+   widget falls back to its default look but keeps working. */
+
+/* Card sits straight on the hero, like the design (no outer dark panel). */
+.hero_appointment_embed { background: none !important; border: 0 !important; border-radius: 0 !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap { font-family: inherit; }
+
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form {
+  max-width: 960px; width: 100%; height: auto !important; margin: 0 auto;
+  background: #fff; color: #0f2d40; border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(3, 15, 26, .45);
+  font-family: inherit; font-size: 16px;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form :is(button, input, textarea, label, h1, h2) { font-family: inherit; }
+
+/* Header: numbered steps */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap { position: relative; margin: 0; padding: 24px 40px; border-bottom: 1px solid #e3e3e3; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: auto; padding: 0;
+  background: none !important; border: 0; border-radius: 0; box-shadow: none !important; color: #2c536d;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left::after { content: ""; width: 48px; height: 1px; margin-left: 6px; background: #e3e3e3; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-number {
+  display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0;
+  border-radius: 50%; background: #f3f1ec; color: #2c536d; font-size: 12px; font-weight: 600; line-height: 1;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-number { background: #e8512a; color: #fff; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { display: block !important; font-size: 16px; line-height: 1.8; font-weight: 500; color: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-title { font-weight: 600; color: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title br { display: none; }
+
+/* Back link sits where the design has the right-aligned header note */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back { position: absolute; z-index: 2; top: 50%; right: 40px; margin: 0; transform: translateY(-50%); }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back button.rw-form-button {
+  display: flex; align-items: center; gap: 6px; width: auto; height: auto; margin: 0 !important; padding: 6px 0;
+  background: none !important; box-shadow: none !important; border: 0; filter: none;
+  color: #0f2d40 !important; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back svg { width: 12px; height: 12px; margin: 0; fill: #0f2d40 !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { margin: 0; color: #c1272d; font-size: 14px; line-height: 22px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error:not(:empty) { margin-top: 12px; }
+
+/* Body */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-slide-wrap { border: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section > div,
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section .rw-section-inner { padding: 32px 40px; }
+
+/* Primary buttons: Figma Button / Primary */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button,
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-button {
+  height: 61px; margin: 0 !important; padding: 0 32px; border: 0; border-radius: 8px;
+  background: linear-gradient(148deg, #e8512a 8%, #c23e18 92%) !important;
+  box-shadow: 0 8px 8px rgba(232, 81, 42, .32) !important;
+  color: #f3f1ec !important; font-size: 16px; font-weight: 600; line-height: 1.8; letter-spacing: 0; text-transform: none;
+  transition: filter .2s ease;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button:hover,
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button:focus-visible,
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-button:hover { filter: brightness(.92); }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button svg { fill: #f3f1ec !important; }
+
+/* Step: new or existing patient (styled as the design's option cards) */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px; margin: 0 auto; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner::before { content: "Are you a new or existing patient?"; grid-column: 1 / -1; color: #0f2d40; font-size: 18px; line-height: 26px; font-weight: 600; text-align: center; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-field-row { margin: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner .rw-form-button {
+  height: 64px; border: 1px solid #e3e3e3; background: #fff !important; box-shadow: none !important; filter: none;
+  color: #0f2d40 !important; transition: border-color .2s ease, background-color .2s ease;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner .rw-form-button:hover,
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner .rw-form-button:focus-visible { border-color: #e8512a; background: rgba(232, 81, 42, .07) !important; filter: none; }
+
+/* Step: patient info */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact h2.instructions { margin: 0 0 20px; color: #0f2d40; font-size: 18px; line-height: 26px; font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 16px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.rw-half .rw-field { width: calc(50% - 8px); margin: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.rw-full .rw-field { width: 100%; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form label { margin: 0 0 8px; color: #0f2d40; font-size: 14px; line-height: 22px; font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-required { color: #e8512a; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:not([type=checkbox]) {
+  height: 48px; padding: 0 16px; border: 1px solid #e3e3e3; border-radius: 8px; background: #fff !important;
+  box-shadow: none !important; color: #0f2d40; font-size: 14px; font-weight: 500; line-height: 22px;
+  transition: border-color .2s ease;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field textarea.rw-form-field { height: 88px; min-height: 88px; padding: 14px 16px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:not([type=checkbox]):hover { border-color: #cfc9bd; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field .rw-form-field:not([type=checkbox]):focus { border-color: #e8512a; box-shadow: 0 0 0 .5px #e8512a !important; outline: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field :is(input, textarea).required { border-color: #e8512a; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field input.invalid { border-color: #c1272d; color: #c1272d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-cell-with-icon input { padding-left: 44px !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-cell-with-icon .rw-form-field-icon { left: 16px; width: 16px; height: 16px; fill: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree { display: flex; align-items: flex-start; gap: 10px; padding: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree label { margin: 0; color: #2c536d; font-size: 12px; line-height: 22px; font-weight: 400; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree a { color: #0f2d40; font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-field.rw-privacy-agree-chkbox { width: 16px; height: 16px; margin: 3px 0 0; accent-color: #e8512a; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree.invalid { padding: 6px 10px; border: 1.5px solid #e8512a; border-radius: 8px; }
+/* Continue row becomes the design's cream footer band */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom {
+  justify-content: flex-end; margin: 8px -40px -32px; padding: 20px 40px;
+  background: #f3f1ec; border-top: 1px solid #e3e3e3;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom .rw-form-button { width: 300px; max-width: 100%; }
+
+/* Step: date & time */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker { background: transparent; font-size: 10px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range { align-items: flex-end; gap: 12px; margin-bottom: 24px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) { display: flex; align-items: center; height: 56px; align-self: flex-end; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) .rw-inner-wrap { width: 36px; height: 36px; border: 1px solid #e3e3e3; border-radius: 8px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) svg { width: 14px; height: 14px; fill: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-dow { margin: 0 0 8px; color: #2c536d; font-size: 12px; line-height: 22px; font-weight: 600; text-transform: none; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day {
+  gap: 2px; width: 56px; height: 56px; border: 0; border-radius: 10px; background: #f3f1ec; box-shadow: none; color: #0f2d40;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day .rw-day-mo { padding: 0; color: #2c536d; font-size: 11px; line-height: 1; font-weight: 500; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day .rw-day-dom { color: #0f2d40; font-size: 16px; line-height: 1.2; font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day:not(.rw-disabled):hover { border: 0; background: #ebe5d9 !important; box-shadow: none; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day:not(.rw-disabled):hover :is(.rw-day-mo, .rw-day-dom) { color: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day.active { border: 0; background: #e8512a !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day.active :is(.rw-day-mo, .rw-day-dom) { color: #fff; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day.rw-disabled { border: 0; background: transparent; cursor: default; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day.rw-disabled :is(.rw-day-mo, .rw-day-dom) { color: #9aa9b4; font-weight: 500; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots { min-height: 120px; margin: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; padding: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot {
+  height: 46px; min-height: 46px; border: 1px solid #e3e3e3; border-radius: 10px; background: #fff; box-shadow: none;
+  color: #0f2d40; font-size: 14px; line-height: 22px; font-weight: 600; transition: border-color .2s ease;
+}
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot:not(.rw-disabled):is(:hover, :focus) { border-color: #e8512a; background: #fff !important; color: #0f2d40 !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot.active { border-color: #e8512a; background: #e8512a !important; color: #fff !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot.rw-unavail { border-color: #f3f1ec; background: #f3f1ec; color: #9aa9b4; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-sched-slots-empty { padding: 24px 10%; color: #2c536d; font-size: 14px; line-height: 22px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker :is(.rw-prev-slots, .rw-next-slots) svg { fill: #2c536d; }
+
+/* Confirmation + privacy overlay + footer credit */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-confirmation .rw-completed-checkmark { background-color: #e8512a !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-thanks-message h1 { color: #0f2d40; font-size: 20px; line-height: 26px; font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-confirmation :is(p, .rw-card-details) { color: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-policy { top: 77px; bottom: 0; padding: 24px 40px; background: #fff; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-powered-by { padding: 12px 0 16px; opacity: .7; }
+
+@media (max-width: 767px) {
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form { border-radius: 16px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap { padding: 16px 20px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header { gap: 10px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress { gap: 8px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left::after { width: 16px; margin-left: 2px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { font-size: 13px; line-height: 1.3; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title br { display: inline; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back { position: static; margin: 0 0 10px; transform: none; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back.rw-v-hidden { display: none; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section > div,
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section .rw-section-inner { padding: 24px 20px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner { grid-template-columns: 1fr; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.rw-half .rw-field { width: 100%; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom { margin: 8px -20px -24px; padding: 16px 20px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom .rw-form-button { width: 100%; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range { gap: 4px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day { width: 40px; height: 48px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day { grid-template-columns: repeat(2, 1fr); }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-policy { top: 64px; padding: 16px 20px; }
+}
