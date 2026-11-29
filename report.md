@@ -373,3 +373,8 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 - **Empty `src` topic images** (3 on document-injuries, 2 on lower-back-sitting): gsap.js removes `img[src=""]` on load.
 - Verified rendered on 5 posts: 0 `#chiropractic-license` links, 0 empty images; posts with H2s still build their TOC.
 - Raw HTML (no JS) still contains both. Designer fix if wanted: blank the placeholder link's href in the blog TOC, and set conditional visibility "image is set" on the topic card image (or give New Patients, Posture & Desk Work and Pregnancy an image).
+
+### Blog share buttons, second set (2026-11-29)
+
+- The share script (Blog Posts Template footer code) bound only the first `.blog_share_wrap`, so the new second set did nothing. It now uses one click handler on the document for every `.blog_share_wrap [data-share]`, and the "Link copied" label flashes in the set that was clicked.
+- Verified on staging, both sets: Facebook, X and LinkedIn open their share windows; copy puts the post URL on the clipboard.
