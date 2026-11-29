@@ -901,6 +901,9 @@ runWhenReady(() => {
     // wrap's own border radius survives the animation. Same radius at every
     // size by default; mobileRadiusRem lets one call site use a smaller radius
     // on mobile instead (only the Who section's image pair does this).
+    // Tween these with fromTo, never a bare .to: Chrome shortens the start
+    // value it reads back ("100% 0px 0px 0px" -> "100% 0px 0px"), so GSAP pairs
+    // the wrong numbers and the corners and edges jump mid-wipe.
     function roundedClip(insetValues, radiusRem = 1, mobileRadiusRem = radiusRem) {
         const radius = !min53RemQuery.matches ? mobileRadiusRem : radiusRem;
         return `inset(${insetValues} round ${radius}rem)`;
@@ -942,7 +945,7 @@ runWhenReady(() => {
         if (!wrap) return;
         const img = wrap.querySelector("img");
         tl.set(wrap, { clipPath: roundedClip(fromRight ? "0px 100% 0px 0px" : "0px 0px 0px 100%") }, 0)
-            .to(wrap, { clipPath: roundedClip(fromRight ? "0px 0% 0px 0px" : "0px 0px 0px 0%"), duration: 1.2, ease: "power4.inOut" }, at);
+            .fromTo(wrap, { clipPath: roundedClip(fromRight ? "0px 100% 0px 0px" : "0px 0px 0px 100%") }, { immediateRender: false, clipPath: roundedClip(fromRight ? "0px 0% 0px 0px" : "0px 0px 0px 0%"), duration: 1.2, ease: "power4.inOut" }, at);
         if (img) {
             tl.set(img, { scale: 1.15, xPercent: fromRight ? 6 : -6 }, 0)
                 .to(img, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, at);
@@ -1100,10 +1103,10 @@ runWhenReady(() => {
                 .to(buttons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 0.95)
                 // Large frame wipes open left-to-right; its photo settles back into place as the clip reveals it.
                 // Paced to land alongside the text sequence instead of finishing early.
-                .to(largeImage, { clipPath: roundedClip("0px 0% 0px 0px", 1, 0.625), duration: 1.1, ease: "power4.inOut" }, 0.2)
+                .fromTo(largeImage, { clipPath: roundedClip("0px 100% 0px 0px", 1, 0.625) }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px", 1, 0.625), duration: 1.1, ease: "power4.inOut" }, 0.2)
                 .to(largeImg, { scale: 1, xPercent: 0, duration: 1.3, ease: "power3.out" }, 0.2)
                 // Small frame wipes open right-to-left, offset later so the two don't land together.
-                .to(smallImage, { clipPath: roundedClip("0px 0px 0px 0%", 1, 0.625), duration: 1, ease: "power4.inOut" }, 0.5)
+                .fromTo(smallImage, { clipPath: roundedClip("0px 0px 0px 100%", 1, 0.625) }, { immediateRender: false, clipPath: roundedClip("0px 0px 0px 0%", 1, 0.625), duration: 1, ease: "power4.inOut" }, 0.5)
                 .to(smallImg, { scale: 1, xPercent: 0, duration: 1.2, ease: "power3.out" }, 0.5);
 
             revealSectionOnScroll(sectionRoot, tl);
@@ -1142,7 +1145,7 @@ runWhenReady(() => {
                 .to(callout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.78)
                 // The image wipes open left-to-right; the photo settles back into place as the clip reveals it.
                 // Paced to land alongside the text sequence instead of finishing early.
-                .to(imageWrap, { clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.2)
+                .fromTo(imageWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.2)
                 .to(img, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0.2);
 
             revealSectionOnScroll(sectionRoot, tl);
@@ -1275,7 +1278,7 @@ runWhenReady(() => {
             if (visualWrap) {
                 tl.set(visualWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, 0)
                     .set(visualImg, { scale: 1.15, xPercent: 6 }, 0)
-                    .to(visualWrap, { clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.4)
+                    .fromTo(visualWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.4)
                     .to(visualImg, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0.4);
             }
 
@@ -1317,7 +1320,7 @@ runWhenReady(() => {
                 .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.6)
                 // The list wipes open top-to-bottom first, then the cards inside
                 // it rise in sequence once the wipe has mostly cleared them.
-                .to(listWrap, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power4.inOut" }, 0.2)
+                .fromTo(listWrap, { clipPath: () => roundedClipTimeline("0% 0% 100% 0%") }, { immediateRender: false, clipPath: () => roundedClipTimeline("0% 0% 0% 0%"), duration: 0.9, ease: "power4.inOut" }, 0.2)
                 .set(listWrap, { clipPath: () => roundedClipTimeline("0% 0% 0% 0%") })
                 .to(timelineCards, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power3.out" }, 0.65);
 
@@ -1383,7 +1386,7 @@ runWhenReady(() => {
                 );
                 tl.set(banner, { clipPath: "inset(0% 0% 100% 0%)" }, 0)
                     .set(bannerImgs, { scale: 1.12 }, 0)
-                    .to(banner, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power4.inOut" }, 0)
+                    .fromTo(banner, { clipPath: "inset(0% 0% 100% 0%)" }, { immediateRender: false, clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power4.inOut" }, 0)
                     .to(bannerImgs, { scale: 1, duration: 1.5, ease: "power3.out" }, 0);
             }
 
@@ -1538,20 +1541,13 @@ runWhenReady(() => {
                 // Paragraph settles in slower and plainer — it's secondary, not a feature.
                 .to(headerCopy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.4)
                 .to(content, { y: 0, duration: 1.3, stagger: 0.14, ease: "power3.out" }, 0.55)
-                .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.5);
-            // Cards wipe up out of their own frames one after another, same beat
-            // as the Team hero portraits. Tween one number and write the whole
-            // inset string each frame: Chrome reads "inset(... round 1rem)" back
-            // without the radius, so a direct clipPath tween pairs the wrong
-            // values and the corners and left edge jump mid-wipe.
-            cards.forEach((card, i) => {
-                const wipe = { top: 100 };
-                const draw = () => { card.style.clipPath = roundedClip(`${wipe.top}% 0px 0px 0px`); };
-                tl.call(() => { wipe.top = 100; draw(); }, null, 0)
-                    .to(wipe, { top: 0, duration: 1.2, ease: "power4.inOut", onUpdate: draw }, 0.5 + i * 0.14)
-                    // Drop the clip once open so hover states and focus rings aren't cropped.
-                    .call(() => { card.style.clipPath = ""; }, null, 0.5 + i * 0.14 + 1.2);
-            });
+                .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.5)
+                // Cards wipe up out of their own frames one after another, same
+                // beat as the Team hero portraits.
+                .set(cards, { clipPath: roundedClip("100% 0px 0px 0px") }, 0)
+                .fromTo(cards, { clipPath: roundedClip("100% 0px 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0% 0px 0px 0px"), duration: 1.2, stagger: 0.14, ease: "power4.inOut" }, 0.5)
+                // Drop the clip once open so hover states and focus rings aren't cropped.
+                .set(cards, { clearProps: "clipPath" });
 
             revealSectionOnScroll(sectionRoot, tl);
         });
@@ -1769,7 +1765,7 @@ runWhenReady(() => {
                 // Button lands with a touch of anticipation, no cartoon bounce.
                 .to(buttons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 0.95)
                 // The image wipes open left-to-right alongside the text column's reveal.
-                .to(imageWrap, { clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.2)
+                .fromTo(imageWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.2)
                 .to(img, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0.2);
 
             revealSectionOnScroll(sectionRoot, tl);
@@ -1812,7 +1808,7 @@ runWhenReady(() => {
                 .to(icon, { autoAlpha: 1, scaleY: 1, duration: 0.6, ease: "power3.out" }, 0)
                 .to(words, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0.2)
                 .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.6)
-                .to(imageWrap, { clipPath: openClip, duration: 1.2, ease: "power4.inOut" }, 0.2)
+                .fromTo(imageWrap, { clipPath: closedClip }, { immediateRender: false, clipPath: openClip, duration: 1.2, ease: "power4.inOut" }, 0.2)
                 .to(img, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0.2);
 
             if (callout) {
@@ -1859,7 +1855,7 @@ runWhenReady(() => {
             .set(button, { opacity: 0, y: 10 }, 0)
             // Video thumbnail wipes open right-to-left, since it's the left
             // column here (mirror of the gallery/causes wipe direction).
-            .to(visual, { clipPath: roundedClip("0px 0px 0px 0%"), duration: 1.2, ease: "power4.inOut" }, 0)
+            .fromTo(visual, { clipPath: roundedClip("0px 0px 0px 100%") }, { immediateRender: false, clipPath: roundedClip("0px 0px 0px 0%"), duration: 1.2, ease: "power4.inOut" }, 0)
             .to(img, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0)
             // Play button pops in as the wipe finishes, so it lands on a visible thumbnail.
             .to(playIcon, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.7)" }, 0.8)
@@ -1968,7 +1964,7 @@ runWhenReady(() => {
         if (imageWrap) {
             tl.set(imageWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, 0)
                 .set(image, { scale: 1.15, xPercent: 6 }, 0)
-                .to(imageWrap, { clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.4)
+                .fromTo(imageWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.4)
                 .to(image, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0.4);
         }
         const closing = sectionRoot.querySelector(".new_contain > .u-content-wrapper:last-child");
@@ -2004,7 +2000,7 @@ runWhenReady(() => {
             // Card settles in as one plate first — it's a single contained
             // unit on the gradient background, not a text-then-image reveal.
             .to(card, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0)
-            .to(visual, { clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.1, ease: "power4.inOut" }, 0.1)
+            .fromTo(visual, { clipPath: roundedClip("0px 100% 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.1, ease: "power4.inOut" }, 0.1)
             .to(img, { scale: 1, xPercent: 0, duration: 1.3, ease: "power3.out" }, 0.1)
             .to(words, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0.3)
             .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.65)
@@ -2247,7 +2243,7 @@ runWhenReady(() => {
                 .set(imgs, { scale: 1.15, yPercent: 6 }, 0)
                 .to(tag, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.2)
                 // Portraits rise out of their frames bottom-up, one after another.
-                .to(visuals, { clipPath: roundedClip("0% 0px 0px 0px"), duration: 1.2, stagger: 0.14, ease: "power4.inOut" }, 0.1)
+                .fromTo(visuals, { clipPath: roundedClip("100% 0px 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0% 0px 0px 0px"), duration: 1.2, stagger: 0.14, ease: "power4.inOut" }, 0.1)
                 .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.1);
             riseWords(tl, words, 0.3);
             rise(tl, copy, 0.7, { ease: "power1.out" });
@@ -2825,7 +2821,7 @@ runWhenReady(() => {
             if (panel) {
                 // The panel opens from its centre outward, so both reasons arrive as a pair.
                 tl.set(panel, { clipPath: roundedClip("0px 50% 0px 50%") }, 0)
-                    .to(panel, { clipPath: roundedClip("0px 0% 0px 0%"), duration: 1, ease: "power4.inOut" }, 0.35);
+                    .fromTo(panel, { clipPath: roundedClip("0px 50% 0px 50%") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0%"), duration: 1, ease: "power4.inOut" }, 0.35);
             }
             rise(tl, cards, 0.8, { y: 18, stagger: 0.12, duration: 0.6, ease: "power3.out" });
             if (tags.length) {
