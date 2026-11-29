@@ -139,7 +139,9 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot.active { border-color: #e8512a; background: #e8512a !important; color: #fff !important; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot.rw-unavail { border-color: #f3f1ec; background: #f3f1ec; color: #9aa9b4; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-sched-slots-empty { padding: 24px 10%; color: #2c536d; font-size: 14px; line-height: 22px; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker :is(.rw-prev-slots, .rw-next-slots) svg { fill: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker :is(.rw-prev-slots, .rw-next-slots) svg { width: 20px; height: 20px; fill: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot { display: flex; align-items: center; justify-content: center; padding: 0 8px; text-align: center; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-calendar .rw-button .rw-form-button { width: 300px; max-width: 100%; margin-left: auto !important; }
 
 /* Confirmation + privacy overlay + footer credit */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-confirmation .rw-completed-checkmark { background-color: #e8512a !important; }
