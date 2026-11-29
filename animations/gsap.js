@@ -255,7 +255,8 @@ runWhenReady(function initContentToc() {
     const article = toc.classList.contains("is-blog") && document.querySelector(".blog_content_text, .blog_content_wrap .content_text");
     if (article) {
         const template = toc.querySelector(".content_toc_list_wrap > li");
-        const headings = [...article.querySelectorAll("h2")].filter((h) => h.textContent.trim());
+        // Direct children only: an H2 inside a card embedded in the body (e.g. the CTA card) is not a section.
+        const headings = [...article.querySelectorAll(":scope > h2")].filter((h) => h.textContent.trim());
         if (!template || !headings.length) {
             // Remove, not hide: the Designer placeholder ("Link" -> #chiropractic-license)
             // would otherwise stay in the DOM as a broken anchor.
