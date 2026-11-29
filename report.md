@@ -1,0 +1,340 @@
+# Sitewide Playwright Audit Report — West End Chiropractic (Staging)
+
+- **Target URL:** `https://west-end-chiropractic-staging.webflow.io/`
+- **Audit Date:** 2026-11-28
+- **Method:** Automated Playwright (Chromium) crawl, DOM/head/media/accessibility/link inspection, and multi-viewport responsive testing.
+- **Total Coverage:** **61 unique pages** plus **4 pagination routes** (`/reviews?4fc6a7ef_page=1..4`) and **73 unique base HTTP URLs** (internal + external).
+  - **53 pages** ran through the full desktop (`1440×900`) DOM/SEO/headings/images/links/a11y/console audit:
+    - 14 core & utility pages (`/`, `/about-dr-morgan`, `/our-team`, `/new-patients`, `/insurance`, `/schedule-appointment`, `/reviews`, `/credentials-compliance`, `/forms`, `/personal-injury-forms`, `/privacy-policy`, `/terms-and-conditions`, `/thank-you`, `/404`, `/resources` — 15 counting `/resources`)
+    - 4 local area pages (`/chiropractor-clarksville-austin`, `/chiropractor-downtown-austin`, `/chiropractor-west-austin`, `/chiropractor-rosedale`)
+    - 4 service pages (`/services/chiropractic-adjustments`, `/services/spinal-decompression`, `/services/digital-x-ray`, `/services/personal-injury`)
+    - 5 auto-accident cluster pages (`/services-treatments/auto-accident` + 4 spokes)
+    - 10 condition pages (`/conditions/lower-back-pain`, `herniated-bulging-disc`, `sciatica`, `hip-pain`, `neck-pain`, `neck-pain/tech-neck`, `shoulder-pain`, `headaches`, `migraines`, `pregnancy-chiropractic`)
+    - 15 blog posts under `/resources/*`
+  - **8 blog topic archive pages** (`/categories/*`) checked at `1440×900` and `390×844`.
+  - **Responsive multi-viewport checks** ran across `1440×900` (desktop), `768×1024` (tablet), `390×844` (mobile), and `375×667` (small mobile) on 44 pages, plus `390×844` overflow checks on the remaining 9 blog posts and all 8 `/categories/*` pages (all 61 pages covered on mobile).
+
+---
+
+## Re-check against live staging (2026-11-28, later)
+
+Each finding re-tested on all 61 pages (static HTML) plus rendered spot checks at 1440 and 375.
+
+**Fixed since the audit**
+- `/new-patients` graph labels: now 12.5px body / 13px eyebrow at 375 (scale with the graph; below the ≥14px suggested in item 13).
+- `/reviews` TOC on mobile: button 52px, links 42px tall.
+- "Read our Google reviews" link: 66px tall on mobile.
+- Blog breadcrumbs: Resources and topic links 38px. **Home link still 22px** (missing `link-enlarged`).
+- Stretched `reviews-banner-mobile.avif` (item 7): a desktop banner now sits on top at desktop, mobile banner only shows at mobile. Leftover: the mobile file still loads (hidden underneath) on desktop.
+- `/forms` and `/personal-injury-forms`: no longer skip h1 → h3 (now h1 → h2).
+
+**Still open (confirmed)**
+- Placeholder "Heading / Lorem ipsum" + 3 empty `src` on `/resources/how-to-document-injuries-for-a-claim`; 2 empty `src` on `/resources/why-your-lower-back-hurts-after-sitting`.
+- Empty `<title>` + no meta description on `/resources/how-pip-coverage-works-in-texas` and `/resources/why-your-lower-back-hurts-after-sitting`; no meta description on `/404`.
+- Visible broken "Link" → `#chiropractic-license` in the TOC of all 15 blog posts. (Legal pages are fine: the TOC script adds the target IDs at runtime.)
+- No `<main>` on the 4 `/services/*` pages; `/404` has no nav.
+- Privacy, Terms and Resources not linked from the homepage; `sitemap.xml` 404.
+- Hardcoded staging URL on `/terms-and-conditions`; `mailto: ` leading space on `/schedule-appointment`; 3 `tel:` formats.
+- 0/61 canonical tags; JSON-LD only on `/reviews`; 35 pages without `og:image`; 6 pages without `og:title`/`twitter:card` (+ `/404`); `/thank-you` no `noindex`.
+- 16 titles > 60 chars, 19 descriptions > 160 chars (counts unchanged).
+- `/thank-you` skips h1 → h3.
+- ReviewWave: `logo_horiz_24h.png` without `alt`, privacy iframe without `title`.
+- 4 unnamed `.clickable_btn` on `/resources`.
+- `/credentials-compliance` notice still `620×804` shown at `820×1063`.
+- `/insurance` comma still missing ("…coverage so you are not…").
+
+**Needs a US check before calling it broken**
+- TBCE links: none of the TBCE hostnames (`db.`/`www.tbce.texas.gov`, `tbce.state.tx.us`) resolve from this machine or the browser, while other sites do. Texas state sites often block non-US traffic, so test from a US connection before changing them.
+
+**New, not in the original audit**
+- 6 of 8 `/categories/*` archive pages skip h1 → h3 (post card titles are `<h3>` before any `<h2>`): new-patients, x-rays-imaging, auto-accident, sciatica, neck-pain-headaches, back-pain.
+
+**Not re-checked:** oversized image downloads, header heights, `.warning_banner_text` reveal on the auto-accident spokes.
+
+---
+
+## P0 work (2026-11-28, evening)
+
+| # | Item | Status |
+| :--- | :--- | :--- |
+| 1 | Placeholder blog post / empty images | **Done.** The "Heading / Lorem" was the Blog CTA Card rendering defaults on the published copy. Three posts (document-injuries, PIP coverage, lower-back-sitting) were Draft with unpublished edits; CTA copy set (car-accident CTA on document-injuries, back-pain CTA on lower-back), wrong borrowed caption cleared on document-injuries, all three published. The empty `src` images are "Filed under" topic cards for topics with no image (New Patients, Posture & Desk Work, Pregnancy); they render at 0×0, nothing visible. Cleanup: give those topics images or hide the image when empty. |
+| 2 | Missing SEO title / meta on 2 posts | **Done** (live after publish): titles and descriptions now render. |
+| 3 | Broken "Link" TOC item on blog posts | **Done** earlier today: TOC now builds from the post's H2s (gsap.js `eb4b2fa`). |
+| 4 | TBCE links | **Open.** Needs a check from a US connection before changing. |
+| 5 | Orphaned Privacy / Terms / Resources; staging URL on Terms | **Mostly done.** Footer bottom row: Privacy Policy and Terms & Conditions were hidden with no link; now linked and visible. Terms' Privacy link now points at the page, not the staging URL. Resources footer link deliberately **left out for now** (the section still has placeholder content). |
+| 6 | `<main id="main">` on 4 `/services/*` pages | **Done.** `page_main` was a `div` with no id; now `main#main` on all four. |
+| 7 | Stretched mobile reviews banner | **Done** visually (see re-check). Leftover: mobile file still loads under the desktop one. |
+| 8 | Cutover checks (noindex, sitemap, robots, canonical, schema) | **Schema done 2026-11-29**: site-wide `Chiropractor` + `WebSite` (head code, same `@id` as `/reviews`); `BlogPosting` + `BreadcrumbList` on all 15 posts (template JSON-LD bound to CMS fields); `BreadcrumbList` on Tech Neck and the 4 auto-accident spokes (the only nested pages with a real parent; `/services` and `/conditions` are 404); `FAQPage` built from each page's FAQ accordion (gsap.js `6980b68`). Run Google's Rich Results Test on live URLs after cutover. **noindex:** set by Noman 2026-11-29; not visible on `.webflow.io` (Webflow only outputs it on the custom domain), confirm at cutover. **Still open:** sitemap / robots / canonical (Site settings now, verify at cutover). |
+
+---
+
+## P1/P2 work (2026-11-29)
+
+**Done (live on staging)**
+- `/insurance` HMO line: comma added ("…coverage, so you are not…"), in the Fine Print component.
+- Blog breadcrumb "Home" now has `link-enlarged` (same tap target as the other crumbs).
+- `/resources` featured slider: cards had **no link at all** (the overlay rendered an empty `<button>`). `Card Blog Featured` now has a Link prop and passes the post title as the accessible name. Unnamed buttons: 0.
+- `/categories/*`: card titles are already `h2` now, so no h1 → h3 skip.
+- `/404`: "Back to home" button added; title "Page Not Found | West End Chiropractic" plus a meta description. (The site Nav can't go on 404: Webflow blocks CMS lists on utility pages.)
+- ER warning on the auto-accident pages: triggers as soon as the section enters the screen, and the "Go to an emergency room" copy lands right after the panel (gsap.js `774ca79`).
+
+**Needs the Designer (API can't do it)**
+- `/resources` featured card: on the Card Blog Featured instance, set Link to **Current Blog Post**. Until then each card links to `/resources`.
+- `/thank-you` headings are inverted: hero "You're booked" is `h2`, section "Here's what to expect" is `h1`. Swap the Typography Heading variants.
+- ~~`mailto: ` space and the three `tel:` formats~~ **Done 2026-11-29**: Nav call button, Nav Banner, Button Phone (covers mega menu, nav buttons and every page CTA), Credentials content, schedule hero (tel + mailto) and Thank You card all now `tel:+15124721116` / `mailto:contact@austin-chiropractor.com`; 72 links checked, 0 off-format. Featured card link and `/thank-you` headings done by Noman.
+
+**Still open (needs you):** alt text for large photos, title/description trims, credentials notice re-export, oversized image downsizing, ReviewWave alt/iframe title, topic images, OG images (deferred).
+
+---
+
+## Executive Summary
+
+| Area | Status | Key Findings |
+| :--- | :--- | :--- |
+| **HTTP & Console Health** | Mostly Clean | All 61 pages + 4 pagination routes return HTTP `200`. **0** JS `pageerror`s and **0** console errors on all 53 deeply audited pages. |
+| **Broken Links & Anchors** | **Needs Fixes** | **2 external regulatory links** on `/credentials-compliance` (`db.tbce.texas.gov`, `www.tbce.texas.gov`) failed DNS/timeout; **all 15 blog posts** have a broken `#chiropractic-license` TOC link labeled `"Link"`; **all 4 `/services/*` pages** have a broken `#main` skip link. |
+| **Navigation & Discoverability** | **Needs Fixes** | `/privacy-policy`, `/terms-and-conditions`, and `/resources` are **orphaned** (not linked from the homepage header or footer); `sitemap.xml` returns `404` on staging; `/404` has no header nav or Home link. |
+| **Content & Placeholders** | **Needs Fixes** | `/resources/how-to-document-injuries-for-a-claim` has live `"Heading / Lorem ipsum..."` placeholder copy and 3 empty `src=""` images; `/resources/why-your-lower-back-hurts-after-sitting` has 2 empty `src=""` images; `/insurance` has a missing comma in the HMO sentence. |
+| **SEO & Structured Data** | **Needs Fixes** | **0 / 61** pages have `<link rel="canonical">`. **2 blog posts** have empty `<title>` and missing `<meta name="description">`. **35 / 38** non-blog pages in the main audit lack `og:image` (6 content pages lack all OG/Twitter tags). `/thank-you` has no `noindex` tag in rendered HTML. Only `/reviews` has JSON-LD schema. |
+| **Heading Hierarchy** | Mostly Good | Every content page has 1 `<h1>`. **3 pages** (`/forms`, `/personal-injury-forms`, `/thank-you`) skip from `<h1>` to `<h3>` (no `<h2>`). |
+| **Images & Alt Text** | **Needs Fixes** | 1 visible image missing `alt` (`logo_horiz_24h.png` on `/schedule-appointment`); 16+ large content/hero/author/CTA images have empty `alt=""`; **3 pages** stretch a `390×503` mobile banner to `~1457×607`; `/credentials-compliance` upscales a `620×804` notice to `820×1063`; 20+ images are heavily oversized for their cards. |
+| **Responsive & Mobile** | Good Layout / Minor Fixes | **0 horizontal overflow** on any of the 61 pages across all viewports. Mobile drawer opens/closes cleanly. Tap targets `<24px` remain on blog breadcrumbs, `/reviews` TOC, phone/email links, and `"Read our Google reviews"`. `/new-patients` graph labels drop to `10.9–11.8px` on mobile. |
+| **Accessibility** | **Needs Fixes** | Missing `<main>` landmark on all 4 `/services/*` pages; 4 unnamed `<button class="clickable_btn">` elements on `/resources`; ReviewWave privacy `<iframe>` lacks `title` on 3 pages. |
+
+---
+
+## 1. Site Discovery, Sitemap & Orphaned Pages
+
+1. **`sitemap.xml` returns `404` on staging:** `GET /sitemap.xml` returned HTTP `404`. `robots.txt` returned HTTP `200` with `User-agent: *\nDisallow: /` (expected for `.webflow.io` staging; verify both `robots.txt` and `sitemap.xml` immediately upon production DNS cutover).
+2. **Orphaned pages not linked from header nav or footer on `/`:**
+   - `/privacy-policy`
+   - `/terms-and-conditions`
+   - `/resources` (and consequently all 15 `/resources/*` posts and 8 `/categories/*` archives)
+   - Crawling from `/` discovered 32 main pages + 4 `/reviews?4fc6a7ef_page=*` routes, missing all legal and blog/resource pages because neither the header navigation nor the footer links to them.
+3. **`/404` page lacks navigation and return path:**
+   - Has no `<nav>` / header (`hasNav: false`) and only renders `"Page Not Found / The page you are looking for doesn't exist or has been moved"` above the footer, with no primary button back to `/` or `/schedule-appointment`.
+
+---
+
+## 2. Broken Links, Anchors, External URLs & URI Hygiene
+
+### 2.1 Broken External Links
+Tested across **73 unique base HTTP URLs** collected from all pages:
+- **`/credentials-compliance`** — Two Texas Board of Chiropractic Examiners (TBCE) links failed to resolve/load in both `page.request.get` and real browser `page.goto` (DNS `dig +short` also returned empty on `db.tbce.texas.gov`, `www.tbce.texas.gov`, and `tbce.texas.gov`):
+  - `https://db.tbce.texas.gov/fmi/webd/TBCE_LicenseVerification?homeurl=https://tbce.state.tx.us` → `ERR_NAME_NOT_RESOLVED` (`ENOTFOUND db.tbce.texas.gov`)
+  - `https://www.tbce.texas.gov/complaint.html` → timed out at 12s (`ENOTFOUND www.tbce.texas.gov` via request context)
+  - *Action:* Verify current live TBCE verification and complaint portal URLs from a production network/client and update if TBCE migrated domains.
+- *(Verified working in browser despite automated API bot-blocks: `https://www.hhs.gov/ocr/privacy/hipaa/complaints/` redirects to the live HHS complaint page; `https://www.facebook.com/westendchiropractor/` loads; `https://www.instagram.com/westendchiropracticaustin/`, `https://flhealthsource.gov/telehealth/`, `https://maps.app.goo.gl/ZC1JabG8Tdrwaj4T6`, and `https://theschedulingapp.com/WestEndChiropractic` all return HTTP `200`.)*
+
+### 2.2 Broken In-Page Anchor Links (`#fragment`)
+- **All 15 `/resources/*` blog posts:** Every post's Table of Contents contains a visible link with text **`"Link"`** pointing to **`#chiropractic-license`** (left over from `/credentials-compliance`), which has no matching target ID on blog posts.
+- **All 4 `/services/*` pages** (`/services/chiropractic-adjustments`, `/services/spinal-decompression`, `/services/digital-x-ray`, `/services/personal-injury`): The `"Skip to main content"` link (`href="#main"`) is broken because these 4 pages are missing `<main id="main">` (`hasMain: false`).
+
+### 2.3 Hardcoded Domains & Inconsistent Contact URIs
+- **`/terms-and-conditions`:** Links to hardcoded staging URL `https://west-end-chiropractic-staging.webflow.io/privacy-policy` instead of relative `/privacy-policy`.
+- **`/forms` & `/personal-injury-forms`:** ReviewWave consent widget links to `https://www.austin-chiropractor.com/privacy-policy/`.
+- **`/schedule-appointment`:** Contains a `mailto: contact@austin-chiropractor.com` href with a leading space after `mailto:`.
+- **Inconsistent `tel:` formats sitewide:**
+  - Header utility link: `tel:(512)472-1116` (contains parentheses)
+  - Header/nav CTA & `/credentials-compliance`: `tel:512-472-1116`
+  - Footer: `tel:+15124721116` (recommended standard E.164 format everywhere)
+
+---
+
+## 3. Placeholder Content & Copy Defects
+
+- **`/resources/how-to-document-injuries-for-a-claim`:**
+  - Contains a live placeholder CTA block: `<h2>Heading</h2>` with `"Lorem ipsum dolor sit amet, consectetur adipiscing..."`.
+  - Contains `"Link"` (`#chiropractic-license`) in `"In this article"`.
+  - Contains **3** `<img src="" alt="" class="card_primary_image">` elements with empty `src`.
+- **`/resources/why-your-lower-back-hurts-after-sitting`:**
+  - Contains **2** `<img src="" alt="" class="card_primary_image">` elements with empty `src`.
+- **`/insurance`:**
+  - Missing comma in the HMO disclosure: `"when we look at your coverage so you are not..."` (should be `"...coverage, so you are not..."`).
+
+---
+
+## 4. SEO & Structured Data Audit
+
+### 4.1 Sitewide Gaps
+- **Canonical tags (`<link rel="canonical">`):** Missing on **all 61 pages** (`0 / 61`).
+- **Structured Data (`application/ld+json`):** Only **1 / 61** pages (`/reviews`) outputs JSON-LD (`Chiropractor` schema pointing to `https://www.austin-chiropractor.com/#business`). Homepage, area pages, service pages, condition pages, and blog posts have **0** schema blocks (`LocalBusiness`/`MedicalBusiness`, `FAQPage`, `Article`, `BreadcrumbList`).
+- **Meta `robots` on `/thank-you`:** No `<meta name="robots" content="noindex">` was rendered on `https://west-end-chiropractic-staging.webflow.io/thank-you` (re-verify on the custom domain after cutover; Webflow sometimes suppresses page-level noindex on `.webflow.io`).
+- **`html[lang]`:** Properly set to `en` across all 53 audited pages.
+- **Analytics / Tracking:** GTM and CallRail scripts are absent (`0 / 53`) on staging (expected until launch cutover).
+
+### 4.2 Missing, Duplicate, or Suboptimal Titles & Meta Descriptions
+- **Missing `<title>` AND `<meta name="description">` (Critical):**
+  - `/resources/how-pip-coverage-works-in-texas` (empty `<title>`, no `meta[name="description"]`, missing `og:title`, missing `og:description`)
+  - `/resources/why-your-lower-back-hurts-after-sitting` (empty `<title>`, no `meta[name="description"]`, missing `og:title`, missing `og:description`)
+- **Missing `<meta name="description">`:** `/404`
+- **Duplicate `<meta name="description">`:** `/thank-you` reuses `/schedule-appointment`'s 169-character meta description (`"Book a chiropractic visit at West End Chiropractic..."`).
+- **Titles > 60 characters (16 pages — truncation risk in SERPs):**
+  - `/chiropractor-downtown-austin` (80 chars)
+  - `/services-treatments/auto-accident/car-accident-injury-symptoms` (74 chars)
+  - `/chiropractor-clarksville-austin` (73 chars)
+  - `/services/digital-x-ray` (72 chars)
+  - `/services-treatments/auto-accident/what-doctor-to-see-for-car-accident` (72 chars)
+  - `/insurance` (71 chars)
+  - `/conditions/headaches` (71 chars)
+  - `/services/spinal-decompression` (69 chars)
+  - `/conditions/herniated-bulging-disc` (68 chars)
+  - `/new-patients` (67 chars)
+  - `/services/personal-injury` (66 chars)
+  - `/conditions/lower-back-pain` (66 chars)
+  - `/chiropractor-west-austin` (63 chars)
+  - `/services/chiropractic-adjustments` (62 chars)
+  - `/schedule-appointment` (61 chars)
+  - `/conditions/shoulder-pain` (61 chars)
+- **Titles < 30 characters:** `/thank-you` (`"Thank You"`, 9 chars), `/404` (`"Not Found"`, 9 chars).
+- **Meta Descriptions > 160 characters (19 pages — SERP snippet truncation):**
+  - `/services/personal-injury` (194), `/services/chiropractic-adjustments` (185), `/conditions/sciatica` (182), `/conditions/herniated-bulging-disc` (181), `/chiropractor-downtown-austin` (180), `/conditions/headaches` (171), `/schedule-appointment` (169), `/thank-you` (169), `/chiropractor-west-austin` (169), `/chiropractor-clarksville-austin` (168), `/services/spinal-decompression` (168), `/conditions/neck-pain` (168), `/conditions/migraines` (168), `/services-treatments/auto-accident/car-accident-injury-symptoms` (167), `/chiropractor-rosedale` (166), `/conditions/hip-pain` (164), `/services/digital-x-ray` (163), `/services-treatments/auto-accident/what-doctor-to-see-for-car-accident` (163), `/conditions/shoulder-pain` (163).
+
+### 4.3 Missing Open Graph & Twitter Card Tags
+- **Missing `og:image` on 35 of 38 non-blog pages** (present only on `/`, `/reviews`, `/credentials-compliance`, the 15 blog posts, and the 8 `/categories/*` pages):
+  - Missing on: `/about-dr-morgan`, `/our-team`, `/new-patients`, `/insurance`, `/schedule-appointment`, `/forms`, `/personal-injury-forms`, `/privacy-policy`, `/terms-and-conditions`, `/thank-you`, `/404`, `/resources`, all 4 area pages, all 4 `/services/*` pages, all 5 auto-accident pages, and all 10 `/conditions/*` pages.
+- **Missing `og:title`, `og:description`, and `twitter:card` completely (6 content pages + `/404`):**
+  - `/chiropractor-clarksville-austin`
+  - `/chiropractor-west-austin`
+  - `/chiropractor-rosedale`
+  - `/services/chiropractic-adjustments`
+  - `/services/digital-x-ray`
+  - `/services/personal-injury`
+  - `/404`
+
+---
+
+## 5. Heading Hierarchy Audit (`h1`–`h6`)
+
+- **H1 Presence:** All 61 pages have **1 `<h1>`**. Note that `/categories/neck-pain-headaches` and `/categories/new-patients` animate their `<h1>` via scroll/load, which settled to `"Neck Pain & Headaches"` and `"New Patients"` (`opacity: 1`) after `networkidle`.
+- **Skipped Heading Levels (`<h1>` → `<h3>`, missing `<h2>`):**
+  - `/forms`: `<h1> New Patient Forms` → `<h3> Chronic pain relief is just around the corner.`
+  - `/personal-injury-forms`: `<h1> Personal Injury Forms` → `<h3> Pain relief from your injury is just around the corner.`
+  - `/thank-you`: `<h1> Here's what to expect` → `<h3> What to bring`
+- **Navbar Collapsed `<h3>`s:** 6 `.menu_title` `<h3>` elements live inside the collapsed navigation mega-menu (`display: none`) on every page with the header.
+- **SplitText `<h2>`s on `/reviews`:** `data-split="true"` places visual word spans inside `<span aria-hidden="true">` with an `aria-label` on the parent `<h2>` (so `innerText` reads empty while `aria-label` and `textContent` carry the heading text).
+
+---
+
+## 6. Images, Alt Text & Asset Sizing
+
+### 6.1 Missing or Empty `alt` Attributes
+- **Missing `alt` attribute (`alt` absent):**
+  - `/schedule-appointment`: `https://cdn.reviewwave.com/images/logo_horiz_24h.png` (inside the third-party ReviewWave booking widget).
+- **Empty `alt=""` on large visible non-decorative photos/portraits/CTAs:**
+  - **All 15 `/resources/*` blog posts:** Author headshot (`88×88`, `author-p-1600.avif`) and blog CTA image (`312×172`, `blog-cta-image-p-1600.jpg`) have `alt=""`.
+  - **`/insurance`:** `600×690` (`upfront (1)-p-1600.avif`) and `1457×756` (`exception-bg-p-1600.avif`).
+  - **`/schedule-appointment`:** `1440×1438` (`schedule-hero-bg-p-1600.avif`) and `520×572` (`after-booking.avif`).
+  - **`/thank-you`:** `1440×900` (`schedule-hero-bg-p-1600.avif`).
+  - **`/reviews` & `/chiropractor-west-austin`:** `1440×880` (`west-austin-hero-desktop-p-1600.avif`).
+  - **`/chiropractor-clarksville-austin`:** `1440×880` (`clarksville-hero-desktop-p-1600.avif`).
+  - **`/chiropractor-rosedale`:** `1440×880` (`rosedale-hero-desktop-p-1600.avif`).
+  - **`/services-treatments/auto-accident/car-accident-insurance-options`:** `440×614` (`after-booking.avif`).
+  - **`/services-treatments/auto-accident/why-see-chiropractor-after-accident`:** 3 content photos (`778×669`, `774×665`, `774×665`, `why-see-a-chiro-1/2/3.avif`).
+  - **`/conditions/pregnancy-chiropractic`:** `1441×880` hero (`pregnancy-hero-bg-desktop-p-1600.avif`) and `1444×1043` timeline (`pregancy-timeline-bg-desktop.avif`).
+
+### 6.2 Upscaled Images (Soft / Blurry Rendering)
+- **Mobile banner stretched across full desktop width (~3.7× upscale):**
+  - `6af7f72b27eec5c5e0903801_reviews-banner-mobile.avif` (**natural `390×503`**) is rendered at:
+    - `1457×607` on `/services/personal-injury`
+    - `1454×606` on `/services-treatments/auto-accident`
+    - `1461×609` on `/conditions/pregnancy-chiropractic`
+    - *(Also downloaded while hidden on `/reviews` desktop.)*
+- **`/credentials-compliance`:** `credentials-notice-to-public.avif` (**natural `620×804`**) is upscaled to **`820×1063`** (~1.32×), softening legal notice text.
+- **`/conditions/migraines`:** `migraines-who-large-p-800.webp` (**natural `555×369`**) is rendered at **`361×534`** (1.45× vertical upscale).
+- **`/schedule-appointment`:** `schedule-hero-bg-p-1600.avif` (**natural `1440×1104`**) is rendered at **`1440×1438`** (1.30× vertical upscale).
+- **`/` (Home):** `hero-bg.avif` (**natural `1440×880`**) is rendered at **`1440×981`** (1.11× vertical upscale).
+
+### 6.3 Oversized Assets & Empty-`src` Images
+- **Empty `src=""` `<img>` tags:** 3 on `/resources/how-to-document-injuries-for-a-claim`, 2 on `/resources/why-your-lower-back-hurts-after-sitting`.
+- **Oversized downloads (`naturalWidth > 2.5× renderedWidth`):**
+  - **`/resources`:** `1800×900` to `2400×1200` blog thumbnails rendered at `282×129` and `384×176`; `1440×960` author photo rendered at `44×44`.
+  - **Content pages (Home, About, New Patients, Insurance, Services, Auto Accident, Lower Back, Disc, Migraines, Pregnancy):** `1440×1306` to `1440×2219` photos rendered in `~434×605` to `~565×806` slots.
+- **Lazy-loaded marquee/carousel images:** Review avatars and insurance marquee logos use `loading="lazy"` and remained `complete: false` while offscreen in horizontal tracks (spot-checked CDN URLs all returned HTTP `200`).
+
+---
+
+## 7. Responsive & Mobile Audit (`1440×900`, `768×1024`, `390×844`, `375×667`)
+
+### 7.1 Layout & Overflow
+- **Horizontal overflow:** **0 / 61 pages** had horizontal overflow (`scrollWidth <= innerWidth`) across desktop (`1440`), tablet (`768`), mobile (`390`), and small mobile (`375`).
+- **Mobile navigation drawer (`/` at `390×844`):** Hamburger button (`48×90` box) opens `.w-nav-menu` cleanly (`menuVisible: true`, height `807px`, `docSw: 390`, `overflow: false`).
+- **Fixed/Sticky Header Height:** Measures **`166px`** on `1440×900`, **`141px`** on `768×1024`, **`127px`** on `390×844`, and **`126px`** on `375×667` (~15–19% of mobile/tablet viewport height).
+
+### 7.2 Mobile Tap Targets Below `24×24px` (`390×844`)
+- **All 15 `/resources/*` blog posts (verified across representative posts):**
+  - Breadcrumb `"Home"` link: `44×22px`
+  - Breadcrumb `"More on <topic>"` link: `136–165×22px`
+- **`/services/personal-injury`, `/services-treatments/auto-accident`, `/conditions/pregnancy-chiropractic`:**
+  - `"Read our Google reviews (opens in a new tab)"`: `232×14px`
+- **`/reviews`:**
+  - `"ON THIS PAGE"` button (`63×19px`) and 4 TOC links (`Lower back pain` `46×23px`, `Hip pain` `46×15px`, `Shoulder pain` `46×23px`, `Car accident injuries` `46×23px`)
+- **`/schedule-appointment`, `/privacy-policy`, `/thank-you`, `/credentials-compliance`:**
+  - Inline phone and email links render at `18–19px` height (`87–274×18–19px`).
+- **`/forms` & `/personal-injury-forms`:**
+  - ReviewWave `"privacy policy"` (`93×18px`) and `"Terms of consent"` (`119×18px`).
+
+### 7.3 Mobile Readability & Scroll Animations
+- **`/new-patients` (`390×844` & `375×667`):** Graph labels drop below `12px`:
+  - `.rof-graph__body`: **`11.4px`** at `390px`, **`10.9px`** at `375px`
+  - `.rof-graph__eyebrow`: **`11.8px`** at `375px`
+- **GSAP Scroll-Reveal Threshold on Auto-Accident Spokes:**
+  - On `/services-treatments/auto-accident/car-accident-injury-symptoms` and `/services-treatments/auto-accident/what-doctor-to-see-for-car-accident`, fast scrolling initially left `.warning_banner_text` (`"Go to an emergency room..."`) at `opacity: 0`; slower scrolling/settling animated it to `opacity: 1`. Consider triggering critical ER warning banners immediately or with an earlier ScrollTrigger `start` threshold.
+
+---
+
+## 8. Accessibility Summary
+
+1. **Missing `<main>` landmark & broken `#main` skip link:** All 4 `/services/*` pages lack `<main>` (`#main`), breaking keyboard skip-navigation.
+2. **Missing `<nav>` landmark:** `/404` has no `<nav>`.
+3. **Unnamed buttons on `/resources`:** 4 `<button type="button" class="clickable_btn"></button>` elements have no text or `aria-label` (only the Next/Prev slider arrows have `aria-label`).
+4. **Iframe missing `title`:** `https://cdn.reviewwave.com/embed/rw_privacy_policy.html` on `/schedule-appointment`, `/forms`, and `/personal-injury-forms`.
+5. **Tap targets `<24px` & skipped heading levels:** Listed in Sections 5 and 7.2.
+
+---
+
+## 9. Prioritized Action Checklist
+
+### P0 — Fix Before Launch
+1. **Fix or remove placeholder blog post** `/resources/how-to-document-injuries-for-a-claim` (remove `"Heading / Lorem ipsum..."`, fix 3 empty `src=""` images) and fix 2 empty `src=""` images on `/resources/why-your-lower-back-hurts-after-sitting`.
+2. **Populate missing SEO metadata** (`<title>`, `<meta name="description">`, `og:title`, `og:description`) on `/resources/how-pip-coverage-works-in-texas` and `/resources/why-your-lower-back-hurts-after-sitting`.
+3. **Remove the broken `"Link"` (`#chiropractic-license`) TOC item** from the blog post CMS template (affecting all 15 `/resources/*` posts).
+4. **Verify and fix the two TBCE links** on `/credentials-compliance` (`db.tbce.texas.gov` and `www.tbce.texas.gov/complaint.html`).
+5. **Add footer links** to `/privacy-policy`, `/terms-and-conditions`, and `/resources` (currently orphaned), and replace the hardcoded `west-end-chiropractic-staging.webflow.io/privacy-policy` URL on `/terms-and-conditions` with `/privacy-policy`.
+6. **Add `<main id="main">`** to all 4 `/services/*` pages so the skip link works.
+7. **Swap `reviews-banner-mobile.avif` (`390×503`)** for the full-resolution desktop banner (or proper `srcset`) on `/services/personal-injury`, `/services-treatments/auto-accident`, and `/conditions/pregnancy-chiropractic`.
+8. **Verify `noindex`, `sitemap.xml`, `robots.txt`, canonical tags, and sitewide `Chiropractor`/`MedicalBusiness` JSON-LD** on cutover (and re-check `/thank-you` `noindex` on the live domain).
+
+### P1 — High Priority
+9. **Add `og:image`** across the 35 missing pages and add missing `og:title`, `og:description`, and `twitter:card` on the 6 area/service pages missing them (`/chiropractor-clarksville-austin`, `/chiropractor-west-austin`, `/chiropractor-rosedale`, `/services/chiropractic-adjustments`, `/services/digital-x-ray`, `/services/personal-injury`).
+10. **Add `<link rel="canonical">`** sitewide (Webflow global canonical setting).
+11. **Fix skipped heading levels (`h1` → `h3`)** on `/forms`, `/personal-injury-forms`, and `/thank-you`, and add header nav + a Home CTA to `/404`.
+12. **Add `alt` text** to all large non-decorative content/hero/author/CTA images (Sections 6.1) and request/patch `alt` + `title` on ReviewWave embeds where possible.
+13. **Fix `/new-patients` mobile graph font sizes** (`10.9–11.8px` → `≥14px` or horizontal scroll) and **raise blog breadcrumb / review link tap targets** to `≥24px` height.
+14. **Re-export `/credentials-compliance` notice image** at `≥1640px` width (2× for `820px` slot) and fix the missing comma in `/insurance`'s HMO line.
+
+### P2 — Medium / Polish
+15. **Trim titles > 60 chars (16 pages) and meta descriptions > 160 chars (19 pages)**, and give `/thank-you` a distinct title/description.
+16. **Add `aria-label` to the 4 unnamed `.clickable_btn` elements** on `/resources`.
+17. **Normalize all `tel:` links** to `tel:+15124721116` and remove the leading space in `mailto: contact@austin-chiropractor.com` on `/schedule-appointment`.
+18. **Downsize oversized blog card & content images** (`1800–2400px` assets in `282–555px` slots) and lower the ScrollTrigger `start` threshold for `.warning_banner_text` on the auto-accident spokes.
+
+### Topic archive slug (2026-11-29)
+
+- Blog Topics collection slug renamed `blog-topics` → `categories` (matches Thrive). All 8 `/categories/*` pages return 200, old `/blog-topics/*` 404, `/resources` links updated. Staging published.
+- Live WordPress equivalent: category archives with the base stripped (`/category/x/` 301 → `/x/`). 9 exist, all empty (0 posts) and `noindex`: `arthritis-testimonial`, `auto-accident-testimonial`, `family-care-testimonial`, `herniated-disk-testimonials`, `home-testimonial`, `neck-pain-testimonial`, `new-patient-testimonial`, `staff-testimonial`, `uncategorized`. No blog posts exist on the live site, so there's no 1:1 topic mapping. At cutover, 301 the eight `*-testimonial(s)` archives → `/reviews` and `/uncategorized` → `/resources`.
+
+### Images, alt text and SEO (2026-11-29)
+
+- **Hero backgrounds decorative:** `alt=""` set on the bg images inside Hero Main, Hero Secondary, Hero Tertiary, Thank You Hero and Appointment Hero (About/Team heroes are portraits, kept their alt).
+- **Alt added (asset level):** why-see-a-chiro 1-3, pregnancy timeline covers, after-booking clipboard, Resources author photo, /insurance storefront + exception photo, blog CTA card photo. Re-scan: the only blank alts left are hero backgrounds and the review avatars (decorative).
+- **Oversized CMS images:** 14 blog featured images (1800-2400px) resized to 1600x800 AVIF and swapped in the CMS; 1214KB -> 684KB total. `blog-herniated-bulging-disc` (1200px) and the in-body sitting figure (1520px) left as is.
+- **/thank-you SEO:** title "You're Booked | West End Chiropractic" + its own meta.
+- **Long titles/metas:** 16 titles + 18 metas with shorter versions added to ClickUp "[WEC] Approve SEO titles and meta descriptions" (reopened) for Corey to approve.
+- **Credentials notice:** largest copy online is 623px (`PUBLIC-NOTICE-JPEG.jpg`); needs the original from Corey.
+
+### Booking widget skin (2026-11-29)
+
+- ReviewWave/Aloha scheduler on `/schedule-appointment` restyled to the Figma "Booking Embed · 960" card with CSS only; the RW script still runs the booking. Source: `embeds/reviewwave.css`, loaded from the Schedule page head via jsDelivr pinned to a commit (bump the SHA when the CSS changes, same as gsap.js).
+- Checked live: patient-type step and patient-info step (desktop + 375px, no horizontal scroll). Date/time step checked on a mock built from the widget's own markup, since reaching it needs real patient details. One real click-through to the time list is still worth doing before launch (stop before booking).
+- The widget's flow (patient type, info, week picker) can't be changed by CSS, so the layout differs from the Figma month calendar; colours, type, spacing, cells, slots and buttons follow the design.
