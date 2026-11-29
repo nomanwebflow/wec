@@ -18,6 +18,13 @@ function runWhenLoaded(fn) {
     }
 }
 
+// --- Empty CMS images ---
+// A card whose CMS image field is empty (e.g. topics with no image) renders
+// <img src="">. It shows nothing but is an invalid image; drop it.
+runWhenReady(function removeEmptyImages() {
+    document.querySelectorAll('img[src=""], img:not([src])').forEach((img) => img.remove());
+});
+
 // --- Heading tags ---
 // Typography Heading text set through a component prop override arrives as a
 // <p>, which strips the heading from the outline. Promote it to the level the
@@ -250,7 +257,9 @@ runWhenReady(function initContentToc() {
         const template = toc.querySelector(".content_toc_list_wrap > li");
         const headings = [...article.querySelectorAll("h2")].filter((h) => h.textContent.trim());
         if (!template || !headings.length) {
-            toc.hidden = true;
+            // Remove, not hide: the Designer placeholder ("Link" -> #chiropractic-license)
+            // would otherwise stay in the DOM as a broken anchor.
+            toc.remove();
             return;
         }
         headings.forEach((heading) => {
