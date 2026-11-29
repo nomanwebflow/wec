@@ -361,3 +361,8 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 - Verified with a cold cache at 375, 1023, 1024 and 1440 on `/conditions/sciatica` and `/`, scrolled to the bottom: each slot downloads one copy.
 - Left on purpose: the mobile hero (`loading="eager"`, ~13 KB) still downloads on desktop. Eager images are fetched before CSS applies; making it lazy would delay the main image on phones. Proper fix is a `<picture>` with media sources, which Webflow's image element can't do.
 - Testing note: warm-cache checks show both copies (the memory cache reports them at parse time). Measure in a fresh browser profile.
+
+### ReviewWave alt and iframe title (2026-11-29)
+
+- Site footer script patches the widget as it renders: the "By ReviewWave" logo gets `alt="ReviewWave"`, the privacy iframe gets `title="ReviewWave privacy policy"`. It exits on pages without the widget.
+- Verified on `/schedule-appointment`, `/forms` and `/personal-injury-forms`: 0 images without alt, 0 iframes without title.
