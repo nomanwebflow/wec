@@ -30,20 +30,23 @@
   border-radius: 50%; background: #f3f1ec; color: #2c536d; font-size: 12px; font-weight: 600; line-height: 1;
 }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-number { background: #e8512a; color: #fff; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { display: flex !important; gap: .3em; white-space: nowrap; font-size: 16px; line-height: 1.8; font-weight: 500; color: #2c536d; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-title { font-weight: 600; color: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { display: block !important; font-size: 0; line-height: 0; white-space: nowrap; color: #2c536d; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title::before { content: attr(aria-description); font-size: 16px; line-height: 1.8; font-weight: 500; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-title { color: #0f2d40; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-active .rw-header-progress-title::before { font-weight: 600; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title br { display: none; }
 
 /* Back link sits where the design has the right-aligned header note */
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back { position: absolute; z-index: 2; top: 50%; right: 40px; margin: 0; transform: translateY(-50%); }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap :is(.rw-section-header, .rw-section-back, .rw-section-error) { padding: 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back { position: absolute; z-index: 2; top: 38px; right: 40px; margin: 0; transform: translateY(-50%); }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back button.rw-form-button {
   display: flex; align-items: center; gap: 6px; width: auto; height: auto; margin: 0 !important; padding: 6px 0;
   background: none !important; box-shadow: none !important; border: 0; filter: none;
-  color: #0f2d40 !important; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: #0f2d40 !important; font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: 0; text-transform: none;
 }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back svg { width: 12px; height: 12px; margin: 0; fill: #0f2d40 !important; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { margin: 0; color: #c1272d; font-size: 14px; line-height: 22px; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error:not(:empty) { margin-top: 12px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back svg { width: 10px; height: 10px; margin: 0; fill: #0f2d40 !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { position: absolute; left: 40px; right: 40px; bottom: 2px; margin: 0; color: #c1272d; font-size: 12px; line-height: 20px; }
+
 
 /* Body */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-slide-wrap { border: 0; }
@@ -62,7 +65,7 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button:hover,
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button:focus-visible,
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-button:hover { filter: brightness(.92); }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button svg { fill: #f3f1ec !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner .rw-form-button svg { display: none; }
 
 /* Step: new or existing patient (styled as the design's option cards) */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px; margin: 0 auto; }
@@ -99,7 +102,7 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree a { color: #0f2d40; font-weight: 600; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-field.rw-privacy-agree-chkbox { width: 16px; height: 16px; margin: 3px 0 0; accent-color: #e8512a; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree.invalid { padding: 6px 10px; border: 1.5px solid #e8512a; border-radius: 8px; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom { justify-content: flex-end; margin: 8px 0 0; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom { justify-content: center; margin: 8px 0 0; }
 /* Checkbox drawn in the house style (the browser default renders as a dark square) */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-field.rw-privacy-agree-chkbox {
   appearance: none; -webkit-appearance: none; flex: 0 0 auto; border: 1.5px solid #cfc9bd; border-radius: 4px; background: #fff center / 10px no-repeat; cursor: pointer;
@@ -141,7 +144,7 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-sched-slots-empty { padding: 24px 10%; color: #2c536d; font-size: 14px; line-height: 22px; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker :is(.rw-prev-slots, .rw-next-slots) svg { width: 20px; height: 20px; fill: #2c536d; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day .rw-sched-slot { display: flex; align-items: center; justify-content: center; padding: 0 8px; text-align: center; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-calendar .rw-button .rw-form-button { width: 300px; max-width: 100%; margin-left: auto !important; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-calendar .rw-button .rw-form-button { width: 300px; max-width: 100%; margin: 8px auto 0 !important; }
 
 /* Confirmation + privacy overlay + footer credit */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-confirmation .rw-completed-checkmark { background-color: #e8512a !important; }
@@ -156,8 +159,8 @@
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header { gap: 10px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress { gap: 8px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left::after { width: 16px; margin-left: 2px; }
-  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { display: block !important; white-space: normal; font-size: 13px; line-height: 1.3; }
-  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title br { display: inline; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { white-space: normal; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title::before { font-size: 13px; line-height: 1.3; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back { position: static; margin: 0 0 10px; transform: none; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back.rw-v-hidden { display: none; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section > div,
