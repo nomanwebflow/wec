@@ -874,7 +874,7 @@ runWhenReady(() => {
         return inners;
     }
 
-    function animateHeroBackdrop(tl, heroRoot, bgImageClass) {
+    function animateHeroBackdrop(tl, heroRoot, bgImageClass, startScale) {
         bgImageClass = bgImageClass || "hero_bg_image";
         // DOM order of the mobile/desktop bg images isn't fixed — the CSS picks
         // which one is on screen per breakpoint via a data attribute, so animate
@@ -890,7 +890,8 @@ runWhenReady(() => {
         // the viewport, since the CSS switches the bg image/layout off the
         // section's own inline size, not window width.
         const isMobile = heroRoot.getBoundingClientRect().width < 64 * getRootFontSize();
-        const imageStartScale = isMobile ? 0.92 : 1.08;
+        // startScale overrides the per-breakpoint default (CTA zooms in from larger on every size).
+        const imageStartScale = startScale || (isMobile ? 0.92 : 1.08);
 
         tl.set(topImage, { scale: imageStartScale, autoAlpha: 0 }, 0)
             // Image settles from a slight zoom. Overlay is CSS-driven, never animated here.
@@ -1566,7 +1567,7 @@ runWhenReady(() => {
 
             // Same bg-image treatment as the hero, scoped to this section's own
             // mobile/desktop image pair class.
-            animateHeroBackdrop(tl, sectionRoot, "cta_bg_image");
+            animateHeroBackdrop(tl, sectionRoot, "cta_bg_image", 1.15);
 
             tl.set(sectionRoot, { visibility: "visible" }, 0)
                 .set(words, { yPercent: 115, rotate: 3 }, 0)
