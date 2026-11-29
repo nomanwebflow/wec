@@ -22,7 +22,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 
 ## Redirects
 
-- [ ] **Import `seo-export/redirects-webflow-import.csv`** (84 rows, incl. the 9 WP category archives) in Webflow: Site settings, Publishing, 301 redirects. Every destination returns 200 on staging. The 5 rows below are in it with their current defaults; `/dev` and `/contact.html` are left out.
+- [x] **Import `seo-export/redirects-webflow-import.csv`** (Imported 11-29; all 84 return 301 to the right page on staging. Re-run the check on the live domain after cutover.) (84 rows, incl. the 9 WP category archives) in Webflow: Site settings, Publishing, 301 redirects. Every destination returns 200 on staging. The 5 rows below are in it with their current defaults; `/dev` and `/contact.html` are left out.
 - [ ] **Get Corey's call on 5 rows, then update the map.** Asked in ClickUp subtask [17tkuw6ar97](https://app.clickup.com/t/17tkuw6ar97).
   - `/services-treatments/`: no hub page. It currently goes to `/`.
   - `/online-hot-tub-prescriptions/`: no equivalent page. It currently goes to `/`.

@@ -383,3 +383,9 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 
 - The TOC picked up the H2 of the CTA card embedded in some post bodies ("Hurt in a car accident?"). It now uses only H2s sitting directly in the rich text (`:scope > h2`), gsap.js `1d35931`.
 - Verified on all 15 posts: only document-injuries and lower-back-sitting changed (the CTA heading dropped); every other TOC is unchanged. The Designer placeholder link (`#chiropractic-license`) is also gone from the raw HTML.
+
+### Redirects imported (2026-11-29)
+
+- `seo-export/redirects-webflow-import.csv` (84 rows) imported in Webflow. Checked on staging: 84/84 return 301 to the expected target.
+- Old WordPress URLs with a trailing slash take 2 hops (Webflow strips the slash first, then applies the redirect) and land on a 200. That's Webflow's normal behaviour; Google follows it fine.
+- Re-run the same check against the live domain after DNS cutover.
