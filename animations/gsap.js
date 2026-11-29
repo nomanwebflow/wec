@@ -2794,15 +2794,17 @@ runWhenReady(() => {
                     .to(alertIcon, { keyframes: { rotate: [0, -10, 8, -4, 0] }, duration: 0.5, ease: "power1.inOut" }, 0.75);
             }
             riseWords(tl, words, 0.4);
-            rise(tl, lead, 0.75, { ease: "power1.out" });
-            rise(tl, note, 0.95, { y: 10, duration: 0.55 });
+            // Safety copy: it lands right after the panel instead of trailing the headline.
+            rise(tl, lead, 0.2, { ease: "power1.out" });
+            rise(tl, note, 0.3, { y: 10, duration: 0.55 });
             rise(tl, cards, 0.5, { y: 16, stagger: 0.1, duration: 0.55, ease: "power3.out" });
             if (cardIcons.length) {
                 tl.set(cardIcons, { scale: 0, transformOrigin: "50% 50%" }, 0)
                     .to(cardIcons, { scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(2)" }, 0.7);
             }
 
-            revealSectionOnScroll(sectionRoot, tl);
+            // Reveal as soon as the section enters the screen: the ER warning should never wait on scroll depth.
+            revealSectionOnScroll(sectionRoot, tl, "top 100%");
         });
     });
 
