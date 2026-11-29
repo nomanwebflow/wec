@@ -354,3 +354,10 @@ Tested across **73 unique base HTTP URLs** collected from all pages:
 - Template: `mockups/og-template.html` (render with headless Chrome at 1200×630, `?t1=&t2=&img=&pos=`). Headline/photo per page: `mockups/og-pages.json`.
 - Clarksville, West Austin, Rosedale, Adjustments, Digital X-ray and Personal Injury now also copy their SEO title/description into OG (they had none).
 - CMS pages keep their bound images: blog posts use the featured image; the 8 topic pages share one image.
+
+### Hero and CTA image pairs (2026-11-29)
+
+- Hero (64em) and CTA (50em) mobile/desktop rules now also sit in the site head `<style>`, next to the reviews banner rule. Uses `>=`, so at exactly 1024px the hero no longer shows (and loads) both copies.
+- Verified with a cold cache at 375, 1023, 1024 and 1440 on `/conditions/sciatica` and `/`, scrolled to the bottom: each slot downloads one copy.
+- Left on purpose: the mobile hero (`loading="eager"`, ~13 KB) still downloads on desktop. Eager images are fetched before CSS applies; making it lazy would delay the main image on phones. Proper fix is a `<picture>` with media sources, which Webflow's image element can't do.
+- Testing note: warm-cache checks show both copies (the memory cache reports them at parse time). Measure in a fresh browser profile.
