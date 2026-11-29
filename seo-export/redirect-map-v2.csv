@@ -1,0 +1,99 @@
+source,destination,type,notes
+/,/,,"same URL, no redirect needed"
+/credentials-compliance/,/credentials-compliance,,"same URL, no redirect needed"
+/forms/,/forms,,"same URL, no redirect needed"
+/new-patients/,/new-patients,,"same URL, no redirect needed"
+/online-hot-tub-prescriptions/,/,301,no equivalent page; confirm with Corey
+/our-staff/,/our-team,301,
+/personal-injury-forms/,/personal-injury-forms,,"same URL, no redirect needed"
+/privacy-policy/,/privacy-policy,,"same URL, no redirect needed"
+/request-an-appointment/,/schedule-appointment,301,
+/scheduling/,/schedule-appointment,301,GBP Book button
+/services-treatments/,/,301,no 1:1 page; home (or pick a hub)
+/services-treatments/arthritis/,/services/spinal-decompression,301,per spec
+/services-treatments/auto-accident/,/services-treatments/auto-accident,,"same URL, no redirect needed"
+/services-treatments/auto-accident/car-accident-injury-symptoms/,/services-treatments/auto-accident/car-accident-injury-symptoms,,"same URL, no redirect needed"
+/services-treatments/auto-accident/car-accident-insurance-options/,/services-treatments/auto-accident/car-accident-insurance-options,,"same URL, no redirect needed"
+/services-treatments/auto-accident/what-doctor-to-see-for-car-accident/,/services-treatments/auto-accident/what-doctor-to-see-for-car-accident,,"same URL, no redirect needed"
+/services-treatments/auto-accident/why-see-chiropractor-after-accident/,/services-treatments/auto-accident/why-see-chiropractor-after-accident,,"same URL, no redirect needed"
+/services-treatments/family-care/,/conditions/pregnancy-chiropractic,301,per spec
+/services-treatments/herniated-disc/,/conditions/herniated-bulging-disc,301,per spec
+/services-treatments/low-back-pain/,/conditions/lower-back-pain,301,
+/services-treatments/migraines/,/conditions/migraines,301,
+/services-treatments/neck-pain/,/conditions/neck-pain,301,
+/services-treatments/spinal-decompression/,/services/spinal-decompression,301,
+/terms-and-conditions/,/terms-and-conditions,,"same URL, no redirect needed"
+/testimonials-category/arthritis-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/auto-accident-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/family-care-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/herniated-disk-testimonials/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/home-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/neck-pain-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/new-patients/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/services-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/testimonials-category/staff-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
+/x-footer/,/,301,"theme template page, not real content"
+/dev,,410,410 Gone (Webflow cannot send 410; drop or 301 to home)
+/contact.html,/mailto:contact@austin-chiropractor.com,302,carry over as-is
+/testimonial/staff-1,/our-team,301,"legacy Yoast redirect, flattened to final page"
+/staff,/our-team,301,"legacy Yoast redirect, flattened to final page"
+/appointments.html,/schedule-appointment,301,"legacy Yoast redirect, flattened to final page"
+/services.html,/,301,"legacy Yoast redirect, flattened to final page"
+/austin-spinal-decompression.html,/conditions/herniated-bulging-disc,301,"legacy Yoast redirect, flattened to final page"
+/west-end-chiropractic.html,/,301,"legacy Yoast redirect, flattened to final page"
+/your-trusted-chiropractor-in-austin-tx-backup__trashed,/,301,"legacy Yoast redirect, flattened to final page"
+/new-home,/,301,"legacy Yoast redirect, flattened to final page"
+/new-chiropractic-patients-forms-information-faqs,/new-patients,301,"legacy Yoast redirect, flattened to final page"
+/new-chiropractic-patients-forms-information-faqs-2,/new-patients,301,"legacy Yoast redirect, flattened to final page"
+/services-and-treatments,/,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/neck-pain,/conditions/neck-pain,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/low-back-pain,/conditions/lower-back-pain,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/arthritis,/services/spinal-decompression,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/migraine,/conditions/migraines,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/auto-accident,/services-treatments/auto-accident,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/herniated-disc,/conditions/herniated-bulging-disc,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments-2/family-care,/conditions/pregnancy-chiropractic,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/neck-pain-treatment,/conditions/neck-pain,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/low-back-pain-chiropractor,/conditions/lower-back-pain,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/herniated-disc-chiropractor,/conditions/herniated-bulging-disc,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/arthritis-chiropractor,/services/spinal-decompression,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/arthritis-chiropractor-2,/services/spinal-decompression,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/herniated-disc-chiropractor-2,/conditions/herniated-bulging-disc,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/migraine-chiropractor,/conditions/migraines,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/migraine-chiropractor-2,/conditions/migraines,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident-chiropractor/car-accident-injury-symptoms,/services-treatments/auto-accident/car-accident-injury-symptoms,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident-chiropractor/car-accident-insurance-options,/services-treatments/auto-accident/car-accident-insurance-options,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident-chiropractor/what-doctor-to-see-for-car-accident,/services-treatments/auto-accident/what-doctor-to-see-for-car-accident,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident-chiropractor/why-see-chiropractor-after-accident,/services-treatments/auto-accident/why-see-chiropractor-after-accident,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident/car-crash-symptoms-to-get-checked-out,/services-treatments/auto-accident/car-accident-injury-symptoms,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident/insurance-tips-for-car-accident-victims,/services-treatments/auto-accident/car-accident-insurance-options,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident/what-kind-of-doctor-should-i-see,/services-treatments/auto-accident/what-doctor-to-see-for-car-accident,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident/why-should-i-see-a-chiropractor-after-an-auto-accident,/services-treatments/auto-accident/why-see-chiropractor-after-accident,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/auto-accident/family-care-kids-elderly-pregnancy,/conditions/pregnancy-chiropractic,301,"legacy Yoast redirect, flattened to final page"
+/services-treatments/family-care-kids-elderly-pregnancy,/conditions/pregnancy-chiropractic,301,"legacy Yoast redirect, flattened to final page"
+/our-staff-2,/our-team,301,"legacy Yoast redirect, flattened to final page"
+/hot-tub-prescriptions-from-the-comfort-of-your-home,/,301,"legacy Yoast redirect, flattened to final page"
+/west-end-chiropractic-schedule-your-appointment-online-now,/schedule-appointment,301,"legacy Yoast redirect, flattened to final page"
+/west-end-chiropractic-our-privacy-policies-and-hipaa,/privacy-policy,301,"legacy Yoast redirect, flattened to final page"
+/west-end-chiropractic-terms-and-conditions-of-use,/terms-and-conditions,301,"legacy Yoast redirect, flattened to final page"
+/forms-2,/personal-injury-forms,301,"legacy Yoast redirect, flattened to final page"
+/scheduling-1/new-patient,/schedule-appointment,301,"legacy Yoast redirect, flattened to final page"
+/shop,/,301,"legacy Yoast redirect, flattened to final page"
+/category/arthritis-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/arthritis-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/auto-accident-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/auto-accident-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/family-care-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/family-care-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/herniated-disk-testimonials/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/herniated-disk-testimonials/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/home-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/home-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/neck-pain-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/neck-pain-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/new-patient-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/new-patient-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/staff-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/staff-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
+/category/uncategorized/,/resources,301,"WP category archive (empty, noindex) -> Resources"
+/uncategorized/,/resources,301,"WP category archive (empty, noindex) -> Resources"
