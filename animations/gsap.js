@@ -1522,21 +1522,29 @@ runWhenReady(() => {
         sections.forEach((sectionRoot) => {
             const headerWords = splitHeadingIntoWords(sectionRoot, ".card-group_header .u-heading");
             const headerCopy = sectionRoot.querySelector(".card-group_header .u-text.u-rich-text");
-            const cards = sectionRoot.querySelectorAll(".card_primary_wrap");
+            const cards = sectionRoot.querySelectorAll(".card_primary_element");
+            const content = sectionRoot.querySelectorAll(".card_primary_content");
+            const imgs = sectionRoot.querySelectorAll(".card_primary_image");
 
             const tl = gsap.timeline({ paused: true });
 
             tl.set(sectionRoot, { visibility: "visible" }, 0)
                 .set(headerWords, { yPercent: 115, rotate: 3 }, 0)
                 .set(headerCopy, { opacity: 0, y: 14 }, 0)
-                .set(cards, { opacity: 0, y: 20 }, 0)
+                .set(cards, { clipPath: roundedClip("100% 0px 0px 0px") }, 0)
+                .set(content, { y: 24 }, 0)
+                .set(imgs, { scale: 1.15, yPercent: 6 }, 0)
                 // Headline rises word by word out of its mask.
                 .to(headerWords, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0)
                 // Paragraph settles in slower and plainer — it's secondary, not a feature.
                 .to(headerCopy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.4)
-                // The pricing/cost cards rise in sequence, slower and more spaced
-                // out than the usual card stagger so each one reads individually.
-                .to(cards, { opacity: 1, y: 0, duration: 0.85, stagger: 0.2, ease: "power3.out" }, 0.6);
+                // Cards wipe up out of their own frames one after another, same
+                // beat as the Team hero portraits, while their contents settle.
+                .to(cards, { clipPath: roundedClip("0% 0px 0px 0px"), duration: 1.2, stagger: 0.14, ease: "power4.inOut" }, 0.5)
+                .to(content, { y: 0, duration: 1.3, stagger: 0.14, ease: "power3.out" }, 0.55)
+                .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.5)
+                // Drop the clip once open so hover states and focus rings aren't cropped.
+                .set(cards, { clearProps: "clipPath" });
 
             revealSectionOnScroll(sectionRoot, tl);
         });
