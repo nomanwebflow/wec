@@ -76,7 +76,7 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-patient-type .rw-section-inner .rw-form-button:focus-visible { border-color: #e8512a; background: rgba(232, 81, 42, .07) !important; filter: none; }
 
 /* Step: patient info */
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact h2.instructions { margin: 0 0 20px; color: #0f2d40; font-size: 18px; line-height: 26px; font-weight: 600; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-inner h2.instructions { margin: 0 0 20px !important; color: #0f2d40; font-size: 18px !important; text-align: left !important; line-height: 26px; font-weight: 600; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 16px; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.rw-half .rw-field { width: calc(50% - 8px); margin: 0; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.rw-full .rw-field { width: 100%; }
@@ -100,7 +100,6 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-field.rw-privacy-agree-chkbox { width: 16px; height: 16px; margin: 3px 0 0; accent-color: #e8512a; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-agree.invalid { padding: 6px 10px; border: 1.5px solid #e8512a; border-radius: 8px; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact .rw-field-row.no-margin-bottom { justify-content: flex-end; margin: 8px 0 0; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-contact h2.instructions { text-align: left; }
 /* Checkbox drawn in the house style (the browser default renders as a dark square) */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-field-row .rw-field .rw-form-field.rw-privacy-agree-chkbox {
   appearance: none; -webkit-appearance: none; flex: 0 0 auto; border: 1.5px solid #cfc9bd; border-radius: 4px; background: #fff center / 10px no-repeat; cursor: pointer;
