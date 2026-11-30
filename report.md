@@ -538,3 +538,8 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - Native Webflow dropdowns kept underneath, so keyboard, screen reader and the click/ArrowDown fixes are unchanged. Panels stay full width (WEC's are mega panels), so Tedy's sideways panel follow and pointer arrow were not ported.
 - Verified on staging at 1440: About to Conditions, height 408 to 579px, crossfade done by ~200ms, no transform on the content.
 - Site footer bumped to `e8ad721`.
+
+## Home intro video loads only when the modal opens (2026-11-30)
+
+- The Intro component's HTML Embed had the YouTube URL in `src`, so the browser loaded the player on every home page view, before `gsap.js` could strip it. The embed now uses `data-src` (and a real title), which the existing modal script already reads.
+- Verified on staging: zero YouTube requests on page load; opening the modal loads `embed/SXer3feK3-Y?...&autoplay=1&rel=0`; closing removes `src` again.
