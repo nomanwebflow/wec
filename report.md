@@ -462,3 +462,12 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - The ClickUp brand rule (tasks 86akn623p, 86akn6m0y) is: "Casey Morgan D.C." or "Dr. Casey Morgan", never combined. Scanned all 47 static pages and blog posts on staging: no "Dr. Casey Morgan, D.C." anywhere.
 - The audit's stricter "full name first on every page" reading comes from per-doc checklists, and the copy docs for /new-patients and the auto accident pages themselves use only "Dr. Morgan". No change.
 - /forms and /personal-injury-forms "Download PDF" link: not needed (Noman).
+
+### Booking widget at 280-480px (2026-11-30)
+
+- **Step header:** each step now shares the header width (`flex: 1 1 0`) instead of keeping its one-line width, so "Choose a Date and Time" is no longer cut off. At 400px and below the connector line is dropped and titles are 12px.
+- **Error line:** ReviewWave sets `width: 100%` on `.rw-section-error`; with our absolute `left/right` it ran 64px past the card. Now `width: auto`, inset to the header padding.
+- **Week row (date step):** days flex down from 40px (31px at 390, 25px at 320, 19px at 280); arrows 32px (28px at 340 and below); month label hidden at 400 and below, where it collided.
+- **Root cause found on the way:** `.rw-section` is a flex item in RW's slider with `min-width: auto`, so wide content widened the section past the card (clipped). Now `min-width: 0`.
+- Verified live at 480, 390, 360, 320 and 280 (stylesheet `3526bc4`): step 2 and the error end inside the card, no horizontal scroll. Date step checked on a mock of the widget's markup (it needs real patient details to reach).
+- Not changed: the nav banner status line ("Closed, opens today at 8:00 AM") wraps to two lines at 280px. It's the site-wide nav, not the widget.
