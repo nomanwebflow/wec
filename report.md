@@ -578,3 +578,4 @@ Five images only existed as 390-488px files and were stretched on tablets. Re-cu
 - Verified live: at 768/1000 every one now loads a file wider than it renders (e.g. Casey 1400 -> 840, CTA 1170 -> 768).
 - Not done: the auto accident intro photo (430x620, black shirt with clipboard). Its original isn't in Figma, Marc's finals or the WordPress set.
 - Old assets left in Webflow, not deleted.
+- Follow-up: the 53-page scan found the old sign banner still on `/conditions/pregnancy-chiropractic`, inside the separate **Reviews Static** component. Swapped it to the new banner too. All five old assets are now deleted (soft delete); none of the 53 pages referenced them.
