@@ -2454,12 +2454,17 @@ runWhenReady(() => {
             const headerText = sectionRoot.querySelector(".form_embed_header_text");
             const buttons = sectionRoot.querySelectorAll(".form_embed_card .button_main_wrap");
             const divider = sectionRoot.querySelector(".form_embed_divider");
-            const items = sectionRoot.querySelectorAll(".list_item");
+            // Directions steps: the list component (.list_item), or a plain rich-text
+            // <ol> (the forms pages now use one; its numbers are CSS ::before markers,
+            // so they ride in with their item).
+            const listItems = sectionRoot.querySelectorAll(".list_item");
+            const items = listItems.length ? listItems : sectionRoot.querySelectorAll(".form_embed_layout > .content_text li");
             const numbers = sectionRoot.querySelectorAll(".list_number");
             const signoff = sectionRoot.querySelector(".form_embed_layout > .u-text.u-rich-text:last-child");
 
             const topWords = headings[0] ? splitHeadingIntoWords(headings[0], "h1, h2, h3") : [];
-            const bottomWords = headings[1] ? splitHeadingIntoWords(headings[1], "h1, h2, h3") : [];
+            // The directions heading is a <p> styled as h3 on the forms pages.
+            const bottomWords = headings[1] ? splitHeadingIntoWords(headings[1], "h1, h2, h3, p") : [];
 
             // Part one: the form card.
             const top = gsap.timeline({ paused: true });
