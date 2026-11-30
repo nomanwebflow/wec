@@ -521,3 +521,13 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - **/reviews category headings at 200% text:** each word is an inline-block for the reveal, so "Pregnancy"/"Headaches" (340-349px at 64px) couldn't fit a 294px column. Page head: `@container (width < 14em) { .reviews_header h2 { font-size: min(2rem, 100cqi / 6.2) } }`; only matches large text on narrow screens. Live: normal 32.6px unchanged, 200% now 47px and inside the column.
 - **Blog share buttons at 200% text:** `.blog_share_list` was `nowrap` (5 x 80px ran to 512px). Blog template head: `flex-wrap: wrap`. Live: 2 rows at 200%, 1 row at normal.
 - **Left on purpose (unchanged):** inline phone/email/HHS links under 24px (WCAG 2.5.8 inline exception; ReviewWave consent links are the embed's), /new-patients graph at 280px, and 1440px desktop backgrounds on 2560px screens (ultrawide only).
+
+### Nav fixes from the stress test (2026-11-30)
+
+- **Typo:** "Tai and Gabb keep your visits easy and on time." -> "Gabby" (Menu component; desktop + drawer).
+- **Hover then click closed the menu (desktop >=1440):** Webflow opens these dropdowns on hover and toggles on mouseup, so the click after a hover closed it. gsap.js `6b2e6b4` stops that mouseup when the menu is already open; moving away still closes it. Keyboard Enter/Space still toggle.
+- **Drawer with a mouse (<1440, e.g. 1366 laptops):** hover opened the accordions and the click closed them. Hover events are now ignored inside `.nav_mobile_wrap`, so click opens and click closes. Touch phones unaffected (tap opens, tap closes; checked at 390 with touch).
+- **ArrowDown:** on a desktop trigger it now opens the menu and focuses its first link (Escape closes as before).
+- **Short screens (1440x500/550), not a bug:** `.nav_dropdown_mega_scroll` already caps the panel to the screen and scrolls (with `data-lenis-prevent`); the wheel reaches the last Conditions link. The stress test measured link positions without scrolling.
+- **Escape in the drawer, not a bug:** closed it at all 7 sizes tested. The "stuck orange label" didn't reproduce either.
+- Site footer bumped to `6b2e6b4`; all verified live.
