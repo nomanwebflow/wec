@@ -562,3 +562,19 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - `sizes` is a reserved attribute in Webflow, so a small script at the top of the site head sets `sizes="100vw"` on `[data-hero-image="mobile"]` (About Hero: `(min-width: 64em) 50vw, 100vw`) as the parser adds each image, then disconnects at DOMContentLoaded.
 - Verified live at 390/768/1000/1440 on /forms, a condition page, /about-dr-morgan and home: every hero now loads a file at least as wide as it renders. Phones pick the same file as before; tablets may fetch the small file once from the preload scanner.
 - Not covered: images that only exist as small files (no larger variant to pick), e.g. the CTA mobile background and reviews banner mobile (390px, stretched to 768 on tablets), the home Casey card and new-visit photo (488px), auto accident intro (430px). These need larger exports.
+
+## Small images re-exported at full resolution (2026-11-30)
+
+Five images only existed as 390-488px files and were stretched on tablets. Re-cut from the originals at the exact same framing and aspect, AVIF, alt text and folders copied from the old assets:
+
+| Image | Where | Old | New | Source |
+|---|---|---|---|---|
+| Casey portrait | Home, Team section | 488x549 | 1400x1575 (63 KB), `6b0d60855c49e1cc9e61ce3f` | Figma raw (4096) |
+| X-ray consult | Home, Process section | 400x400 | 1400x1400 (75 KB), `6b0d6086ceb4ba98108299ca` | Figma raw (4096) |
+| Clipboard | Home, New Visit section | 488x476 | 1400x1366 (39 KB), `6b0d6086377477a8b6abe411` | Figma raw (4096) |
+| CTA background, mobile | CTA component (31 pages) | 390x561 | 1170x1683 (185 KB), `6b0d608607f7f0fa28be7eac` | Figma raw `lb-a` |
+| Sign banner, mobile | Reviews CMS component | 390x503 | 1170x1509 (79 KB), `6b0d60863c04acb2c3173907` | Figma raw `sign-a` |
+
+- Verified live: at 768/1000 every one now loads a file wider than it renders (e.g. Casey 1400 -> 840, CTA 1170 -> 768).
+- Not done: the auto accident intro photo (430x620, black shirt with clipboard). Its original isn't in Figma, Marc's finals or the WordPress set.
+- Old assets left in Webflow, not deleted.
