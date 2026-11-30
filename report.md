@@ -477,3 +477,9 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - "SPINAL DECOMPRESSION" in the cost card stayed 32px at every width, and the single word "DECOMPRESSION" (286px) overflowed the card header below ~390px (208px wide at 320).
 - Page head CSS on /services/spinal-decompression only: the cost header is a size container and the title is `min(2rem, 100cqi / 9.8)`. 32px wherever it fits (desktop unchanged); 28px at 390, 21px at 320, 17px at 280.
 - Scoped to this page on purpose: the other cost cards ("YOUR FIRST VISIT") wrap fine at 32px and are untouched. Verified live at 280/320/390/1440, no horizontal scroll.
+
+### Nav banner status line on small phones (2026-11-30)
+
+- "Closed, opens today at 8:00 AM" wrapped to two lines at 280px and sat 2px from the top of the 36px bar.
+- Site head CSS: `.nav_banner_status_text` font is `clamp(12px, (100vw - 4rem) / 19.5, 14px)` with line-height 1.2. 14px from ~335px up (desktop unchanged); 13px at 320, 12px at 280. Sized for the longest status the worker writes ("Closed, opens Wednesday at 8:00 AM", 271px at 14px), which only appears with special hours; at 280 that one still wraps but both lines sit 7px inside the bar.
+- Verified live on / and /schedule-appointment at 280/320/390/1440: one line each.
