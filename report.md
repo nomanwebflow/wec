@@ -587,3 +587,10 @@ Five images only existed as 390-488px files and were stretched on tablets. Re-cu
 - Mobile/desktop pairs keep their loading as before (mobile `eager`, desktop `lazy`), so phones still never download the desktop copy and the desktop copy only loads at >=64em.
 - The single-image heroes (About, Team first portrait, Appointment, Thank You) were `loading="lazy"`, which cancels most of the priority boost, so they're now `loading="eager"` too.
 - Verified in the live HTML on /, a condition page, /forms, /about-dr-morgan, /our-team, /schedule-appointment and /thank-you.
+
+## Blog post template: CTA band + no self-links (2026-11-30)
+
+From qa-report-2026-11-30 item 1-5.
+- **CTA band:** added the shared CTA component between "Keep reading" and the footer, heading "Ready to figure out what's going on?" (Figma Resource Post frame), Book Your Visit (-> /schedule-appointment) + Call (512) 472-1116. Applies to all 15 posts.
+- **Current post no longer listed in "Most read" / "Keep reading":** the API can't set Webflow's "exclude current item" filter, so the lists fetch one extra post (Most read 5 -> 6, Keep reading 4 -> 5), template head CSS hides the extra one, and a footer script removes the card that links to the current page. Without JS the lists render as before. Proper fix later: tick "exclude current item" on both lists in the Designer and drop the script/CSS/limits.
+- Verified on 3 posts: Most read shows 5 other posts; Keep reading shows 4 others, except on posts whose topic only has 3 other posts (e.g. how-to-document-injuries-for-a-claim shows 3).
