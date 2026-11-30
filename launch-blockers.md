@@ -51,7 +51,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 - [x] No placeholder blog posts go live. Remove the Lorem ipsum CTA and the "Link" TOC item from `how-to-document-injuries-for-a-claim`, or launch Resources with real posts only. (Done 11-28: CTA copy set, TOC builds from H2s.)
 - [x] Thank You: set noindex. Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
 - [x] Blog post template: bind the OG image in the Designer. (Done 11-28. Re-check the Thank You noindex tag on the live domain.)
-- [ ] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases").
+- [x] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases"). (Done 11-30, also on the auto accident hub hero.)
 
 ## Booking (Aloha / ReviewWave widget on /schedule-appointment)
 

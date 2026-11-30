@@ -422,3 +422,15 @@ From the 61-page link scan. Verified on staging after publishing.
 - New groups: Hero (7 heroes, incl. Hero Tertiary moved from Services), Blog (5, four had no group), Legal (Credentials, Privacy, Terms content), Page Sections (24 one-page sections). "Section" now holds only shared sections (CTA, FAQs, Reviews CMS, Card Group, Split, Cost Panel, Contact, Location, Employers, Warning, Timeline Cover, New Patient Form).
 - Renamed "Blot Related" → "Blog Related"; fixed Terms Content's description (it had the Privacy Policy text).
 - Unused (0 instances, left in place): Personal Injury Form, Services Who (Auto Accident), Blog Related, Starter JS/CSS, Page Starter, Block, Visual Video, Typography Plain.
+
+### Copy and brand audit fixes (2026-11-30)
+
+From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
+
+- **Home:** "in most cases you pay nothing out of pocket" (car accident card); "Read Dr. Morgan's full story" and "besides Dr. Morgan" (team strip); Process steps now "Get a real evaluation" / "Get a real plan", with the copy-doc step 2 text (same-visit X-ray walkthrough); Pregnancy service card has its own text; Desk & Tech Neck card no longer repeats its title in the paragraph; "Pinched nerve" → `/conditions/sciatica`, "Chronic pain from sitting all day" → `/conditions/neck-pain/tech-neck`.
+- **/insurance:** removed "and using it does not raise your rates" (PIP bold kept); coverage steps now numbered 1, 2, 3.
+- **/services-treatments/auto-accident:** hero softened to "in most cases you pay nothing out of pocket".
+- **/about-dr-morgan:** "Dr. Morgan takes the lead".
+- Already resolved before this pass: "Alex" in the nav, the /thank-you placeholder date (hidden without params), empty-src/placeholder images, `/post/...` TOC placeholder.
+
+**Open, needs a decision:** reviews naming former staff (Holly, Jenny, Alex) and "best chiropractor" reviews on /reviews and the area pages; "Dr. Morgan" before "Casey Morgan D.C." on 5 pages; forms widget yellow buttons; content gaps vs copy docs (/our-team section 3, /new-patients wording, shared cost card copy, insurance-options FAQ, area-page closing line, home team strip and FAQ Q3, 250+ vs 265+ review count).
