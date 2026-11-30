@@ -2930,13 +2930,9 @@ runWhenReady(() => {
             if (!prev) return; // nothing open: let the normal CSS open run
             const fromH = visibleHeight(prev);
             clearTimeout(restore);
-            // Moving right along the nav slides the new content in from the
-            // right, moving left from the left.
-            const dir = dds.indexOf(target) > dds.indexOf(prev) ? 1 : -1;
-
-            // Carousel: the old panel's content (as it looks right now, even
-            // mid-slide) is cloned into the new panel as a ghost layer, so both
-            // slides sit inside one white frame and travel together.
+            // The old panel's content (as it looks right now, even mid-fade) is
+            // cloned into the new panel as a ghost layer, so both sit inside one
+            // white frame and crossfade there.
             dds.forEach((d) => d.panel.querySelectorAll(".nav_slide_ghost").forEach((g) => g.remove()));
             const ghost = prev.panel.cloneNode(true);
             ghost.classList.add("nav_slide_ghost");
@@ -2960,21 +2956,17 @@ runWhenReady(() => {
 
             const slides = [...target.panel.children];
             target.panel.appendChild(ghost);
-            // Short travel + crossfade reads as one surface shifting, not a
-            // slideshow. expo.out answers the hover instantly, then settles.
-            const move = { duration: 0.5, ease: "expo.out" };
 
-            // overflow:hidden clips both layers inside the white panel.
+            // Morph: the white panel eases to the new height (0.4s) while the
+            // old and new content crossfade in place (0.2s). No sideways travel:
+            // the surface changes shape, the content just swaps.
             gsap.fromTo(
                 target.panel,
                 { height: fromH > 0 ? fromH : "auto", overflow: "hidden", position: "relative" },
-                { height: "auto", ...move, clearProps: "height,overflow,position" }
+                { height: "auto", duration: 0.4, ease: "power2.out", clearProps: "height,overflow,position" }
             );
-            gsap.set(slides, { opacity: 0 });
-            gsap.fromTo(slides, { x: dir * 120 }, { x: 0, ...move, clearProps: "transform" });
-            gsap.to(slides, { opacity: 1, duration: 0.3, delay: 0.06, ease: "power1.out", clearProps: "opacity" });
-            gsap.to(ghost, { x: -dir * 80, ...move });
-            gsap.to(ghost, { opacity: 0, duration: 0.18, ease: "power1.out", onComplete: () => ghost.remove() });
+            gsap.fromTo(slides, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", clearProps: "opacity" });
+            gsap.to(ghost, { opacity: 0, duration: 0.2, ease: "power1.out", onComplete: () => ghost.remove() });
             // Give the old toggle time to drop w--open, then hand the lists
             // back to the CSS transitions. setTimeout, not gsap.delayedCall, so
             // a paused GSAP ticker (hidden tab) can never leave them stuck.
