@@ -555,3 +555,10 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - Centre crop of the 2400x1600 final at the slot's 774x758 aspect, exported 1548x1516 AVIF (90 KB). Asset `6b0d588b9988411c390ba3e8`, alt text set, filed in the old image's folder. The final is cropped tighter than the raw Figma used, so the framing is slightly closer than Figma's.
 - Old asset `6b03cae2270a43e4717821ac` is no longer used on that card; not deleted.
 - Verified live at 1440.
+
+## Hero images sharp on tablets (2026-11-30)
+
+- Mobile hero images show full width up to 1024px, but Webflow wrote `sizes` from the Designer's mobile width (390px Hero Tertiary, 780px Hero Secondary, 488px About Hero). Tablets and small laptops got a 390-800px file stretched to the screen (e.g. `/forms` at 1000px: 390 -> 1000).
+- `sizes` is a reserved attribute in Webflow, so a small script at the top of the site head sets `sizes="100vw"` on `[data-hero-image="mobile"]` (About Hero: `(min-width: 64em) 50vw, 100vw`) as the parser adds each image, then disconnects at DOMContentLoaded.
+- Verified live at 390/768/1000/1440 on /forms, a condition page, /about-dr-morgan and home: every hero now loads a file at least as wide as it renders. Phones pick the same file as before; tablets may fetch the small file once from the preload scanner.
+- Not covered: images that only exist as small files (no larger variant to pick), e.g. the CTA mobile background and reviews banner mobile (390px, stretched to 768 on tablets), the home Casey card and new-visit photo (488px), auto accident intro (430px). These need larger exports.
