@@ -443,3 +443,10 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - **/new-patients:** "Bring your insurance card if you have one. Send it with your forms and we'll look into your coverage..." (removed "We verify your benefits by phone"); final CTA "Come find out what is going on" / "About 30 minutes, and you leave knowing what is actually happening in your back."
 - **Review counts:** the Ratings Badge already reads the GBP Reviews Count collection (265 today). The home Intro line was hardcoded "250+"; it now carries `data-gbp-reviews` and a site-footer script copies the badge's synced number into it (fallback 265+). Proper fix in the Designer: replace that line with a Collection List on GBP Reviews Count bound to Review Count. The share (OG) images still say "250+" baked into the image.
 - Not changed (judgment calls): home team strip 2 vs 3 cards, shared cost card copy, /new-patients graph labels and "Normally $165".
+
+### Cost card and rating text (2026-11-30)
+
+- **/services/chiropractic-adjustments:** restored the copy doc's "Using insurance?" carrier paragraph in the cost card, above "Paying yourself?".
+- **Shared cost card copy:** checked against the copy docs; every claim is already approved elsewhere (no separate bill, reads X-rays himself, price before you commit). No change.
+- **Home team strip:** Casey's feature card sits directly above the Tai/Gabby strip, so all three are shown. No change.
+- **Worker:** `wec-reviews-sync` now also writes `rating-text` ("5.0") to GBP Reviews Count; deployed on the Thenomandesign Cloudflare account.
