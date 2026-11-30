@@ -301,6 +301,8 @@ async function syncAggregateStats(env, reviews) {
 
   const col = `/collections/${env.WEBFLOW_STATS_COLLECTION_ID}/items`;
   const fieldData = { rating: avg, "review-count": reviews.length };
+  // Number fields render 5 as "5"; the site shows "5.0", so also write a text copy.
+  if (avg !== null) fieldData["rating-text"] = avg.toFixed(1);
   if (env.GBP_PLACE_ID) fieldData["place-id"] = env.GBP_PLACE_ID;
   if (env.GBP_MAPS_URL) fieldData["maps-url"] = env.GBP_MAPS_URL;
   await wf(env, col, { method: "PATCH", body: JSON.stringify({ items: [{ id: env.WEBFLOW_STATS_ITEM_ID, fieldData }] }) });
