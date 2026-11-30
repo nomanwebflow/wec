@@ -53,11 +53,13 @@
   color: #0f2d40 !important; font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: 0; text-transform: none;
 }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-back svg { width: 10px; height: 10px; margin: 0; fill: #0f2d40 !important; }
-.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { position: absolute; left: 40px; right: 40px; bottom: 2px; margin: 0; color: #c1272d; font-size: 12px; line-height: 20px; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { position: absolute; left: 40px; right: 40px; bottom: 2px; width: auto; margin: 0; color: #c1272d; font-size: 12px; line-height: 20px; }
 
 
 /* Body */
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-slide-wrap { border: 0; }
+/* Sections are flex items in RW's slider; without this they grow to their content's min width and the card clips them. */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-slide-wrap .rw-section { min-width: 0; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section > div,
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section .rw-section-inner { padding: 32px 40px; }
 
@@ -188,4 +190,39 @@
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day { width: 40px; height: 48px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-sched-slots .rw-sched-slots-inner .rw-day { grid-template-columns: repeat(2, 1fr); }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-privacy-policy { top: 64px; padding: 16px 20px; }
+
+  /* Steps share the header width instead of keeping their one-line width (step 2 was cut off below ~480px). */
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress { flex: 1 1 0; min-width: 0; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-number { flex: 0 0 28px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title { min-width: 0; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left::after { flex: 0 0 16px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { left: 20px; right: 20px; }
+
+  /* Week row: 7 days + 2 arrows fit the card. Days flex down from 40px; was a fixed 384px row. */
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range { display: flex; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker { display: flex; flex: 1 1 auto; min-width: 0; margin: 0; gap: 4px; justify-content: space-between; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap { flex: 1 1 0; min-width: 0; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day { width: 100%; max-width: 40px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) { flex: 0 0 auto; height: 48px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) .rw-inner-wrap { width: 32px; height: 32px; }
+}
+
+@media (max-width: 400px) {
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap { padding: 16px 14px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-error { left: 14px; right: 14px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-left::after { display: none; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header .rw-header-progress-title::before { font-size: 12px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section > div,
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section .rw-section-inner { padding: 20px 14px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-dow { font-size: 10px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day .rw-day-dom { font-size: 14px; }
+  /* Month repeats on every day and collides at this width; the day number and name are enough. */
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-day .rw-day-mo { display: none; }
+}
+
+@media (max-width: 340px) {
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range { gap: 2px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker { gap: 2px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) .rw-inner-wrap { width: 28px; height: 28px; }
+  .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-dow { font-size: 9px; }
 }
