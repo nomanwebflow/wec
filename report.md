@@ -471,3 +471,9 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - **Root cause found on the way:** `.rw-section` is a flex item in RW's slider with `min-width: auto`, so wide content widened the section past the card (clipped). Now `min-width: 0`.
 - Verified live at 480, 390, 360, 320 and 280 (stylesheet `3526bc4`): step 2 and the error end inside the card, no horizontal scroll. Date step checked on a mock of the widget's markup (it needs real patient details to reach).
 - Not changed: the nav banner status line ("Closed, opens today at 8:00 AM") wraps to two lines at 280px. It's the site-wide nav, not the widget.
+
+### Spinal Decompression cost title on small screens (2026-11-30)
+
+- "SPINAL DECOMPRESSION" in the cost card stayed 32px at every width, and the single word "DECOMPRESSION" (286px) overflowed the card header below ~390px (208px wide at 320).
+- Page head CSS on /services/spinal-decompression only: the cost header is a size container and the title is `min(2rem, 100cqi / 9.8)`. 32px wherever it fits (desktop unchanged); 28px at 390, 21px at 320, 17px at 280.
+- Scoped to this page on purpose: the other cost cards ("YOUR FIRST VISIT") wrap fine at 32px and are untouched. Verified live at 280/320/390/1440, no horizontal scroll.
