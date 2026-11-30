@@ -548,3 +548,10 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 
 - Added `loading="lazy"` to the iframe inside the shared **iFrame** component (Visual group, 10 instances: the Contact section map and any other iframe embeds). `src`/`title` prop bindings unchanged.
 - Verified on staging: home page sends 0 Maps requests on load (map sits ~11,300px down) and loads it on scroll. On /schedule-appointment the map is only ~2,000px below the fold, inside Chrome's native lazy-load distance, so it still loads early there; that's browser behaviour, not a miss.
+
+## Personal injury "Find it" photo matches Figma (2026-11-30)
+
+- Swapped the "Find it" card image on `/services/personal-injury` to Marc's touched-up final `_7R40652` (Dr. Morgan pointing at the X-ray with two patients), the photo in the Figma frame.
+- Centre crop of the 2400x1600 final at the slot's 774x758 aspect, exported 1548x1516 AVIF (90 KB). Asset `6b0d588b9988411c390ba3e8`, alt text set, filed in the old image's folder. The final is cropped tighter than the raw Figma used, so the framing is slightly closer than Figma's.
+- Old asset `6b03cae2270a43e4717821ac` is no longer used on that card; not deleted.
+- Verified live at 1440.
