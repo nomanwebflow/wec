@@ -483,3 +483,8 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - "Closed, opens today at 8:00 AM" wrapped to two lines at 280px and sat 2px from the top of the 36px bar.
 - Site head CSS: `.nav_banner_status_text` font is `clamp(12px, (100vw - 4rem) / 19.5, 14px)` with line-height 1.2. 14px from ~335px up (desktop unchanged); 13px at 320, 12px at 280. Sized for the longest status the worker writes ("Closed, opens Wednesday at 8:00 AM", 271px at 14px), which only appears with special hours; at 280 that one still wraps but both lines sit 7px inside the bar.
 - Verified live on / and /schedule-appointment at 280/320/390/1440: one line each.
+
+### Process tabs overflow flags (2026-11-30)
+
+- **Vertical (`.process_tabs_wrap`, 1024-1040px):** not a bug. The reveal in `initProcessSection` starts each card's content at `y: 20` and rises to 0 (~1.3s after trigger) while the card fades in from 0, so card 3 is briefly 20px under the wrap's clipped edge. The 2px on cards 1-2 is the progress bar at `bottom: -2px`. Left as is.
+- **Horizontal (`.process_tabs_card_wrap`, 991-1008px):** `.process_tabs_card_image` transitioned `all`, so crossing 53em slid `left: 26.625rem -> 0` over 400ms. Class now transitions `opacity, clip-path` only (the tab-state properties). Verified: 50ms after resizing 1040 -> 1000 the image is flush with the card, and the desktop tab cross-fade still runs. Note: GSAP sets inline `transition: none` on these images while it drives the tab cycle, so the class transition only applies when GSAP isn't running.
