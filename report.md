@@ -531,3 +531,10 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - **Short screens (1440x500/550), not a bug:** `.nav_dropdown_mega_scroll` already caps the panel to the screen and scrolls (with `data-lenis-prevent`); the wheel reaches the last Conditions link. The stress test measured link positions without scrolling.
 - **Escape in the drawer, not a bug:** closed it at all 7 sizes tested. The "stuck orange label" didn't reproduce either.
 - Site footer bumped to `6b2e6b4`; all verified live.
+
+## Nav dropdown switch: Tedy-style morph (2026-11-30)
+
+- Moving between About, Services and Conditions no longer slides the content sideways. The white panel eases to the new height (0.4s, power2.out) and the old and new content crossfade in place (0.2s), the same feel as the Tedy reference nav.
+- Native Webflow dropdowns kept underneath, so keyboard, screen reader and the click/ArrowDown fixes are unchanged. Panels stay full width (WEC's are mega panels), so Tedy's sideways panel follow and pointer arrow were not ported.
+- Verified on staging at 1440: About to Conditions, height 408 to 579px, crossfade done by ~200ms, no transform on the content.
+- Site footer bumped to `e8ad721`.
