@@ -502,3 +502,14 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - /forms and /personal-injury-forms: the "Directions to West End Chiropractic Clinic" steps didn't animate. The section is now a rich-text `<ol>` under a `<p>` heading, but `initFormsEmbedSection` still looked for `.list_item` / `.list_number` and split only h1-h3, so nothing matched.
 - gsap.js `5c5812d`: falls back to `.form_embed_layout > .content_text li` when there's no `.list_item`, and splits the heading from a `<p>`. The orange numbers are CSS markers, so they come in with their step. Site footer bumped to `5c5812d`.
 - Verified live on both pages: steps rise in one by one (opacity 0 -> 1, y 12 -> 0) when the divider scrolls into view.
+
+### Sharp mobile hero images for tablets (2026-11-30)
+
+- Four mobile hero images were only 390x451, stretched 2-2.6x on 768-1008px tablets (4-5x on retina iPads). Re-cut each from its full-size original at the same framing, 1170x1353 (3x the slot), AVIF 59-113 KB, saved in `assets/hero-mobile-1170/`:
+  - `home-hero-mobile-1170.avif` (/), from the Figma original (4094x2108; crop covers 1797px of real width).
+  - `services-hero-mobile-1170.avif` (lower back, sciatica, herniated disc), Figma original 4096x2731 (2355px).
+  - `shoulder-hero-mobile-1170.avif` (shoulder pain), Marc's `_7R40670.jpg` 2400x1600 (1200px).
+  - `hero-tertiary-bg-mobile-1170.avif` (forms x2, credentials, privacy, terms), Figma original 4096x2731 (2094px).
+- No upscaling anywhere: every crop has at least 1200px of real pixels. Framing matched to the live images by image matching; checked side by side.
+- Swapped in Webflow: Hero Main component image (home) and the "Mobile" prop on each Hero Secondary / Hero Tertiary instance (9 pages). Old 390px assets stay in the Assets folder, unused. Alt text copied over.
+- Verified live: all 10 pages load the 1170px file; at 1008px it displays at 0.86x (was 2.58x). Phones also get the 1170 file (no srcset on API uploads), which suits 3x phone screens; ~60-110 KB vs ~12-29 KB before.
