@@ -434,3 +434,12 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - Already resolved before this pass: "Alex" in the nav, the /thank-you placeholder date (hidden without params), empty-src/placeholder images, `/post/...` TOC placeholder.
 
 **Open, needs a decision:** reviews naming former staff (Holly, Jenny, Alex) and "best chiropractor" reviews on /reviews and the area pages; "Dr. Morgan" before "Casey Morgan D.C." on 5 pages; forms widget yellow buttons; content gaps vs copy docs (/our-team section 3, /new-patients wording, shared cost card copy, insurance-options FAQ, area-page closing line, home team strip and FAQ Q3, 250+ vs 265+ review count).
+
+### Copy gaps and review count sync (2026-11-30)
+
+- **Area pages (Clarksville, West Austin, Rosedale):** CTA body now "Book your first visit and find out what's going on. Follow-up visits take a few minutes." (copy docs).
+- **FAQs (CMS):** home "What insurance do you take?" ends with "We are not a Medicaid provider."; added "How soon can I be seen?" to Car Accident Insurance Options.
+- **/our-team:** reviews section header "Patients mention them by name". The doc's body line can't be added through props (the Reviews CMS component has no body prop); add it in the Designer if wanted.
+- **/new-patients:** "Bring your insurance card if you have one. Send it with your forms and we'll look into your coverage..." (removed "We verify your benefits by phone"); final CTA "Come find out what is going on" / "About 30 minutes, and you leave knowing what is actually happening in your back."
+- **Review counts:** the Ratings Badge already reads the GBP Reviews Count collection (265 today). The home Intro line was hardcoded "250+"; it now carries `data-gbp-reviews` and a site-footer script copies the badge's synced number into it (fallback 265+). Proper fix in the Designer: replace that line with a Collection List on GBP Reviews Count bound to Review Count. The share (OG) images still say "250+" baked into the image.
+- Not changed (judgment calls): home team strip 2 vs 3 cards, shared cost card copy, /new-patients graph labels and "Normally $165".
