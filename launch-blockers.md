@@ -52,6 +52,10 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 - [x] Thank You: set noindex. Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
 - [x] Blog post template: bind the OG image in the Designer. (Done 11-28. Re-check the Thank You noindex tag on the live domain.)
 - [x] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases"). (Done 11-30, also on the auto accident hub hero.)
+- [ ] `/new-patients`: run two copy-doc differences by Corey before launch.
+  - The graph labels are reworded from the doc, e.g. "Not all the way to the top" instead of "Not all the way back to high school".
+  - "Normally $165" is left out.
+  - Either keep staging as is, or restore the doc wording.
 
 ## Booking (Aloha / ReviewWave widget on /schedule-appointment)
 

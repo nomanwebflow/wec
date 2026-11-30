@@ -450,3 +450,15 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - **Shared cost card copy:** checked against the copy docs; every claim is already approved elsewhere (no separate bill, reads X-rays himself, price before you commit). No change.
 - **Home team strip:** Casey's feature card sits directly above the Tai/Gabby strip, so all three are shown. No change.
 - **Worker:** `wec-reviews-sync` now also writes `rating-text` ("5.0") to GBP Reviews Count; deployed on the Thenomandesign Cloudflare account.
+
+### Share images without the review count (2026-11-30)
+
+- All 36 static-page share images now read "5.0 stars on Google" instead of "5.0 stars, 250+ Google reviews", so they can't go stale. Only the rating line changed; the rest of each image is the 11-29 render.
+- New assets in the same Assets folder (`og-*.jpg`, uploaded 11-30); the 11-29 copies are still in the folder, unused. `mockups/og-template.html` updated to match.
+- Verified on staging: every page's `og:image` points at its new asset.
+
+### Doctor naming check (2026-11-30)
+
+- The ClickUp brand rule (tasks 86akn623p, 86akn6m0y) is: "Casey Morgan D.C." or "Dr. Casey Morgan", never combined. Scanned all 47 static pages and blog posts on staging: no "Dr. Casey Morgan, D.C." anywhere.
+- The audit's stricter "full name first on every page" reading comes from per-doc checklists, and the copy docs for /new-patients and the auto accident pages themselves use only "Dr. Morgan". No change.
+- /forms and /personal-injury-forms "Download PDF" link: not needed (Noman).
