@@ -543,3 +543,8 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 
 - The Intro component's HTML Embed had the YouTube URL in `src`, so the browser loaded the player on every home page view, before `gsap.js` could strip it. The embed now uses `data-src` (and a real title), which the existing modal script already reads.
 - Verified on staging: zero YouTube requests on page load; opening the modal loads `embed/SXer3feK3-Y?...&autoplay=1&rel=0`; closing removes `src` again.
+
+## Google Maps iframes lazy-load (2026-11-30)
+
+- Added `loading="lazy"` to the iframe inside the shared **iFrame** component (Visual group, 10 instances: the Contact section map and any other iframe embeds). `src`/`title` prop bindings unchanged.
+- Verified on staging: home page sends 0 Maps requests on load (map sits ~11,300px down) and loads it on scroll. On /schedule-appointment the map is only ~2,000px below the fold, inside Chrome's native lazy-load distance, so it still loads early there; that's browser behaviour, not a miss.
