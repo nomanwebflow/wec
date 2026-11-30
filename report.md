@@ -580,3 +580,10 @@ Five images only existed as 390-488px files and were stretched on tablets. Re-cu
 - Old assets left in Webflow, not deleted.
 - Follow-up: the 53-page scan found the old sign banner still on `/conditions/pregnancy-chiropractic`, inside the separate **Reviews Static** component. Swapped it to the new banner too. All five old assets are now deleted (soft delete); none of the 53 pages referenced them.
 - Also re-exported the clipboard "after booking" photo (488x580 -> 1400x1664, 41 KB, asset `6b0d6485204628da6829e7ea`) from the same 4096px Figma original, exact framing. Swapped in the **After Booking** component (`/schedule-appointment`) and the **Split Uneven (Image Right)** instance on `/services-treatments/auto-accident/car-accident-insurance-options`. Old asset `6b03cbbcfe20067cd1ad0641` no longer referenced; not deleted.
+
+## fetchpriority="high" on above-the-fold hero images (2026-11-30)
+
+- Added `fetchpriority="high"` to the hero image in every hero component: Hero Main and Hero Secondary/Tertiary (both mobile and desktop copies), About Hero, Team Hero (first portrait), Appointment Hero background, Thank You Hero background.
+- Mobile/desktop pairs keep their loading as before (mobile `eager`, desktop `lazy`), so phones still never download the desktop copy and the desktop copy only loads at >=64em.
+- The single-image heroes (About, Team first portrait, Appointment, Thank You) were `loading="lazy"`, which cancels most of the priority boost, so they're now `loading="eager"` too.
+- Verified in the live HTML on /, a condition page, /forms, /about-dr-morgan, /our-team, /schedule-appointment and /thank-you.
