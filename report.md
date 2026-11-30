@@ -511,5 +511,6 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
   - `shoulder-hero-mobile-1170.avif` (shoulder pain), Marc's `_7R40670.jpg` 2400x1600 (1200px).
   - `hero-tertiary-bg-mobile-1170.avif` (forms x2, credentials, privacy, terms), Figma original 4096x2731 (2094px).
 - No upscaling anywhere: every crop has at least 1200px of real pixels. Framing matched to the live images by image matching; checked side by side.
-- Swapped in Webflow: Hero Main component image (home) and the "Mobile" prop on each Hero Secondary / Hero Tertiary instance (9 pages). Old 390px assets stay in the Assets folder, unused. Alt text copied over.
+- Swapped in Webflow: Hero Main component image (home) and the "Mobile" prop on each Hero Secondary / Hero Tertiary instance (9 pages). Old 390px assets deleted 11-30 after a scan of every page found no references. Alt text copied over.
 - Verified live: all 10 pages load the 1170px file; at 1008px it displays at 0.86x (was 2.58x). Phones also get the 1170 file (no srcset on API uploads), which suits 3x phone screens; ~60-110 KB vs ~12-29 KB before.
+- **Designer follow-up:** Hero Secondary and Hero Tertiary still have the deleted lower-back / sign images as their *default* "Mobile" image (no page uses the defaults; every instance now sets its own). If a new page adds either hero without setting Mobile, it will show no mobile image. Set the defaults to `services-hero-mobile-1170` / `hero-tertiary-bg-mobile-1170` in the Designer (the API can't set image defaults).
