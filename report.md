@@ -517,7 +517,7 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 
 ### Remaining responsive items, round 2 (2026-11-30)
 
-- **/about-dr-morgan hero:** one 488x556 image filled the full-width 1008px tablet slot (2.17x). Re-cut from the Figma original (4096x2731; crop covers 2298px of real width) at 1464x1668, AVIF 79 KB, same framing and colour (checked by fit). Swapped inside the About Hero component; asset `about-hero-1464.avif`, alt copied. Live: 0.69x at 1008, 0.33x at 1440. Old `about-hero.avif` kept in Assets, now unused.
+- **/about-dr-morgan hero:** one 488x556 image filled the full-width 1008px tablet slot (2.17x). Re-cut from the Figma original (4096x2731; crop covers 2298px of real width) at 1464x1668, AVIF 79 KB, same framing and colour (checked by fit). Swapped inside the About Hero component; asset `about-hero-1464.avif`, alt copied. Live: 0.69x at 1008, 0.33x at 1440. Old `about-hero.avif` deleted 11-30 (no page referenced it).
 - **/reviews category headings at 200% text:** each word is an inline-block for the reveal, so "Pregnancy"/"Headaches" (340-349px at 64px) couldn't fit a 294px column. Page head: `@container (width < 14em) { .reviews_header h2 { font-size: min(2rem, 100cqi / 6.2) } }`; only matches large text on narrow screens. Live: normal 32.6px unchanged, 200% now 47px and inside the column.
 - **Blog share buttons at 200% text:** `.blog_share_list` was `nowrap` (5 x 80px ran to 512px). Blog template head: `flex-wrap: wrap`. Live: 2 rows at 200%, 1 row at normal.
 - **Left on purpose (unchanged):** inline phone/email/HHS links under 24px (WCAG 2.5.8 inline exception; ReviewWave consent links are the embed's), /new-patients graph at 280px, and 1440px desktop backgrounds on 2560px screens (ultrawide only).
