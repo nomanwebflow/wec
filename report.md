@@ -496,3 +496,9 @@ From `copy-brand-audit-2026-11-30.md`. Verified on staging after publishing.
 - **Not a bug:** /reviews CTA "hidden" at 2560. The page grows as images and reviews load (14,720 -> 18,687px), so the stepped scroll never reached the CTA; it reveals once on screen. Blog share buttons and /reviews H2s did not overflow at 200% in the re-check.
 - **Left on purpose:** inline phone/email/HHS links under 24px tall (WCAG 2.5.8 exempts links inside a sentence; ReviewWave consent links are the embed's). 12px `u-text-style-xsmall` and /new-patients graph labels (design scale; graph already noted 11-29).
 - **Open, needs new assets:** 4 mobile hero images are only 390px wide and stretch 2-2.6x on 768-1008px tablets (4-5x on retina iPads): `home-hero-mobile` (/), `services-hero-mobile` (lower back, sciatica, herniated disc), shoulder-pain hero, `hero-tertiary-bg-mobile` (forms x2, credentials, privacy, terms). Other 27 heroes are 768-780px+. Fix: re-export these four at ~1080px wide from the Figma frame, same crop, AVIF. Watermark SVGs scale fine (vector); `cta-bg-desktop` at 2560 is ultrawide-only.
+
+### Forms directions steps animate again (2026-11-30)
+
+- /forms and /personal-injury-forms: the "Directions to West End Chiropractic Clinic" steps didn't animate. The section is now a rich-text `<ol>` under a `<p>` heading, but `initFormsEmbedSection` still looked for `.list_item` / `.list_number` and split only h1-h3, so nothing matched.
+- gsap.js `5c5812d`: falls back to `.form_embed_layout > .content_text li` when there's no `.list_item`, and splits the heading from a `<p>`. The orange numbers are CSS markers, so they come in with their step. Site footer bumped to `5c5812d`.
+- Verified live on both pages: steps rise in one by one (opacity 0 -> 1, y 12 -> 0) when the divider scrolls into view.
