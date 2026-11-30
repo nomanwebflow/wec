@@ -2995,6 +2995,58 @@ runWhenReady(() => {
         );
     })();
 
+    // --- Nav dropdowns: hover, click and keyboard play nicely together ---
+    // Webflow's dropdowns are set to open on hover, and a click toggles them.
+    // With a mouse that meant: hover opens the menu, the click that follows
+    // closes it again. Capture-phase listeners run before Webflow's own.
+    (function initNavDropdownInput() {
+        const desk = document.querySelector(".nav_desktop_wrap");
+        const drawer = document.querySelector(".nav_mobile_wrap");
+        const isOpen = (t) => t.getAttribute("aria-expanded") === "true";
+
+        // Desktop: a mouse click on a trigger whose menu is already open (it
+        // opened on hover) keeps it open; moving away closes it as before.
+        // Webflow toggles on mouseup (its "tap"), so that is the event to stop.
+        // Keyboard Enter/Space don't fire mouseup and still toggle.
+        document.addEventListener("mouseup", (e) => {
+            const t = e.button === 0 && e.target.closest && e.target.closest(".nav_desktop_wrap .w-dropdown-toggle");
+            if (!t || !isOpen(t)) return;
+            e.stopImmediatePropagation();
+        }, true);
+
+        // Drawer (below 1440px): menus there are accordions; a mouse passing
+        // over one must not open it, so the click opens and closes it.
+        if (drawer) {
+            const stopHover = (e) => {
+                if (e.target.closest && e.target.closest(".nav_mobile_wrap .w-dropdown")) e.stopPropagation();
+            };
+            ["mouseover", "mouseout", "mouseenter", "mouseleave"].forEach((type) =>
+                document.addEventListener(type, stopHover, true)
+            );
+        }
+
+        if (!desk) return;
+        desk.querySelectorAll(".nav_dropdown_component").forEach((dd) => {
+            const toggle = dd.querySelector(":scope > .w-dropdown-toggle");
+            const list = dd.querySelector(":scope > .w-dropdown-list");
+            if (!toggle || !list) return;
+            // (Short windows need nothing here: .nav_dropdown_mega_scroll already
+            // caps its height to the screen, scrolls, and carries data-lenis-prevent.)
+            // ArrowDown on a trigger opens its menu and moves to the first link.
+            toggle.addEventListener("keydown", (e) => {
+                if (e.key !== "ArrowDown") return;
+                e.preventDefault();
+                const focusFirst = () => {
+                    const first = list.querySelector("a[href]");
+                    if (first) first.focus();
+                };
+                if (isOpen(toggle)) return focusFirst();
+                toggle.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+                setTimeout(focusFirst, 60);
+            });
+        });
+    })();
+
     // --- Resources slider dots: keep the 8px dot, give it a 24px tap area ---
     // ponytail: CSS injected here because Webflow styles can't set ::after.
     if (document.querySelector(".resources_slider_dots")) {
