@@ -579,7 +579,7 @@ Five images only existed as 390-488px files and were stretched on tablets. Re-cu
 - Not done: the auto accident intro photo (430x620, black shirt with clipboard). Its original isn't in Figma, Marc's finals or the WordPress set.
 - Old assets left in Webflow, not deleted.
 - Follow-up: the 53-page scan found the old sign banner still on `/conditions/pregnancy-chiropractic`, inside the separate **Reviews Static** component. Swapped it to the new banner too. All five old assets are now deleted (soft delete); none of the 53 pages referenced them.
-- Also re-exported the clipboard "after booking" photo (488x580 -> 1400x1664, 41 KB, asset `6b0d6485204628da6829e7ea`) from the same 4096px Figma original, exact framing. Swapped in the **After Booking** component (`/schedule-appointment`) and the **Split Uneven (Image Right)** instance on `/services-treatments/auto-accident/car-accident-insurance-options`. Old asset `6b03cbbcfe20067cd1ad0641` no longer referenced; not deleted.
+- Also re-exported the clipboard "after booking" photo (488x580 -> 1400x1664, 41 KB, asset `6b0d6485204628da6829e7ea`) from the same 4096px Figma original, exact framing. Swapped in the **After Booking** component (`/schedule-appointment`) and the **Split Uneven (Image Right)** instance on `/services-treatments/auto-accident/car-accident-insurance-options`. Old asset `6b03cbbcfe20067cd1ad0641` deleted after a scan of 38 pages and 15 posts found no references.
 
 ## fetchpriority="high" on above-the-fold hero images (2026-11-30)
 
