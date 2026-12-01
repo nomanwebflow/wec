@@ -226,3 +226,9 @@
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range :is(.rw-prev-date, .rw-next-date) .rw-inner-wrap { width: 28px; height: 28px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-date-picker .rw-date-range .rw-week-picker .rw-day-wrap .rw-dow { font-size: 9px; }
 }
+
+/* The card is white but sits in the dark hero, so it inherited color-scheme: dark and the
+   browser drew native dropdown lists ("How did you hear about us?") dark, while Webflow's
+   base CSS sets option text to black: dark on dark. Keep the card's form controls light. */
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form { color-scheme: light; }
+.hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form :is(select, option, optgroup) { color: #0f2d40; background-color: #fff; }
