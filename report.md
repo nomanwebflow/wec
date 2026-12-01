@@ -626,3 +626,8 @@ Follow-up to the heading fix. Full sweep of 40 pages at 390 with 200% text (with
 - Auto Accident hub: Figma Fix = Dr. Morgan adjusting a patient's hip, Document = hands typing visit notes. Staging had the generic smiling-patient and upper-back photos. Exported both from Figma at 3x of their mobile slots (342x368 -> 1026x1104, 342x292 -> 1026x876), AVIF q62: `auto-accident-fix-it.avif` 6b0e68a6d89ce0c126e6d6b9 (74 KB), `auto-accident-document-it.avif` 6b0e68a636c0960bd76dcacf (33 KB), alt text on the assets.
 - Why See a Chiropractor After an Accident: Fix and Document already matched Figma; Find was the spine-model consult photo, now the X-ray monitor photo (`service-processes-1`, same shot Figma uses).
 - Verified live on all three pages.
+
+### 200% text size: mobile nav logo (2026-12-01)
+- At 390 with 200% text the phone and menu buttons doubled to 96px (3rem) and squeezed the logo from 150px to 38px.
+- Added to the same Global Styles large-text block: the two nav icon buttons stay a fixed 56px (above the 44px tap-target minimum, icon 28px), tighter gaps, and the logo flexes up to its normal 9.375rem.
+- Verified live: 390 @200% logo 154px wide (normal 150px), buttons 56px; 320 @200% logo 84px and still aligned with the page margins. Normal text at 320/390/768 and the desktop nav at 1440 unchanged.
