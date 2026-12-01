@@ -676,3 +676,12 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Card titles no longer auto-hyphenate ("reim-bursement"), page-scoped CSS in the page footer code.
 - Telehealth line is linked (added in the Designer) to https://www.flhealthsource.gov/telehealth; the text drops the trailing slash the old page had ("…/telehealth/").
 - Motion (page code, head + footer): the site script already animates the two card groups and the split section. A page script adds the same beats to the rest: hero (headline words rise, copy, buttons, divider, trust items, photo wipes open from the copy side), How It Works footnote and button, the warning card wipe, the video wipe and list items, and the fee section (eyebrow, headline words, buttons, call line, divider, fine print). Hero content is hidden from the head only while the script runs, with a 3s fail-safe, a noscript fallback and the site's gsap-not-found class. Reduced motion: no animation, everything shown. Checked at 1440 and 375: no console errors, nothing left hidden after scrolling.
+
+## 12-01: pre-review gap pass
+
+- Home "Pain that won't let up": image moved to the right (Split "Position Desktop" off), matching Figma.
+- Home final CTA headline: "Ready to figure out what's going on?" (Figma and homepage-copy.md; was the component default "Find out what is actually causing it"). Home instance only.
+- /insurance employers callout: no tinted box, just the orange bar on the page background, more space above (site head CSS, `.employers_wrap .card_quote_element`), matching Figma.
+- ReviewWave forms "Get Started" button: site primary style (orange gradient, white, sentence case) via site head CSS on `.rw-btn-consent`. The "Terms of consent" `#` link is ReviewWave's.
+- Checked, no change: home card 4 "Desk & Tech Neck Care" follows home-symptom-list.md V2; New Patients "Finding us" content is the Location section (address, hours, parking), as in Figma; the "What this costs" checklist cards are in Figma.
+- Not done: /our-team "Half of our Google reviews mention the front desk…" line. Figma's reviews section has no body line, and the Reviews CMS Header slot can't be filled through the API (Designer: drop a Typography Paragraph into the slot). /404 redesign not built yet.
