@@ -69,6 +69,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 ## Accounts and DNS
 
 - [ ] **Webflow CMS site plan,** billed to Casey.
+- [ ] **Ask Corey: www or bare domain as the main one?** The live WordPress site redirects `www.austin-chiropractor.com` to `austin-chiropractor.com`, so all schema URLs, `@id`s, breadcrumbs and llms.txt now use the bare domain (changed 12-01; they used `www.` before). Confirm the bare domain stays the default in Webflow and Cloudflare at cutover. If Corey wants `www` instead, switch the schema (site head, /reviews, blog template, 5 breadcrumb pages) and llms.txt back to `www.`, and make `www` the Webflow default domain.
 - [ ] **Cloudflare.** Corey moves the nameservers from GoDaddy and adds Noman to the account. Then set the Webflow DNS records and the Workers.
   - Redirect rules to add in Cloudflare (not in Webflow): `/contact.html` → `/schedule-appointment` (301). Remove the Webflow `/contact.html` rule at the same time so only one redirects.
   - After the hot tub page is built: `/hot-tub-prescriptions-from-the-comfort-of-your-home` → `/online-hot-tub-prescriptions` (301), in Webflow or Cloudflare.
