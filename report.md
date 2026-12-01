@@ -601,3 +601,11 @@ From qa-report-2026-11-30 item 9 (WCAG 1.4.4).
 - Fix: a new embed in the **Global Styles** component: `@container (width < 14em) { .page_wrap :is(h1, h2, h3, h4) { font-size: min(var(--_text-style---font-size), 100cqi / 7) } }`. The em condition follows the user's text size, so it only matches large text in a narrow column; it can only shrink a heading, never grow it.
 - Verified live on /, /reviews, /credentials-compliance: 390 @200% headings 64px -> 42px with no H1/H2 overflow; 390 normal and 1440 unchanged (33.3/32.6px and 48/40px).
 - Still clipped at 200% on home (not in the report, different cause): small card titles inside side-by-side layouts that don't stack: team card names, "How it works" step titles, review author names. Needs those layouts to stack at large text.
+
+### Condition pages: "Find it, fix it" tab photos match Figma mobile (2026-12-01)
+- Figma mobile frames use one photo per step on every condition page: Find = X-ray monitor, Fix = smiling patient in blue polo, Keep = Dr. Morgan adjusting a patient face-down. Staging had Fix and Keep the other way round.
+- Exported both straight from Figma at 3x of the 342x292 mobile slot (1026x876, sources are 4096px), AVIF q62: `condition-fix-it.avif` 6b0e61b455c012b143710c88 (62 KB), `condition-keep-it.avif` 6b0e61b421781a5c5323f166 (47 KB). Alt text set on the assets (cards inherit it).
+- Card Process Image prop swapped: Fix + Keep on Shoulder, Headaches, Migraines, Tech Neck, Neck, Hip; Keep only on Herniated Disc and Sciatica (their Fix photos are page-specific and stay).
+- "Find it" photo was already right (same X-ray monitor photo as Figma). The QA report's "patient on the table" was the desktop tab autoplay caught mid-cycle.
+- Not touched: Lower Back Pain and Auto Accident (no condition mobile frame checked), service pages (own photos). Old `service-processes-2/3` assets are still used by other pages.
+- Verified live: all 8 pages serve the new files, alt text correct.
