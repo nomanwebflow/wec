@@ -664,3 +664,11 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Meta descriptions: /new-patients and /resources use "Casey Morgan D.C.".
 - Left: /credentials-compliance uses "Dr. Casey Morgan" (allowed by the rule). The quote attribution inside the "Why your lower back hurts after sitting" body still reads "Casey Morgan, D.C."; the body holds a Blog CTA Card component, so fix that comma in the Editor rather than through the API.
 - Thank You page stays indexed (decision 12-01).
+
+## 12-01: hot tub page fixes (/online-hot-tub-prescriptions)
+
+- All 4 "Start Your Application" buttons now go to https://form.jotform.com/250006220590038 (were /schedule-appointment).
+- SEO title "Austin Chiropractor | Hot Tub Prescriptions" and the live meta description restored.
+- Page footer code: header, mobile and footer logos lose their href (not linked); `data-calltrk-noswap` on the 888 tel link and every 888-271-7434 text node, set before CallRail's async swap.js runs; the video gets native controls.
+- Open: hero call button is the shared Button Phone component (office number, no number prop, sits in a page slot so the API can't swap it). In the Designer: copy the bottom "Call 888-271-7434" button into the hero button row and delete the Button Phone.
+- Video stays on wec.nomanahmed.io until the DNS move (Noman, 12-01).
