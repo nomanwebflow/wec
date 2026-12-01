@@ -609,3 +609,20 @@ From qa-report-2026-11-30 item 9 (WCAG 1.4.4).
 - "Find it" photo was already right (same X-ray monitor photo as Figma). The QA report's "patient on the table" was the desktop tab autoplay caught mid-cycle.
 - Not touched: Lower Back Pain and Auto Accident (no condition mobile frame checked), service pages (own photos). Old `service-processes-2/3` assets are still used by other pages.
 - Verified live: all 8 pages serve the new files, alt text correct.
+
+### 200% text size: sitewide reflow for cards, buttons and rows (2026-12-01)
+Follow-up to the heading fix. Full sweep of 40 pages at 390 with 200% text (with scroll-reveal sections forced visible, which the first sweep had skipped) found ~20 component patterns clipping text, all the same cause: a rem-sized image, number or icon beside text in a flex row that would not wrap.
+- Global Styles embed (same embed as the heading rule, now one block, all inside `@container (width < 14em)` so normal text is never touched):
+  - h1/h2 capped at `100cqi / 7`, h3-h6 at `100cqi / 8.5`, review author names at `1.2rem`.
+  - Stack text below the media on large text: team cards, "How it works" steps, review author rows, cost list, contact list, location address, resource cards, featured tags, new-patient timeline, legal cards, primary cards, resources topic header and filters, heading_wrap.
+  - Buttons: equal-width min-width removed, side padding 1rem, label allowed to wrap. Filter chips allowed to shrink.
+  - `overflow-wrap: break-word` on text (breaks a word only when it cannot fit on a line by itself); `anywhere` only on the legal URL and filter chip text.
+- Rejected on the way: wrapping every flex row (broke hero text and other layouts) and a blanket `min-width: 0` (split ordinary words mid-word).
+- Verified live: 390 @200% 0 clipped text on home and forms; 390 normal and 1440 font sizes unchanged. Left as is: the /resources topic slider's peeking next card (by design, same at normal size). Single long words in narrow boxes (terms TOC "Indemnity", forms "INDEMNIFICATION", some "Headaches" chips) now break instead of being cut off.
+- Not covered: the nav logo shrinks very small at 200% because the phone and menu buttons are rem-sized (nothing clipped).
+
+### Lower Back Pain and Auto Accident tab photos vs Figma mobile (2026-12-01)
+- Lower Back Pain: Find already the X-ray monitor photo. Fix/Keep were swapped like the other conditions; now `condition-fix-it` / `condition-keep-it`.
+- Auto Accident hub: Figma Fix = Dr. Morgan adjusting a patient's hip, Document = hands typing visit notes. Staging had the generic smiling-patient and upper-back photos. Exported both from Figma at 3x of their mobile slots (342x368 -> 1026x1104, 342x292 -> 1026x876), AVIF q62: `auto-accident-fix-it.avif` 6b0e68a6d89ce0c126e6d6b9 (74 KB), `auto-accident-document-it.avif` 6b0e68a636c0960bd76dcacf (33 KB), alt text on the assets.
+- Why See a Chiropractor After an Accident: Fix and Document already matched Figma; Find was the spine-model consult photo, now the X-ray monitor photo (`service-processes-1`, same shot Figma uses).
+- Verified live on all three pages.
