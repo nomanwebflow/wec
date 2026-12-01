@@ -1,5 +1,4 @@
 source,target
-/online-hot-tub-prescriptions,/
 /our-staff,/our-team
 /request-an-appointment,/schedule-appointment
 /scheduling,/schedule-appointment
@@ -58,7 +57,7 @@ source,target
 /services-treatments/auto-accident/family-care-kids-elderly-pregnancy,/conditions/pregnancy-chiropractic
 /services-treatments/family-care-kids-elderly-pregnancy,/conditions/pregnancy-chiropractic
 /our-staff-2,/our-team
-/hot-tub-prescriptions-from-the-comfort-of-your-home,/
+/hot-tub-prescriptions-from-the-comfort-of-your-home,/online-hot-tub-prescriptions
 /west-end-chiropractic-schedule-your-appointment-online-now,/schedule-appointment
 /west-end-chiropractic-our-privacy-policies-and-hipaa,/privacy-policy
 /west-end-chiropractic-terms-and-conditions-of-use,/terms-and-conditions
@@ -83,3 +82,4 @@ source,target
 /staff-testimonial,/reviews
 /category/uncategorized,/resources
 /uncategorized,/resources
+/contact.html,/schedule-appointment

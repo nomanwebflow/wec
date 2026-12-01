@@ -6,8 +6,8 @@ Pulled from the live site and from wp-admin (Yoast SEO Premium 25.8).
 
 - `wp-pages-seo.csv` / `.json`: every URL in the WordPress sitemap (34). For each one: title, meta description, canonical, robots, OG title, description and image, H1, and schema types.
 - `yoast-legacy-redirects.txt`: all 48 redirects from the Yoast Premium redirect manager. There are no regex redirects.
-- `redirect-map-v2.csv`: 98 rows (full map with notes, incl. same-URL rows and ones Webflow can't send). It replaces `../redirect-map.csv`.
-- `redirects-webflow-import.csv`: 84 rows, `source,target`, ready for Webflow's 301 import. Only real 301s; trailing slashes stripped from sources; same-URL rows, `/dev` (410) and `/contact.html` (mailto) left out. Includes the 9 WordPress category archives in both `/category/x` and `/x` form (8 testimonial ones -> `/reviews`, `uncategorized` -> `/resources`).
+- `redirect-map-v2.csv`: 98 rows (full map with notes, incl. same-URL rows and ones Webflow can't send). It replaces `archive/redirect-map-v1.csv`.
+- `redirects-webflow-import.csv`: 84 rows, `source,target`, ready for Webflow's 301 import. Only real 301s; trailing slashes stripped from sources; same-URL rows, `/dev` (410) left out. `/contact.html` goes to `/schedule-appointment`, and `/online-hot-tub-prescriptions` is kept as its own page (Corey 11-30). Includes the 9 WordPress category archives in both `/category/x` and `/x` form (8 testimonial ones -> `/reviews`, `uncategorized` -> `/resources`).
   - Each old URL points straight at its final Webflow page. The Yoast redirect chains are flattened, so there are no hops through old WordPress URLs.
   - Every destination was checked on staging and returns 200.
 
@@ -43,10 +43,10 @@ Pulled from the live site and from wp-admin (Yoast SEO Premium 25.8).
 ## Redirect decisions to confirm with Corey
 
 - `/services-treatments/`: there is no hub page on the new site. It currently goes to `/`.
-- `/online-hot-tub-prescriptions/`: there is no equivalent page. It currently goes to `/`.
-- `/testimonials-category/*` (8 archive pages): they currently go to `/reviews`.
-- `/dev`: WordPress returns 410 Gone. Webflow can't send a 410. Drop it, or point it at `/`.
-- `/contact.html`: WordPress sends a 302 to a `mailto:` link. Webflow redirects only accept paths, so drop it.
+- `/online-hot-tub-prescriptions/`: **kept** (Corey 11-30). Rebuilt as a standalone landing page at the same URL; the old Yoast URL now points to it.
+- `/testimonials-category/*` (8 archive pages): go to `/reviews` (approved 11-30).
+- `/dev`: dropped (approved 11-30). WordPress returns 410; Webflow can't send one.
+- `/contact.html`: now a 301 to `/schedule-appointment` (Corey 11-30).
 
 ## Notes
 

@@ -1,6 +1,6 @@
 # West End Chiropractic
 
-> Chiropractic clinic in downtown Austin, Texas, run by Casey Morgan, D.C. It treats back pain, neck pain, sciatica, disc problems, headaches and car accident injuries, with on-site digital X-rays, spinal decompression and same-day appointments. The office is just off MoPac at West 5th Street, with free covered parking.
+> Chiropractic clinic in downtown Austin, Texas, run by Casey Morgan D.C. It treats back pain, neck pain, sciatica, disc problems, headaches and car accident injuries, with on-site digital X-rays, spinal decompression and same-day appointments. The office is just off MoPac at West 5th Street, with free covered parking.
 
 ## Practice facts
 
@@ -9,10 +9,10 @@
 - Email: contact@austin-chiropractor.com
 - Hours: Monday to Thursday, 8:00 AM to 1:00 PM and 3:00 PM to 5:00 PM. Closed Friday to Sunday.
 - Accepting new patients. Same-day appointments are often available.
-- Chiropractor: Casey Morgan, D.C., a second-generation Austin chiropractor practicing downtown since 2016. Parker University graduate, Board Certified by the NBCE.
-- Insurance: in-network with most major plans, including BCBS, UnitedHealthcare, Aetna, Humana, Ambetter, Medicare, UT SELECT and Ascension SmartHealth. The office checks coverage before the first visit.
+- Chiropractor: Casey Morgan D.C., a second-generation Austin chiropractor practicing downtown since 2016. Parker University graduate, Board Certified by the NBCE.
+- Insurance: in-network with most major plans, including BCBS, UnitedHealthcare, Aetna, Humana, Ambetter, Medicare, UT SELECT, Ascension SmartHealth, UMR, Surest, Meritain, Curative and WebTPA. The office checks coverage before the first visit.
 - Car accidents: billing through PIP, the at-fault driver's insurance, or an attorney's letter of protection.
-- Spinal decompression: $75 per session.
+- Spinal decompression: $75 per session, cash (not billed to insurance).
 - Book online: https://austin-chiropractor.com/schedule-appointment
 
 ## Main pages
@@ -22,7 +22,7 @@
 - [Insurance & Billing](https://austin-chiropractor.com/insurance): plans accepted and how coverage is checked
 - [Book an Appointment](https://austin-chiropractor.com/schedule-appointment): online scheduling
 - [About Dr. Casey Morgan](https://austin-chiropractor.com/about-dr-morgan): background and training
-- [Meet Our Team](https://austin-chiropractor.com/our-team): Casey Morgan, D.C., Tai Le and Gabriella Menendez
+- [Meet Our Team](https://austin-chiropractor.com/our-team): Casey Morgan D.C., Tai Le and Gabriella Menendez
 - [Patient Reviews](https://austin-chiropractor.com/reviews): Google reviews grouped by condition
 
 ## Services
