@@ -23,7 +23,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 ## Redirects
 
 - [x] **Import `seo-export/redirects-webflow-import.csv`** (Imported 11-29; all 84 return 301 to the right page on staging. Re-run the check on the live domain after cutover.) (84 rows, incl. the 9 WP category archives) in Webflow: Site settings, Publishing, 301 redirects. Every destination returns 200 on staging. The 5 rows below are in it with their current defaults; `/dev` and `/contact.html` are left out.
-- [ ] **Get Corey's call on 5 rows, then update the map.** Asked in ClickUp subtask [17tkuw6ar97](https://app.clickup.com/t/17tkuw6ar97).
+- [x] **Get Corey's call on 5 rows, then update the map.** (Done 12-01: answered 11-30, map updated, 82-row list imported and verified on staging.) Asked in ClickUp subtask [17tkuw6ar97](https://app.clickup.com/t/17tkuw6ar97).
   - `/services-treatments/`: no hub page. It currently goes to `/`.
   - `/online-hot-tub-prescriptions/`: no equivalent page. It currently goes to `/`.
   - `/testimonials-category/*` (8 archive pages): they currently go to `/reviews`.
@@ -52,18 +52,19 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 - [x] Thank You: set noindex. Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
 - [x] Blog post template: bind the OG image in the Designer. (Done 11-28. Re-check the Thank You noindex tag on the live domain.)
 - [x] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases"). (Done 11-30, also on the auto accident hub hero.)
-- [ ] `/new-patients`: run two copy-doc differences by Corey before launch.
+- [x] `/new-patients`: run two copy-doc differences by Corey before launch. (Done 12-01: label back to "Not all the way back to high school", "Normally $165" stays off per Corey.)
   - The graph labels are reworded from the doc, e.g. "Not all the way to the top" instead of "Not all the way back to high school".
   - "Normally $165" is left out.
   - Either keep staging as is, or restore the doc wording.
 
 ## Booking (Aloha / ReviewWave widget on /schedule-appointment)
 
-- [ ] **Booking fails on staging with "Oops! An error occurred. Please reload this page and try again."** That is the widget's generic message when ReviewWave's server (`app.reviewwave.com/embed/scheduler`) rejects a step. The page loads fine; the failure comes after submitting patient details. Our styling and redirect hook don't touch the request.
+- [x] **Booking fails on staging with "Oops! An error occurred. Please reload this page and try again."** That is the widget's generic message when ReviewWave's server (`app.reviewwave.com/embed/scheduler`) rejects a step. The page loads fine; the failure comes after submitting patient details. Our styling and redirect hook don't touch the request.
   - **Likely cause:** the embed only accepts requests from `austin-chiropractor.com`, so anything sent from `west-end-chiropractic-staging.webflow.io` fails. Less likely: Aloha rejects non-US phone numbers, or the widget's own Back bug sends a mixed-up request.
   - **Ask:** Corey checks the embed settings in Aloha (or with Aloha support) for a domain whitelist, adds the staging domain if possible, and confirms US-only phone validation. Whitelist question posted 2026-11-30 in subtask 17tkuw6ax1p.
+  - **Resolved 11-30:** Corey booked from the US and it went all the way through (thank-you page shows the right time, confirmation email arrives). The error is the geo block for non-US traffic, not the domain.
   - **If the domain can't be added:** do one real test booking right after cutover (US number, "TEST BOOKING, please cancel" in the note, cancel it afterwards).
-- [ ] **Confirm the full booking flow end to end once it works:** date and time screen looks right (only checked on a mock so far), success lands on `/thank-you?date=…&time=…` showing the booked time, and the test booking is cancelled in Aloha.
+- [ ] **Confirm the full booking flow end to end once it works:** Corey's 11-30 US test covered the flow. Still open: Corey re-checks the "How did you hear about us?" dropdown after the 12-01 fix, and the test booking gets cancelled in Aloha. date and time screen looks right (only checked on a mock so far), success lands on `/thank-you?date=…&time=…` showing the booked time, and the test booking is cancelled in Aloha.
 
 ## Accounts and DNS
 
