@@ -594,3 +594,10 @@ From qa-report-2026-11-30 item 1-5.
 - **CTA band:** added the shared CTA component between "Keep reading" and the footer, heading "Ready to figure out what's going on?" (Figma Resource Post frame), Book Your Visit (-> /schedule-appointment) + Call (512) 472-1116. Applies to all 15 posts.
 - **Current post no longer listed in "Most read" / "Keep reading":** the API can't set Webflow's "exclude current item" filter, so the lists fetch one extra post (Most read 5 -> 6, Keep reading 4 -> 5), template head CSS hides the extra one, and a footer script removes the card that links to the current page. Without JS the lists render as before. Proper fix later: tick "exclude current item" on both lists in the Designer and drop the script/CSS/limits.
 - Verified on 3 posts: Most read shows 5 other posts; Keep reading shows 4 others, except on posts whose topic only has 3 other posts (e.g. how-to-document-injuries-for-a-claim shows 3).
+
+### 200% text size: headings clipped on narrow screens (2026-12-01)
+From qa-report-2026-11-30 item 9 (WCAG 1.4.4).
+- At 390 with 200% text, single long heading words ("chiropractic", "Downtown", "Certification", "Compliance") were wider than the 294px column and were cut off. Home had more than the report listed (team, services, car accident, map headings).
+- Fix: a new embed in the **Global Styles** component: `@container (width < 14em) { .page_wrap :is(h1, h2, h3, h4) { font-size: min(var(--_text-style---font-size), 100cqi / 7) } }`. The em condition follows the user's text size, so it only matches large text in a narrow column; it can only shrink a heading, never grow it.
+- Verified live on /, /reviews, /credentials-compliance: 390 @200% headings 64px -> 42px with no H1/H2 overflow; 390 normal and 1440 unchanged (33.3/32.6px and 48/40px).
+- Still clipped at 200% on home (not in the report, different cause): small card titles inside side-by-side layouts that don't stack: team card names, "How it works" step titles, review author names. Needs those layouts to stack at large text.
