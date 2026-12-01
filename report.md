@@ -642,3 +642,7 @@ Follow-up to the heading fix. Full sweep of 40 pages at 390 with 200% text (with
 6. **/new-patients graph:** plan label reads "Not all the way back to high school, but well above where you started." "Normally $165" was already off.
 7. **Redirects:** `/contact.html` → `/schedule-appointment` (301); `/online-hot-tub-prescriptions` kept as its own page (removed from the import, old Yoast URL now points to it); `/services-treatments/`, `/testimonials-category/*` and `/dev` marked approved. `seo-export/` CSVs and README updated, import still 84 rows.
 8. **llms.txt:** "Casey Morgan D.C." with no comma everywhere; insurance adds UMR, Surest, Meritain, Curative and WebTPA (no Cigna); decompression "$75 per session, cash (not billed to insurance)". Articles section kept pending Corey's question (are the 15 posts going live at launch?). Hot tub page not in the file.
+
+### Redirects re-imported on staging (2026-12-01)
+- Old staging rules for `/online-hot-tub-prescriptions` → `/` and `/contact.html` → `/mailto:...` removed; `seo-export/redirects-webflow-import.csv` (84 rows) imported and published.
+- Verified live: all 84 sources return 301 to the right target; every target loads (200) except `/online-hot-tub-prescriptions`, which is 404 until the hot tub page is built. `/contact.html` → `/schedule-appointment` confirmed.
