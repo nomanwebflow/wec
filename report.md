@@ -653,3 +653,14 @@ Follow-up to the heading fix. Full sweep of 40 pages at 390 with 200% text (with
 - Blog template `BlogPosting`: `mainEntityOfPage` pointed at the old `/resources/<slug>`; now `/post/<slug>`. Author "Casey Morgan D.C." (no comma).
 - Verified live on 39 pages: every JSON-LD block parses, no `www.` URLs, no `/resources/` post paths.
 - Note: /reviews `reviewCount` (265) is static in the page schema; update it occasionally or it drifts from the synced Google count.
+
+## 12-01: doctor naming pass
+
+Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; no comma. Scanned 53 staging pages (nav, footer and reviews excluded).
+
+- First mention now the full name: /new-patients ("Casey Morgan D.C. asks what hurts"), /services-treatments/auto-accident ("With a crash patient, Casey Morgan D.C. is looking"), car-accident-injury-symptoms (heading "What Casey Morgan D.C. checks after a crash"), what-doctor-to-see ("Casey Morgan D.C. starts every crash exam with how the crash actually happened").
+- Herniated vs bulging disc post: summary and meta description now "Casey Morgan D.C. breaks down…" (it shows above the author block and on /resources).
+- Comma removed: blog template author block (both spots), /resources featured card, Our Team card (Team List component).
+- Meta descriptions: /new-patients and /resources use "Casey Morgan D.C.".
+- Left: /credentials-compliance uses "Dr. Casey Morgan" (allowed by the rule). The quote attribution inside the "Why your lower back hurts after sitting" body still reads "Casey Morgan, D.C."; the body holds a Blog CTA Card component, so fix that comma in the Editor rather than through the API.
+- Thank You page stays indexed (decision 12-01).

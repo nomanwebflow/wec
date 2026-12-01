@@ -49,8 +49,8 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 - [x] `/insurance`: add the missing comma in the HMO line: "when we look at your coverage, so you are not turned away". (Done 11-29.)
 - [x] `/privacy-policy`: remove the duplicated "Your Rights" and "Your Choices" sections. (Done 11-28.)
 - [x] No placeholder blog posts go live. Remove the Lorem ipsum CTA and the "Link" TOC item from `how-to-document-injuries-for-a-claim`, or launch Resources with real posts only. (Done 11-28: CTA copy set, TOC builds from H2s.)
-- [x] Thank You: set noindex. Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
-- [x] Blog post template: bind the OG image in the Designer. (Done 11-28. Re-check the Thank You noindex tag on the live domain.)
+- [x] Thank You: stays indexed (Noman, 12-01: keep as is, no noindex). Utility collection templates (`review-conditions`, `condition-reviews`, `business-status`): noindex or disable.
+- [x] Blog post template: bind the OG image in the Designer. (Done 11-28.)
 - [x] Home: change "most patients pay nothing out of pocket" to the softened wording ("in most cases"). (Done 11-30, also on the auto accident hub hero.)
 - [x] `/new-patients`: run two copy-doc differences by Corey before launch. (Done 12-01: label back to "Not all the way back to high school", "Normally $165" stays off per Corey.)
   - The graph labels are reworded from the doc, e.g. "Not all the way to the top" instead of "Not all the way back to high school".
