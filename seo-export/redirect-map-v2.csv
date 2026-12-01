@@ -34,7 +34,7 @@ source,destination,type,notes
 /testimonials-category/staff-testimonial/,/reviews,301,testimonial archive (noindex on WP) -> Reviews
 /x-footer/,/,301,"theme template page, not real content"
 /dev,,410,dropped (Corey 11-30); Webflow cannot send 410
-/contact.html,/schedule-appointment,301,Schedule page (Corey 11-30); WordPress sent a 302 to mailto
+/contact.html,/schedule-appointment,301,"Schedule page (Corey 11-30); set as a Cloudflare redirect rule at DNS setup, not in Webflow"
 /testimonial/staff-1,/our-team,301,"legacy Yoast redirect, flattened to final page"
 /staff,/our-team,301,"legacy Yoast redirect, flattened to final page"
 /appointments.html,/schedule-appointment,301,"legacy Yoast redirect, flattened to final page"
@@ -72,7 +72,7 @@ source,destination,type,notes
 /services-treatments/auto-accident/family-care-kids-elderly-pregnancy,/conditions/pregnancy-chiropractic,301,"legacy Yoast redirect, flattened to final page"
 /services-treatments/family-care-kids-elderly-pregnancy,/conditions/pregnancy-chiropractic,301,"legacy Yoast redirect, flattened to final page"
 /our-staff-2,/our-team,301,"legacy Yoast redirect, flattened to final page"
-/hot-tub-prescriptions-from-the-comfort-of-your-home,/online-hot-tub-prescriptions,301,"legacy Yoast redirect, to the kept hot tub page"
+/hot-tub-prescriptions-from-the-comfort-of-your-home,/online-hot-tub-prescriptions,301,"legacy Yoast redirect; removed from Webflow until the hot tub page exists, add back (Webflow or Cloudflare) once it is built"
 /west-end-chiropractic-schedule-your-appointment-online-now,/schedule-appointment,301,"legacy Yoast redirect, flattened to final page"
 /west-end-chiropractic-our-privacy-policies-and-hipaa,/privacy-policy,301,"legacy Yoast redirect, flattened to final page"
 /west-end-chiropractic-terms-and-conditions-of-use,/terms-and-conditions,301,"legacy Yoast redirect, flattened to final page"

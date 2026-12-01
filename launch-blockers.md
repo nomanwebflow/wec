@@ -61,7 +61,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 
 - [ ] **Booking fails on staging with "Oops! An error occurred. Please reload this page and try again."** That is the widget's generic message when ReviewWave's server (`app.reviewwave.com/embed/scheduler`) rejects a step. The page loads fine; the failure comes after submitting patient details. Our styling and redirect hook don't touch the request.
   - **Likely cause:** the embed only accepts requests from `austin-chiropractor.com`, so anything sent from `west-end-chiropractic-staging.webflow.io` fails. Less likely: Aloha rejects non-US phone numbers, or the widget's own Back bug sends a mixed-up request.
-  - **Ask:** Corey checks the embed settings in Aloha (or with Aloha support) for a domain whitelist, adds the staging domain if possible, and confirms US-only phone validation. Message sent 2026-11-29.
+  - **Ask:** Corey checks the embed settings in Aloha (or with Aloha support) for a domain whitelist, adds the staging domain if possible, and confirms US-only phone validation. Whitelist question posted 2026-11-30 in subtask 17tkuw6ax1p.
   - **If the domain can't be added:** do one real test booking right after cutover (US number, "TEST BOOKING, please cancel" in the note, cancel it afterwards).
 - [ ] **Confirm the full booking flow end to end once it works:** date and time screen looks right (only checked on a mock so far), success lands on `/thank-you?date=…&time=…` showing the booked time, and the test booking is cancelled in Aloha.
 
@@ -69,4 +69,6 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 
 - [ ] **Webflow CMS site plan,** billed to Casey.
 - [ ] **Cloudflare.** Corey moves the nameservers from GoDaddy and adds Noman to the account. Then set the Webflow DNS records and the Workers.
+  - Redirect rules to add in Cloudflare (not in Webflow): `/contact.html` → `/schedule-appointment` (301). Remove the Webflow `/contact.html` rule at the same time so only one redirects.
+  - After the hot tub page is built: `/hot-tub-prescriptions-from-the-comfort-of-your-home` → `/online-hot-tub-prescriptions` (301), in Webflow or Cloudflare.
 - [ ] **Cutover only after Corey signs off on staging.**

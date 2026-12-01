@@ -7,7 +7,7 @@ Pulled from the live site and from wp-admin (Yoast SEO Premium 25.8).
 - `wp-pages-seo.csv` / `.json`: every URL in the WordPress sitemap (34). For each one: title, meta description, canonical, robots, OG title, description and image, H1, and schema types.
 - `yoast-legacy-redirects.txt`: all 48 redirects from the Yoast Premium redirect manager. There are no regex redirects.
 - `redirect-map-v2.csv`: 98 rows (full map with notes, incl. same-URL rows and ones Webflow can't send). It replaces `archive/redirect-map-v1.csv`.
-- `redirects-webflow-import.csv`: 84 rows, `source,target`, ready for Webflow's 301 import. Only real 301s; trailing slashes stripped from sources; same-URL rows, `/dev` (410) left out. `/contact.html` goes to `/schedule-appointment`, and `/online-hot-tub-prescriptions` is kept as its own page (Corey 11-30). Includes the 9 WordPress category archives in both `/category/x` and `/x` form (8 testimonial ones -> `/reviews`, `uncategorized` -> `/resources`).
+- `redirects-webflow-import.csv`: 82 rows (imported on staging 12-01), `source,target`, ready for Webflow's 301 import. Only real 301s; trailing slashes stripped from sources; same-URL rows, `/dev` (410) left out. `/online-hot-tub-prescriptions` is kept as its own page (Corey 11-30). `/contact.html` and the old Yoast hot tub URL are not in this file: see Cloudflare below. Includes the 9 WordPress category archives in both `/category/x` and `/x` form (8 testimonial ones -> `/reviews`, `uncategorized` -> `/resources`).
   - Each old URL points straight at its final Webflow page. The Yoast redirect chains are flattened, so there are no hops through old WordPress URLs.
   - Every destination was checked on staging and returns 200.
 
@@ -46,7 +46,8 @@ Pulled from the live site and from wp-admin (Yoast SEO Premium 25.8).
 - `/online-hot-tub-prescriptions/`: **kept** (Corey 11-30). Rebuilt as a standalone landing page at the same URL; the old Yoast URL now points to it.
 - `/testimonials-category/*` (8 archive pages): go to `/reviews` (approved 11-30).
 - `/dev`: dropped (approved 11-30). WordPress returns 410; Webflow can't send one.
-- `/contact.html`: now a 301 to `/schedule-appointment` (Corey 11-30).
+- `/contact.html`: 301 to `/schedule-appointment` (Corey 11-30), done as a Cloudflare redirect rule at DNS setup.
+- `/hot-tub-prescriptions-from-the-comfort-of-your-home`: 301 to `/online-hot-tub-prescriptions`, added once that page is built.
 
 ## Notes
 
