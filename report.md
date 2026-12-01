@@ -672,3 +672,6 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Page footer code: header, mobile and footer logos lose their href (not linked); `data-calltrk-noswap` on the 888 tel link and every 888-271-7434 text node, set before CallRail's async swap.js runs; the video gets native controls.
 - Hero call button: Noman swapped the Button Phone for a Button Main in the Designer; set to "Call 888-271-7434" / tel:888-271-7434. Verified: both call buttons are 888 with noswap, no office number visible on the page.
 - Video stays on wec.nomanahmed.io until the DNS move (Noman, 12-01).
+- Hero photo: it is the old page's own hero background (`onlline-hot-tub-hero-bg.jpg` on WordPress), so an existing asset; still a 981 KB JPG on staging.
+- Card titles no longer auto-hyphenate ("reim-bursement"), page-scoped CSS in the page footer code.
+- Telehealth line is linked (added in the Designer) to https://www.flhealthsource.gov/telehealth; the text drops the trailing slash the old page had ("…/telehealth/").
