@@ -646,3 +646,10 @@ Follow-up to the heading fix. Full sweep of 40 pages at 390 with 200% text (with
 ### Redirects re-imported on staging (2026-12-01)
 - Old staging rules for `/online-hot-tub-prescriptions` → `/` and `/contact.html` → `/mailto:...` removed; `seo-export/redirects-webflow-import.csv` (84 rows) imported and published.
 - Verified live: all 84 sources return 301 to the right target; every target loads (200) except `/online-hot-tub-prescriptions`, which is 404 until the hot tub page is built. `/contact.html` → `/schedule-appointment` confirmed.
+
+### Verification tags and schema URLs (2026-12-01)
+- Site head: Google Search Console (`JuWRygIyBxJ_vLcl9iiPUiMvhiD0rt93NXETXLlrTvc`) and Bing (`B21166683C04CF2661C7BBB5CE5A1026`) verification meta tags, copied from Yoast so both properties stay verified after cutover.
+- The business schema already existed (site-wide `Chiropractor` + `WebSite` in the site head, `AggregateRating` on /reviews) with the corrected hours, coordinates and Instagram; the launch checklist item was stale. Its URLs and `@id`s used `www.`, but the live site redirects www to the bare domain, so every schema URL now uses `https://austin-chiropractor.com/`: site head, /reviews, blog template, and the breadcrumbs on Tech Neck and the four car accident articles.
+- Blog template `BlogPosting`: `mainEntityOfPage` pointed at the old `/resources/<slug>`; now `/post/<slug>`. Author "Casey Morgan D.C." (no comma).
+- Verified live on 39 pages: every JSON-LD block parses, no `www.` URLs, no `/resources/` post paths.
+- Note: /reviews `reviewCount` (265) is static in the page schema; update it occasionally or it drifts from the synced Google count.

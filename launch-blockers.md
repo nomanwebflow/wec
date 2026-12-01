@@ -14,7 +14,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 
 ## Search engines
 
-- [ ] **Keep Search Console and Bing verified.** Yoast outputs these meta tags today:
+- [x] **Keep Search Console and Bing verified.** (Done 12-01: both meta tags are in the Webflow site head. Still check after cutover that both properties show verified.) Yoast outputs these meta tags today:
   - Google: `JuWRygIyBxJ_vLcl9iiPUiMvhiD0rt93NXETXLlrTvc`
   - Bing: `B21166683C04CF2661C7BBB5CE5A1026`
   - If either property is verified by meta tag (not DNS), add the tag to the Webflow head before cutover, or it drops out of verification.
@@ -38,7 +38,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 
 ## Structured data
 
-- [ ] **Rebuild the business schema** (`MedicalBusiness`/`Chiropractor` JSON-LD). WordPress outputs it from the "WP SEO Structured Data Schema" plugin, which doesn't come across. Fix while rebuilding:
+- [x] **Rebuild the business schema** (Done: site-wide `Chiropractor` JSON-LD in the site head with the corrected hours, GBP coordinates and Instagram. 12-01: all schema URLs switched to the bare domain.) (`MedicalBusiness`/`Chiropractor` JSON-LD). WordPress outputs it from the "WP SEO Structured Data Schema" plugin, which doesn't come across. Fix while rebuilding:
   - Hours: use Mon-Thu 8:00-13:00 and 15:00-17:00. WordPress has 9-1 and 3-6.
   - Latitude: use `30.275490`. WordPress has `30,275490`, which is invalid.
   - sameAs: add Instagram (`https://www.instagram.com/westendchiropracticaustin/`) next to Facebook.
