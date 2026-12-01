@@ -670,5 +670,5 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - All 4 "Start Your Application" buttons now go to https://form.jotform.com/250006220590038 (were /schedule-appointment).
 - SEO title "Austin Chiropractor | Hot Tub Prescriptions" and the live meta description restored.
 - Page footer code: header, mobile and footer logos lose their href (not linked); `data-calltrk-noswap` on the 888 tel link and every 888-271-7434 text node, set before CallRail's async swap.js runs; the video gets native controls.
-- Open: hero call button is the shared Button Phone component (office number, no number prop, sits in a page slot so the API can't swap it). In the Designer: copy the bottom "Call 888-271-7434" button into the hero button row and delete the Button Phone.
+- Hero call button: Noman swapped the Button Phone for a Button Main in the Designer; set to "Call 888-271-7434" / tel:888-271-7434. Verified: both call buttons are 888 with noswap, no office number visible on the page.
 - Video stays on wec.nomanahmed.io until the DNS move (Noman, 12-01).
