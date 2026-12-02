@@ -2472,14 +2472,14 @@ runWhenReady(() => {
             cards.forEach((card) => {
                 const visual = card.querySelector(".card_team_visual");
                 const content = card.querySelector(".card_team_content");
-                const words = splitHeadingIntoWords(card, ".card_team_title");
+                // The card title stays put (no word reveal inside cards); the
+                // card's image wipe and copy carry the entrance.
                 const subhead = card.querySelector(".card_team_subhead");
                 const copy = card.querySelector(".card_team_content .u-text.u-rich-text");
                 const button = card.querySelector(".button_main_wrap");
 
                 const tl = gsap.timeline({ paused: true });
                 wipeImage(tl, visual, 0, !isLeftOf(visual, content));
-                riseWords(tl, words, 0.2);
                 rise(tl, subhead, 0.5, { y: 8, duration: 0.45 });
                 rise(tl, copy, 0.65, { ease: "power1.out" });
                 if (button) {
@@ -3212,9 +3212,10 @@ runWhenReady(() => {
     deferredInits.push(function initStrayHeadings() {
         document.querySelectorAll(".page_main .u-heading, .page_main h2").forEach((el) => {
             const h = el.matches("h1, h2, h3, p") ? el : el.querySelector("h1, h2, h3, p") || el;
-            // Callout titles ride in with their box, and everything in the blog
-            // post body stays static (only the blog header animates).
-            if (h.tagName === "H1" || h.dataset.split || h.closest("[data-split], .card_quote_wrap, .blog_content_text, .blog_content_wrap")) return;
+            // Callout titles ride in with their box, card titles ride in with
+            // their card (no word reveal inside cards), and everything in the
+            // blog post body stays static (only the blog header animates).
+            if (h.tagName === "H1" || h.dataset.split || h.closest('[data-split], [class*="card_"], .blog_content_text, .blog_content_wrap')) return;
             const words = splitHeadingIntoWords({ querySelector: () => h }, "");
             if (!words.length) return;
             const tl = gsap.timeline({ paused: true });
