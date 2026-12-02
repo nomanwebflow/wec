@@ -749,3 +749,10 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - `sitemap.xml` 404: Webflow refuses sitemap controls on this site ("Site plan doesn't support"), so it comes with the paid site plan at launch. Verify at cutover.
 - GTM-PKW9T35C is not on staging (goes in at launch). The review message must not say tracking is installed.
 - Footer hours use en dashes ("Monday – Thursday"); the spec bans em dashes only. One review has an em dash (kept word for word, as agreed).
+
+## 12-02: Firefox pass
+
+- Playwright Firefox 144 against Chromium, 39 pages at 1440px and 390px, same section-by-section method as the Safari pass. No horizontal scroll, no broken images, no JS errors. The only Firefox-only console message is a third-party `_cfuvid` cookie rejection (Cloudflare cookie from an embed), harmless.
+- Every page is 7-12% taller in Firefox. Cause: the Lumos type styles use `text-box: trim-both cap alphabetic`, which Chrome and Safari support and Firefox 144 does not (`CSS.supports` false). Firefox keeps the normal space above and below each line, so text blocks, buttons (~10px taller) and sections are roomier. Same font (Montserrat Custom), same sizes and line heights; nothing overlaps or breaks. Left as is: it degrades to normal spacing by design.
+- Interactions checked in Firefox: mobile menu opens, Conditions dropdown opens, FAQ expands, process tabs switch with the full clip circle, nav background full height 300ms after a 10px scroll, hot tub video shows its first frame, resources filter (Sciatica narrows the list to its one article).
+- Phone /reviews full-page screenshot is over Firefox's 32767px limit, so it was measured but not screenshotted.
