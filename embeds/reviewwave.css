@@ -5,8 +5,9 @@
    so it outranks ReviewWave's own `[data-id]` rules. If ReviewWave renames its rw- classes the
    widget falls back to its default look but keeps working. */
 
-/* Card sits straight on the hero, like the design (no outer dark panel). */
-.hero_appointment_embed { background: none !important; border: 0 !important; border-radius: 0 !important; }
+/* Card sits straight on the hero, like the design (no outer dark panel).
+   Reserve step-1 height before reviewwave.js hydrates so .process_wrap below doesn't shift (CLS). */
+.hero_appointment_embed { min-height: 300px; background: none !important; border: 0 !important; border-radius: 0 !important; }
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap { font-family: inherit; }
 
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form {
@@ -173,6 +174,7 @@
 .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-powered-by { padding: 12px 0 16px; border-top: 1px solid #e3e3e3; opacity: .7; }
 
 @media (max-width: 767px) {
+  .hero_appointment_embed { min-height: 365px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form { border-radius: 16px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap { padding: 16px 20px; }
   .hero_appointment_embed .rw-embed-wrap.rw-sched-wrap .rw-sched-form .rw-section-header-wrap .rw-section-header { gap: 10px; }

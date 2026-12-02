@@ -1,7 +1,13 @@
 .DS_Store
-qa-screenshots/
 node_modules/
+.wrangler/
 keys
 .env
 .env.*
 !.env.example
+
+# Local media, screenshots, and Playwright scratch output
+assets/
+qa-screenshots/
+.playwright-mcp/
+*.zip

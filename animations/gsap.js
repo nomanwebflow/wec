@@ -167,7 +167,11 @@ runWhenReady(function dealReviewColumns() {
             grid.replaceChildren(...cols);
         };
         deal();
-        window.addEventListener("resize", () => deal());
+        let resizeFrame = 0;
+        window.addEventListener("resize", () => {
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(() => deal());
+        }, { passive: true });
 
         // Finsweet Load More inserts new cards beside existing ones, which
         // now live in the grid columns, so a render scrambles the columns and
@@ -204,30 +208,43 @@ runWhenReady(function hugWrappedLinkLabels() {
     document.head.appendChild(style);
 
     const range = document.createRange();
-    const fit = () => wraps.forEach((wrap) => {
-        const text = wrap.querySelector(".button_main_text:not(.is-absolute)");
-        if (!text) return;
-        const icon = wrap.parentElement.querySelector(":scope > .button_main_icon_outer");
-        wrap.style.width = "";
-        if (icon) icon.style.marginBottom = "";
-        wrap.parentElement.classList.remove("is-wrapped");
-        range.selectNodeContents(text);
-        const rects = [...range.getClientRects()].filter((r) => r.width);
-        const lines = new Set(rects.map((r) => Math.round(r.top))).size;
-        if (lines < 2) return;
-        wrap.parentElement.classList.add("is-wrapped");
-        const left = Math.min(...rects.map((r) => r.left));
-        const right = Math.max(...rects.map((r) => r.right));
-        wrap.style.width = `${Math.ceil(right - left) + 1}px`;
-        // Centre the arrow on the last line the way a one-line label centres
-        // it: the last line's box is the wrap's height minus the lines above
-        // it. offsetHeight ignores the entrance animation's transforms.
-        if (icon) {
-            const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
-            const lastLine = wrap.offsetHeight - (lines - 1) * lineHeight;
-            icon.style.marginBottom = `${(lastLine - icon.offsetHeight) / 2}px`;
-        }
-    });
+    const fit = () => {
+        const items = [];
+        wraps.forEach((wrap) => {
+            const text = wrap.querySelector(".button_main_text:not(.is-absolute)");
+            if (!text) return;
+            const icon = wrap.parentElement.querySelector(":scope > .button_main_icon_outer");
+            wrap.style.width = "";
+            if (icon) icon.style.marginBottom = "";
+            wrap.parentElement.classList.remove("is-wrapped");
+            items.push({ wrap, text, icon });
+        });
+        items.forEach((item) => {
+            range.selectNodeContents(item.text);
+            const rects = [...range.getClientRects()].filter((r) => r.width);
+            item.lines = new Set(rects.map((r) => Math.round(r.top))).size;
+            if (item.lines >= 2) {
+                item.left = Math.min(...rects.map((r) => r.left));
+                item.right = Math.max(...rects.map((r) => r.right));
+            }
+        });
+        const wrapped = items.filter((item) => item.lines >= 2);
+        wrapped.forEach((item) => {
+            item.wrap.parentElement.classList.add("is-wrapped");
+            item.wrap.style.width = `${Math.ceil(item.right - item.left) + 1}px`;
+        });
+        wrapped.forEach((item) => {
+            if (!item.icon) return;
+            item.lineHeight = parseFloat(getComputedStyle(item.text).lineHeight);
+            item.wrapHeight = item.wrap.offsetHeight;
+            item.iconHeight = item.icon.offsetHeight;
+        });
+        wrapped.forEach((item) => {
+            if (!item.icon) return;
+            const lastLine = item.wrapHeight - (item.lines - 1) * item.lineHeight;
+            item.icon.style.marginBottom = `${(lastLine - item.iconHeight) / 2}px`;
+        });
+    };
     fit();
     if (document.fonts) document.fonts.ready.then(fit);
     runWhenLoaded(fit);
@@ -701,16 +718,32 @@ runWhenReady(() => {
     // indefinitely as a final safety net, since the array is tiny and each
     // check is just a couple of getBoundingClientRect reads.
     window.addEventListener("scroll", flushPendingReveals, { passive: true });
+    window.addEventListener("hashchange", flushPendingReveals, { passive: true });
 
-    // Nothing ever removes a settled section's check from pendingReveals —
-    // each one is a cheap no-op once settled (it returns immediately), so
-    // there's no need to track or short-circuit on an empty array here.
+    const revealObserver = typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) flushPendingReveals();
+        }, { rootMargin: "0px 0px -15% 0px" })
+        : null;
+
+    // Fallback poll covers the post-load window (scroll restoration, anchor jumps,
+    // backgrounded tabs) then stops so the page does not wake the CPU forever.
     const pollStart = Date.now();
     let pollTimer = setInterval(() => {
         flushPendingReveals();
-        if (!pendingReveals.length || Date.now() - pollStart >= 3000) {
+        const elapsed = Date.now() - pollStart;
+        if (!pendingReveals.length || elapsed >= 15000) {
             clearInterval(pollTimer);
-            pollTimer = pendingReveals.length ? setInterval(flushPendingReveals, 750) : null;
+            pollTimer = null;
+        } else if (elapsed >= 3000 && pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = setInterval(() => {
+                flushPendingReveals();
+                if (!pendingReveals.length || Date.now() - pollStart >= 15000) {
+                    clearInterval(pollTimer);
+                    pollTimer = null;
+                }
+            }, 750);
         }
     }, 150);
 
@@ -722,6 +755,7 @@ runWhenReady(() => {
         const settle = (skipToEnd) => {
             if (settled) return;
             settled = true;
+            if (revealObserver) revealObserver.unobserve(sectionRoot);
 
             if (skipToEnd) {
                 tl.progress(1);
@@ -795,6 +829,7 @@ runWhenReady(() => {
             gsap.delayedCall(0, () => st.kill());
         } else {
             pendingReveals.push(checkPosition);
+            if (revealObserver) revealObserver.observe(sectionRoot);
             checkPosition();
         }
     }
@@ -1004,17 +1039,17 @@ runWhenReady(() => {
             .set(badge, { opacity: 0, y: 10 }, 0)
             .set(features, { opacity: 0, y: 10 }, 0)
             // Eyebrow tag slides in fast and quiet, overlapping the backdrop settle.
-            .to(tag, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.35)
+            .to(tag, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.05)
             // Headline rises word by word out of its mask, slight tilt settling to level.
-            .to(words, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0.45)
+            .to(words, { yPercent: 0, rotate: 0, duration: 0.75, stagger: 0.035, ease: "power4.out" }, 0.08)
             // Paragraph settles in slower and plainer — it's secondary, not a feature.
-            .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.85)
+            .to(copy, { opacity: 1, y: 0, duration: 0.5, ease: "power1.out" }, 0.22)
             // Buttons land with a touch of anticipation, no cartoon bounce.
-            .to(buttons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 0.98)
+            .to(buttons, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)" }, 0.32)
             // Divider draws open left-to-right, then the proof row drops in after it.
-            .to(divider, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 1.15)
-            .to(badge, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.3)
-            .to(features, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "power2.out" }, 1.4);
+            .to(divider, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 0.45)
+            .to(badge, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.55)
+            .to(features, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: "power2.out" }, 0.62);
 
         revealSectionOnScroll(heroRoot, tl);
     })();
@@ -1045,7 +1080,7 @@ runWhenReady(() => {
         if (crumbs) {
             // Breadcrumb leads, in the slot the rating badge takes on the secondary hero.
             tl.set(crumbs, { opacity: 0, x: -8 }, 0)
-                .to(crumbs, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.35);
+                .to(crumbs, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.05);
         }
 
         tl.set(heroRoot, { visibility: "visible" }, 0)
@@ -1056,16 +1091,16 @@ runWhenReady(() => {
             .set(divider, { scaleX: 0, transformOrigin: "left center" }, 0)
             .set(features, { opacity: 0, y: 10 }, 0)
             // Badge leads here — it sits above the headline in this layout.
-            .to(badge, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.35)
+            .to(badge, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.05)
             // Headline rises word by word out of its mask, slight tilt settling to level.
-            .to(words, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0.5)
+            .to(words, { yPercent: 0, rotate: 0, duration: 0.75, stagger: 0.035, ease: "power4.out" }, 0.1)
             // Paragraph settles in slower and plainer — it's secondary, not a feature.
-            .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.9)
+            .to(copy, { opacity: 1, y: 0, duration: 0.5, ease: "power1.out" }, 0.24)
             // Buttons land with a touch of anticipation, no cartoon bounce.
-            .to(buttons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 1.03)
+            .to(buttons, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)" }, 0.34)
             // Divider draws open left-to-right, then the features row drops in after it.
-            .to(divider, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 1.2)
-            .to(features, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "power2.out" }, 1.35);
+            .to(divider, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 0.48)
+            .to(features, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: "power2.out" }, 0.58);
 
         revealSectionOnScroll(heroRoot, tl);
     })();
@@ -2270,12 +2305,12 @@ runWhenReady(() => {
                 .set(tag, { opacity: 0, x: -8 }, 0)
                 .set(visuals, { clipPath: roundedClip("100% 0px 0px 0px") }, 0)
                 .set(imgs, { scale: 1.15, yPercent: 6 }, 0)
-                .to(tag, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.2)
+                .to(tag, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.03)
                 // Portraits rise out of their frames bottom-up, one after another.
-                .fromTo(visuals, { clipPath: roundedClip("100% 0px 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0% 0px 0px 0px"), duration: 1.2, stagger: 0.14, ease: "power4.inOut" }, 0.1)
-                .to(imgs, { scale: 1, yPercent: 0, duration: 1.4, stagger: 0.14, ease: "power3.out" }, 0.1);
-            riseWords(tl, words, 0.3);
-            rise(tl, copy, 0.7, { ease: "power1.out" });
+                .fromTo(visuals, { clipPath: roundedClip("100% 0px 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0% 0px 0px 0px"), duration: 0.95, stagger: 0.12, ease: "power4.inOut" }, 0)
+                .to(imgs, { scale: 1, yPercent: 0, duration: 1.1, stagger: 0.12, ease: "power3.out" }, 0);
+            riseWords(tl, words, 0.05);
+            rise(tl, copy, 0.12, { duration: 0.45, ease: "power1.out" });
 
             revealSectionOnScroll(sectionRoot, tl, "top 100%");
         });
@@ -2684,11 +2719,11 @@ runWhenReady(() => {
 
             const tl = gsap.timeline({ paused: true });
             tl.set(sectionRoot, { visibility: "visible" }, 0);
-            rise(tl, badge, 0.1, { y: 10, duration: 0.5 });
-            riseWords(tl, words, 0.25);
-            rise(tl, copy, 0.65, { ease: "power1.out" });
-            rise(tl, widget, 0.8, { y: 24, duration: 0.8, ease: "power3.out" });
-            rise(tl, notes, 1.2, { stagger: 0.08, ease: "power1.out" });
+            rise(tl, badge, 0.03, { y: 10, duration: 0.4 });
+            riseWords(tl, words, 0.06);
+            rise(tl, copy, 0.14, { duration: 0.45, ease: "power1.out" });
+            rise(tl, widget, 0.25, { y: 24, duration: 0.7, ease: "power3.out" });
+            rise(tl, notes, 0.45, { stagger: 0.06, ease: "power1.out" });
 
             revealSectionOnScroll(sectionRoot, tl, "top 100%");
         });
@@ -3080,12 +3115,12 @@ runWhenReady(() => {
             const caption = sectionRoot.querySelector(".blog_header_caption");
 
             const tl = gsap.timeline({ paused: true });
-            rise(tl, crumbs, 0, { y: 10, duration: 0.45, stagger: 0.06 });
-            riseWords(tl, words, 0.1);
-            rise(tl, dek, 0.45, { ease: "power1.out" });
-            rise(tl, meta, 0.6, { y: 10, duration: 0.5 });
-            rise(tl, visual, 0.65, { y: 32, duration: 1, ease: "power3.out" });
-            rise(tl, caption, 0.95, { y: 8, duration: 0.45 });
+            rise(tl, crumbs, 0, { y: 10, duration: 0.4, stagger: 0.05 });
+            riseWords(tl, words, 0.05);
+            rise(tl, dek, 0.15, { duration: 0.45, ease: "power1.out" });
+            rise(tl, meta, 0.22, { y: 10, duration: 0.45 });
+            rise(tl, visual, 0.2, { y: 24, duration: 0.8, ease: "power3.out" });
+            rise(tl, caption, 0.45, { y: 8, duration: 0.4 });
 
             revealSectionOnScroll(sectionRoot, tl, "top 100%");
         });
@@ -3105,13 +3140,13 @@ runWhenReady(() => {
 
             const tl = gsap.timeline({ paused: true });
             tl.set(sectionRoot, { visibility: "visible" }, 0);
-            rise(tl, tag, 0.1, { y: 10, duration: 0.45 });
-            riseWords(tl, words, 0.2);
-            rise(tl, copy, 0.6, { ease: "power1.out" });
-            rise(tl, author, 0.72, { y: 10, duration: 0.5 });
+            rise(tl, tag, 0.03, { y: 10, duration: 0.4 });
+            riseWords(tl, words, 0.06);
+            rise(tl, copy, 0.14, { duration: 0.45, ease: "power1.out" });
+            rise(tl, author, 0.22, { y: 10, duration: 0.45 });
             // The featured card is the page's focal object: a longer, heavier settle.
-            rise(tl, featured, 0.7, { y: 32, duration: 1, ease: "power3.out" });
-            rise(tl, controls, 1.15, { y: 10, duration: 0.5 });
+            rise(tl, featured, 0.18, { y: 24, duration: 0.8, ease: "power3.out" });
+            rise(tl, controls, 0.45, { y: 10, duration: 0.45 });
 
             revealSectionOnScroll(sectionRoot, tl, "top 100%");
         });
