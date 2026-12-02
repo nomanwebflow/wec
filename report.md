@@ -696,4 +696,4 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Process tabs (Services Process JS embed): steps are focusable (tabindex 0 on desktop), Enter / Space switch steps, the active one has `aria-current="step"`, and autoplay pauses while a step has focus (WCAG 2.2.2).
 - ReviewWave forms widget (site head CSS): every `.rw-btn` restyled. Get Started, Continue, Submit and the privacy pop-up's Continue in the site's primary orange; Back and signature Undo / Clear outlined navy; all sentence case. The booking widget has no `.rw-btn`, so it is unaffected.
 - Verified on staging: no console errors; nav hover/Escape/re-hover, tab Enter/Space/pause, pills, row clip and all six button types checked.
-- Open (Designer): /services/chiropractic-adjustments cost section second button still "Call (512) 472-1116"; Figma has "Verify My Insurance" to /insurance.
+- /services/chiropractic-adjustments cost section: second button now "Verify My Insurance" to /insurance (Noman, Designer), logo grid present. Verified 12-02.
