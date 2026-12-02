@@ -752,6 +752,17 @@ runWhenReady(() => {
         let trigger = null;
         let checkCount = 0;
 
+        // Image wipes leave a rounded inset() clip-path on the element when they
+        // finish. Drop it once the timeline is done, so a full-bleed image (e.g.
+        // the About hero on phones) doesn't keep rounded corners; any rounding
+        // the design wants comes from the element's own CSS border-radius.
+        const clearClips = () => {
+            const wiped = tl.getChildren(true, true, false)
+                .filter((t) => t.vars && t.vars.clipPath !== undefined)
+                .flatMap((t) => t.targets());
+            if (wiped.length) gsap.set(wiped, { clearProps: "clipPath" });
+        };
+
         const settle = (skipToEnd) => {
             if (settled) return;
             settled = true;
@@ -759,7 +770,9 @@ runWhenReady(() => {
 
             if (skipToEnd) {
                 tl.progress(1);
+                clearClips();
             } else {
+                tl.eventCallback("onComplete", clearClips);
                 // .play() alone only schedules the next GSAP ticker tick; force
                 // one synchronous render now so the visibility/set state lands
                 // immediately rather than waiting on the next rAF-driven tick.
@@ -919,7 +932,7 @@ runWhenReady(() => {
         return inners;
     }
 
-    function animateHeroBackdrop(tl, heroRoot, bgImageClass, startScale) {
+    function animateHeroBackdrop(tl, heroRoot, bgImageClass) {
         bgImageClass = bgImageClass || "hero_bg_image";
         // DOM order of the mobile/desktop bg images isn't fixed — the CSS picks
         // which one is on screen per breakpoint via a data attribute, so animate
@@ -931,14 +944,10 @@ runWhenReady(() => {
             .pop();
         if (!topImage) return;
 
-        // Mirror the hero's own container-query breakpoint (64em) rather than
-        // the viewport, since the CSS switches the bg image/layout off the
-        // section's own inline size, not window width.
-        const isMobile = heroRoot.getBoundingClientRect().width < 64 * getRootFontSize();
-        // startScale overrides the per-breakpoint default (CTA zooms in from larger on every size).
-        const imageStartScale = startScale || (isMobile ? 0.92 : 1.08);
-
-        tl.set(topImage, { scale: imageStartScale, autoAlpha: 0 }, 0)
+        // Every section background (heroes, how/cover/first-visit sections, CTA)
+        // settles the same way at every size: from 1.05 down to 1, never up
+        // from smaller (that left the image's edges showing on phones).
+        tl.set(topImage, { scale: 1.05, autoAlpha: 0 }, 0)
             // Image settles from a slight zoom. Overlay is CSS-driven, never animated here.
             .to(topImage, { autoAlpha: 1, scale: 1, duration: 1.3, ease: "power2.out" }, 0);
     }
@@ -1630,7 +1639,7 @@ runWhenReady(() => {
 
             // Same bg-image treatment as the hero, scoped to this section's own
             // mobile/desktop image pair class.
-            animateHeroBackdrop(tl, sectionRoot, "cta_bg_image", 1.15);
+            animateHeroBackdrop(tl, sectionRoot, "cta_bg_image");
 
             tl.set(sectionRoot, { visibility: "visible" }, 0)
                 .set(words, { yPercent: 115, rotate: 3 }, 0)
@@ -2472,14 +2481,16 @@ runWhenReady(() => {
             cards.forEach((card) => {
                 const visual = card.querySelector(".card_team_visual");
                 const content = card.querySelector(".card_team_content");
-                // The card title stays put (no word reveal inside cards); the
-                // card's image wipe and copy carry the entrance.
+                // Bio cards are large enough to carry the name's word reveal
+                // (small article cards elsewhere keep their titles static).
+                const words = splitHeadingIntoWords(card, ".card_team_title");
                 const subhead = card.querySelector(".card_team_subhead");
                 const copy = card.querySelector(".card_team_content .u-text.u-rich-text");
                 const button = card.querySelector(".button_main_wrap");
 
                 const tl = gsap.timeline({ paused: true });
                 wipeImage(tl, visual, 0, !isLeftOf(visual, content));
+                riseWords(tl, words, 0.2);
                 rise(tl, subhead, 0.5, { y: 8, duration: 0.45 });
                 rise(tl, copy, 0.65, { ease: "power1.out" });
                 if (button) {
@@ -2724,8 +2735,18 @@ runWhenReady(() => {
             rise(tl, copy, 0.14, { duration: 0.45, ease: "power1.out" });
             rise(tl, widget, 0.25, { y: 24, duration: 0.7, ease: "power3.out" });
             rise(tl, notes, 0.45, { stagger: 0.06, ease: "power1.out" });
+            animateHeroBackdrop(tl, sectionRoot, "hero_appointment_bg_image");
 
             revealSectionOnScroll(sectionRoot, tl, "top 100%");
+        });
+    })();
+
+    // --- Thank-you hero: only the backdrop animates, same settle as every other section background ---
+    (function initThankHeroBackdrop() {
+        document.querySelectorAll(".hero_thank_wrap").forEach((sectionRoot) => {
+            const tl = gsap.timeline({ paused: true });
+            animateHeroBackdrop(tl, sectionRoot, "how_thank_bg_image");
+            if (tl.getChildren().length) revealSectionOnScroll(sectionRoot, tl, "top 100%");
         });
     })();
 
