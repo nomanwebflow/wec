@@ -687,3 +687,13 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Not done: /our-team "Half of our Google reviews mention the front desk…" line. Figma's reviews section has no body line, and the Reviews CMS Header slot can't be filled through the API (Designer: drop a Typography Paragraph into the slot). /404 redesign not built yet.
 - Home team strip link: "Meet the team" (homepage-copy.md; was "Meet the full team").
 - Re-checked the 11-30 QA lists live: nav subtitle, PIP rates line, Pregnancy card copy, step headings, review counts, /insurance step numbering, FAQ Medicaid line, "How soon can I be seen?", area closing lines, HMO comma, thank-you CTA band and the Lorem ipsum post are all fixed. Open: CTA band 505px vs Figma 615px on desktop (site head CSS drafted, not applied).
+
+## 12-02: fixes from the 12-01 QA report
+
+- /resources: filter pills for topics with no articles are hidden (Pregnancy and Posture & Desk Work today), in the same loop that already hides empty topic rows, so they come back when a post uses the topic. Page footer code.
+- /resources topic rows: clip-path now leaves 1rem under the cards (`inset(0 -100vw -1rem 0)`), so the date under a three-line title isn't cut. Page footer code.
+- Nav (Nav component JS embed): Escape closes a hover-opened dropdown and keeps it closed until the pointer leaves or the toggle is clicked (WCAG 1.4.13). Keyboard open/close already worked. The style rule sits in the JS embed because the Nav CSS embed has bindings the API can't rewrite.
+- Process tabs (Services Process JS embed): steps are focusable (tabindex 0 on desktop), Enter / Space switch steps, the active one has `aria-current="step"`, and autoplay pauses while a step has focus (WCAG 2.2.2).
+- ReviewWave forms widget (site head CSS): every `.rw-btn` restyled. Get Started, Continue, Submit and the privacy pop-up's Continue in the site's primary orange; Back and signature Undo / Clear outlined navy; all sentence case. The booking widget has no `.rw-btn`, so it is unaffected.
+- Verified on staging: no console errors; nav hover/Escape/re-hover, tab Enter/Space/pause, pills, row clip and all six button types checked.
+- Open (Designer): /services/chiropractic-adjustments cost section second button still "Call (512) 472-1116"; Figma has "Verify My Insurance" to /insurance.
