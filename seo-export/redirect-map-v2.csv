@@ -97,3 +97,4 @@ source,destination,type,notes
 /staff-testimonial/,/reviews,301,"WP category archive (empty, noindex) -> Reviews"
 /category/uncategorized/,/resources,301,"WP category archive (empty, noindex) -> Resources"
 /uncategorized/,/resources,301,"WP category archive (empty, noindex) -> Resources"
+/family-care/,/conditions/pregnancy-chiropractic,301,"named in the build spec; on WP it is only an image attachment URL, the real page is /services-treatments/family-care/"
