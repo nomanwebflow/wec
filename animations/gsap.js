@@ -3223,19 +3223,19 @@ runWhenReady(() => {
         });
     });
 
-    // --- Nav: solid background grows in once the page scrolls past the banner ---
-    // .nav_background sits at height 0 inside the fixed nav. When the scroll
-    // distance reaches the banner height it grows to fill the nav (100%), and
-    // shrinks back when the page returns above that point.
+    // --- Nav: solid background grows in as soon as the page scrolls ---
+    // .nav_background sits at height 0 inside the fixed nav. On the first pixel of
+    // scroll it grows to fill the nav (100%), and shrinks back at the very top.
+    // It used to wait for the banner height and take 0.5s, so the hero text slid
+    // under a see-through nav for a moment; now it starts at 1px and takes 0.2s.
     (function initNavBackground() {
         const bg = document.querySelector(".nav_background");
-        const banner = document.querySelector(".nav_banner_wrap");
         if (!bg) return;
         // The element carries a CSS `transition: all`, which would fight the tween.
         gsap.set(bg, { height: "0%", transition: "none" });
-        const tween = gsap.to(bg, { height: "100%", duration: 0.5, ease: "power3.out", paused: true });
+        const tween = gsap.to(bg, { height: "100%", duration: 0.2, ease: "power2.out", paused: true });
         ScrollTrigger.create({
-            start: () => (banner ? banner.offsetHeight : 0),
+            start: 1,
             end: "max",
             onEnter: () => tween.play(),
             onLeaveBack: () => tween.reverse(),
