@@ -1235,9 +1235,18 @@ runWhenReady(() => {
     deferredInits.push(function initFirstVisitSection() {
         const sections = document.querySelectorAll('[data-animation-trigger="first-visit"]');
         sections.forEach((sectionRoot) => {
-            const steps = sectionRoot.querySelectorAll(".steps_list_item");
-            const closingCopy = sectionRoot.querySelector(".u-text.u-rich-text");
             const isCover = sectionRoot.classList.contains("timeline_cover_wrap");
+            // Numbered steps, or the icon bullet list some cover sections use
+            // instead (the /insurance "In a wreck?" block).
+            const steps = sectionRoot.querySelectorAll(".steps_list_item, .steps_list_wrap > .li-icon_wrap");
+            // Cover variant: the paragraph under the heading is an intro, so it
+            // comes in before the steps; the copy and button under the list
+            // (.timeline_cover_bottom) settle in last.
+            const introCopy = isCover ? sectionRoot.querySelector(".timeline_cover_content > .u-text.u-rich-text") : null;
+            const closingCopy = isCover ? null : sectionRoot.querySelector(".u-text.u-rich-text");
+            const bottomItems = isCover
+                ? sectionRoot.querySelectorAll(".timeline_cover_bottom > .u-text, .timeline_cover_bottom > .button_main_wrap, .timeline_cover_bottom > .u-button-wrapper")
+                : [];
 
             const tl = gsap.timeline({ paused: true });
 
@@ -1274,6 +1283,15 @@ runWhenReady(() => {
                 .to(words, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.04, ease: "power4.out" }, 0.3)
                 // The three numbered steps rise in sequence.
                 .to(steps, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power3.out" }, 0.7);
+
+            if (introCopy) {
+                tl.set(introCopy, { opacity: 0, y: 14 }, 0)
+                    .to(introCopy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.55);
+            }
+            if (bottomItems.length) {
+                tl.set(bottomItems, { opacity: 0, y: 14 }, 0)
+                    .to(bottomItems, { opacity: 1, y: 0, duration: 0.55, stagger: 0.1, ease: "power2.out" }, 1.2);
+            }
 
             // Not every usage of this layout has a trailing paragraph below
             // the steps (e.g. the homepage's how_wrap doesn't).
