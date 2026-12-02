@@ -699,3 +699,13 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - /services/chiropractic-adjustments cost section: second button now "Verify My Insurance" to /insurance (Noman, Designer), logo grid present. Verified 12-02.
 - /insurance "In a wreck?" (first-visit cover): icon bullets now stagger in, the intro line follows the heading, and the copy + button under the list come in last. gsap.js fix 37ceaf8 (only that hunk; uncommitted local gsap.js work left as is), pushed, site footer pin bumped from e8ad721 to 37ceaf8. Verified live; New Patients cover unaffected.
 - Nav mega menu shadow: the panel's shadow (0 24px 48px) was cut in a hard line because `.nav_dropdown_mega_scroll` (overflow hidden/auto) was exactly the panel's height. It now has 4.5rem of padding underneath with pointer-events off (the panel keeps them), in the Nav JS embed's style block. Verified live on a light section, across all three dropdowns and the height morph; links still clickable, Escape still closes.
+
+## 12-02: iOS check (iPhone 17 simulator, Safari)
+
+- Mobile menu: opens, accordions expand, menu scrolls, no gap under it after the mega-menu shadow fix (that padding is now scoped to `.nav_desktop_wrap`).
+- Booking widget (/schedule-appointment): loads, New Patient step works. Its text fields were 14px, so iOS zoomed the whole page on focus. Site head CSS now sets ReviewWave fields to 16px on touch screens only (`@media (pointer: coarse)`); desktop keeps 14px. Re-tested: no zoom.
+- /resources: filter pills scroll sideways and filter correctly (New Patients, Sciatica), empty topics hidden, featured slider Next works (01 to 02 / 05), row dates not cut.
+- Home intro video modal: the close X was behind the video (`.intro_modal_content` is z-index 3, the X had none). Site head CSS: `.intro_modal_close { z-index: 4; }`. With the X on top, tapping it on iOS also opened the menu underneath (Safari's late click lands after the modal hides). Site footer script: on a tap of the X, cancel that late click and send the close click directly. Re-tested: modal closes, menu stays shut, menu still opens/closes normally.
+- /forms: widget renders with the site's buttons.
+- Not re-checked on iOS (checked on desktop before): FAQ accordions, process tabs on mobile, /online-hot-tub-prescriptions.
+- Open, Designer only: Conditions menu "Neck Pain" icon is a laptop SVG with no viewBox, so it crops to a "C". Figma uses the standing-figure icon (same as Lower Back Pain). Swap the Icon instance in the Menu component.
