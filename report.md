@@ -731,3 +731,11 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Hidden text WebKit reports is all deliberate: the "On this page" floating button hides at the top of legal pages, inactive slider slides are faded out, the new-patients graph labels reveal as it plays.
 - Fixed: /online-hot-tub-prescriptions video showed a grey box in Safari (no poster, and Safari draws no frame with `preload=metadata`). Video URL prop now ends in `#t=0.1`, so Safari loads and shows the frame at 0.1s. Verified in WebKit at both widths. It is the only video on the site.
 - Checked and fine: process tabs (one screenshot caught the image mid-transition; live it renders), Google map (lazy iframe, loads on scroll), nav (same transparent state at the top in both engines).
+
+## 12-02: iOS Simulator pass (iPhone 17, iOS 27.2, Mobile Safari)
+
+- Scrolled through in real Mobile Safari, screen by screen: home (every section), lower back pain, sciatica hero, resources, online hot tub prescriptions, thank-you. Layout, images, sliders, process tabs (stacked cards on phones, new "Fix it" photo shows), timeline, FAQ, insurance logos, reviews and footer all match the WebKit 390px pass. Earlier iOS checks this session still stand: menus, booking widget, resources filters, intro video modal, ReviewWave forms.
+- Map: blank until it scrolls into view and loads (lazy iframe); loads and shows the pin on iOS.
+- Hot tub video: shows its first frame on iOS now (the `#t=0.1` fix).
+- Fixed: bouncing past the bottom showed white under the dark footer. Root background is now the footer's bottom colour (`html:root { background-color: rgb(25, 53, 72) }` in site head; `html:root` because the theme embed sets `html` background later in the page). Body stays white; checked on /, /404, /resources, /reviews. The strip behind Safari's bottom toolbar is now dark. During the rubber-band pull itself iOS still paints white (it uses the body background there); left as is.
+- Not iOS-only, flagged: the nav has no background between roughly 100px and 300px of scroll, so the hero headline slides under the logo for a moment (same in Chrome). Needs a nav background from the first pixel of scroll, a site-wide Navbar change.
