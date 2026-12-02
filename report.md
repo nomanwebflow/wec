@@ -760,3 +760,14 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 ## 12-02: no word reveal on card headings
 
 - Headings inside cards no longer split into rising words: the catch-all heading reveal in `animations/gsap.js` now skips anything inside a `[class*="card_"]` element (topic page cards, `/categories/*`; the Resources featured card), and the Team page bio cards no longer word-reveal `.card_team_title`. The cards' own rise-in, image wipe and copy fade stay; section headings still animate. Commit d812bd6; footer script pin moved ef255f6 to d812bd6 (only this change between them). Checked 41 pages with the local script: no split headings inside cards, no card title left faded, no JS errors; then on published staging.
+
+## 12-02: backgrounds, wipe clips, team row, See all
+
+- Section backgrounds (`animateHeroBackdrop` in `animations/gsap.js`): every background settles from scale 1.05 to 1 at every size, same as the CTA; was 0.92 up on phones, 1.08 on desktop, 1.15 on the CTA. The Schedule Appointment hero and the Thank You hero had no background animation; both now get it. Measured start scale ~1.05 for all seven background types at 390 and 1440 in Chromium and WebKit.
+- Image wipes: the rounded `inset(... round 1rem)` clip-path stayed on images after their wipe, so full-bleed images (About hero on phones) kept rounded corners. `mountScrollTrigger` now clears `clipPath` from every element a section timeline wiped once that timeline finishes; CSS radius still applies where the design has it. No inset clip left on 14 pages at 390 and 1440 (Chromium, WebKit).
+- Card titles: Team bio names keep their word reveal (Noman's call); small article cards stay static.
+- Commit 854f994; footer script pin moved d812bd6 to 854f994.
+- Team page hero (site head CSS): below 64em the three photo cards scroll sideways edge to edge with snap, site gutter before the first and after the last card, no scrollbar. Desktop unchanged. Checked at 390 and 768 in Chromium and WebKit; no page-level sideways scroll.
+- Resources topic rows (site head CSS): "See all" keeps its width on one line (`flex-shrink: 0; white-space: nowrap`), the topic name wraps instead. Not reproducible at 351-430px in Chromium, WebKit or Firefox; the wrap on Noman's phone likely comes from font scaling, which this covers.
+- Test note: Playwright WebKit throws `[object Event]` on /resources whenever request interception is on (blob URLs fail); same with the unchanged live script, so not a site error.
+- Verified on published staging: pin 854f994, About hero clip none, team row scrolls and snaps, 3 team names split, See all no-wrap, no errors.
