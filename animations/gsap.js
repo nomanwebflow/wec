@@ -47,6 +47,10 @@ runWhenReady(function fixHeadingTags() {
 // Each page's FAQ section is a CMS list filtered by page, so build FAQPage
 // JSON-LD from the rendered accordion. It stays in sync when FAQs change.
 runWhenReady(function addFaqSchema() {
+    // ponytail: pages with static FAQPage in page settings (SEO for non-JS crawlers) skip this
+    const hasStatic = [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .some((s) => s.textContent.includes('"FAQPage"'));
+    if (hasStatic) return;
     const items = [...document.querySelectorAll(".faq_wrap .accordion_item")]
         .map((item) => ({
             q: item.querySelector(".accordion_toggle_text")?.textContent.trim(),
