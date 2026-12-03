@@ -836,3 +836,7 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 ### Primary button shadow removed (2026-12-03)
 - Per Noman: the orange primary button no longer has its soft orange drop shadow. Removed `box-shadow` from the Webflow class `button_main_element` (it was its only user of `--_theme---button-primary--shadow`). Site head CSS also sets `box-shadow: none` on the nav menu's feature-card buttons (inline style, `--shadow-darker`), the forms widget's primary `.rw-btn`s, and the booking widget's buttons (their shadow comes from the pinned `reviewwave.css`; the repo copy holds unreviewed changes, so that pin was left alone and overridden from the head instead).
 - Verified live: 0 of 111 primary buttons have a computed shadow on Home, /forms, /schedule-appointment, Spinal Decompression.
+
+### SEO titles and metas, round 2 (2026-12-03)
+- Corey approved all the shorter titles and descriptions in ClickUp 17tkuw68yaw, with two tweaks: /insurance title is "Chiropractor That Takes Insurance in Austin, TX" (47), and the West Austin description keeps "most major plans". Applied to 20 pages via the Pages API (OG title/description follow, they're set to copy).
+- Verified live on staging: every title 47-59 characters, every description 135-157.
