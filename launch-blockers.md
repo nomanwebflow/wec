@@ -29,6 +29,7 @@ Do these before or during the DNS cutover. Check each item off when it's done.
   - `/testimonials-category/*` (8 archive pages): they currently go to `/reviews`.
   - `/dev`: WordPress returns 410, which Webflow can't send. Drop it or point it at `/`.
   - `/contact.html`: WordPress sends a 302 to `mailto:`, which Webflow can't do. Drop it.
+- [ ] **Blog posts are hidden until Corey approves them (12-03).** The 15 posts, the 6 topic pages and `/resources` are unpublished/draft, and the Articles section is out of llms.txt (restore from git). When approved: publish the posts, then the topics, then set `/resources` live, and restore llms.txt. Until then, point the `/uncategorized` redirect at `/` instead of `/resources`.
 - [ ] **Blog URL change.** Blog Posts collection URL is now `post` (posts live at `/post/...`). Old staging-era `/resources/<slug>` post URLs were never public, so no redirect needed unless one was shared; the `/resources` index page keeps its URL.
 - [ ] **Spot-check after cutover:** the GBP links `/scheduling/` and `/scheduling-1/new-patient/` land on `/schedule-appointment`, and the auto accident cluster under `/services-treatments/auto-accident/...` returns 200 with no redirect.
 - [ ] **Check for redirect chains and loops after cutover.** Run every source in `seo-export/redirects-webflow-import.csv` against the live domain, following redirects, and flag anything that loops, ends on a non-200, or takes more than 2 hops.
@@ -68,9 +69,9 @@ Do these before or during the DNS cutover. Check each item off when it's done.
 
 ## Accounts and DNS
 
-- [ ] **Webflow CMS site plan,** billed to Casey.
+- [ ] **Webflow CMS site plan,** billed to Casey. (Corey is sorting the billing the week of 12-03.)
 - [ ] **Ask Corey: www or bare domain as the main one?** The live WordPress site redirects `www.austin-chiropractor.com` to `austin-chiropractor.com`, so all schema URLs, `@id`s, breadcrumbs and llms.txt now use the bare domain (changed 12-01; they used `www.` before). Confirm the bare domain stays the default in Webflow and Cloudflare at cutover. If Corey wants `www` instead, switch the schema (site head, /reviews, blog template, 5 breadcrumb pages) and llms.txt back to `www.`, and make `www` the Webflow default domain.
-- [ ] **Cloudflare.** Corey moves the nameservers from GoDaddy and adds Noman to the account. Then set the Webflow DNS records and the Workers.
+- [x] **Cloudflare.** (Done: DNS moved to Cloudflare on 11-08 and Noman is in the account, per Corey 12-03.) At cutover, set the Webflow DNS records and the Workers.
   - Redirect rules to add in Cloudflare (not in Webflow): `/contact.html` → `/schedule-appointment` (301). Remove the Webflow `/contact.html` rule at the same time so only one redirects.
   - After the hot tub page is built: `/hot-tub-prescriptions-from-the-comfort-of-your-home` → `/online-hot-tub-prescriptions` (301), in Webflow or Cloudflare.
 - [ ] **Cutover only after Corey signs off on staging.**

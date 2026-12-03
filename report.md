@@ -840,3 +840,9 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 ### SEO titles and metas, round 2 (2026-12-03)
 - Corey approved all the shorter titles and descriptions in ClickUp 17tkuw68yaw, with two tweaks: /insurance title is "Chiropractor That Takes Insurance in Austin, TX" (47), and the West Austin description keeps "most major plans". Applied to 20 pages via the Pages API (OG title/description follow, they're set to copy).
 - Verified live on staging: every title 47-59 characters, every description 135-157.
+
+### Corey's review notes (2026-12-03, ClickUp 17tkuw63n6y)
+- **Blog posts hidden until Corey approves them:** all 15 posts and the 6 live topic pages unpublished (back to draft), `/resources` set to draft. All four return 404 on staging and none is in the sitemap. Nothing else on the site linked to them. Articles section removed from `llms.txt` (in git history to restore). The `/uncategorized` and `/category/uncategorized` redirects still point at `/resources`; repoint them to `/` in Site settings until the posts go live (launch-blockers.md).
+- **Hot tub page standalone:** the footer logo is no longer a link. Replaced the "Go to the homepage" link block with a plain `footer_logo_wrap` div holding the same Logo (same 180px). The nav logos are in the shared Nav component, so the page footer script still strips their href on load (already there); no `href="/"` remains in the browser.
+- **Clarksville:** Employers heading now "In-network with most major plans".
+- **Launch blockers:** Cloudflare done (DNS moved 11-08, Noman in the account); Webflow plan billing is Corey's this week.
