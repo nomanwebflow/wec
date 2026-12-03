@@ -832,4 +832,7 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 ### ReviewWave e-signature terms pane (2026-12-03)
 - /forms and /personal-injury-forms, "Terms of consent": the widget sets every element to line-height 1 and strips margins and list markers, so the legal text overlapped (title and date on top of each other). Site head CSS now makes it a reading pane on the brand surface (#f3f1ec, 12px radius, no grey border): 1.65 line height re-inherited past the widget's `*` reset, paragraph spacing, numbered and bulleted lists back, muted date, quieter underlines. The pop-up's Continue label is centred (it sat left).
 - Verified live at 1343px and iPhone.
-- Note, not changed: the site's orange primary button (used across the site, including these forms) has a soft orange drop shadow.
+
+### Primary button shadow removed (2026-12-03)
+- Per Noman: the orange primary button no longer has its soft orange drop shadow. Removed `box-shadow` from the Webflow class `button_main_element` (it was its only user of `--_theme---button-primary--shadow`). Site head CSS also sets `box-shadow: none` on the nav menu's feature-card buttons (inline style, `--shadow-darker`), the forms widget's primary `.rw-btn`s, and the booking widget's buttons (their shadow comes from the pinned `reviewwave.css`; the repo copy holds unreviewed changes, so that pin was left alone and overridden from the head instead).
+- Verified live: 0 of 111 primary buttons have a computed shadow on Home, /forms, /schedule-appointment, Spinal Decompression.
