@@ -68,6 +68,49 @@ runWhenReady(function addFaqSchema() {
     document.head.appendChild(s);
 });
 
+// --- Cover images: ask for enough pixels ---
+// Webflow's srcset `sizes` assumes an image is as wide as its box. With
+// object-fit: cover a wide photo in a tall box is cropped, so it needs more
+// pixels than that (the condition pages' "How it works" background needs ~2.5x
+// on phones). Once an image loads, measure what it needs; if the file is too
+// small, set `sizes` to the real width so the browser swaps in a bigger file.
+// ponytail: measured once per image at load, not again on resize/rotate.
+runWhenReady(function fixCoverImageSizes() {
+    const check = (img) => {
+        if (!img.naturalWidth || getComputedStyle(img).objectFit !== "cover") return;
+        const r = img.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const need = Math.max(r.width, (r.height * img.naturalWidth) / img.naturalHeight);
+        if (need * devicePixelRatio > img.naturalWidth * 1.1) img.sizes = Math.ceil(need) + "px";
+    };
+    document.querySelectorAll("img[srcset]").forEach((img) => {
+        if (img.complete) check(img);
+        else img.addEventListener("load", () => check(img), { once: true });
+    });
+});
+
+// --- Unique SVG ids ---
+// Inline SVG icons exported from Figma carry ids (clip0_...) and the same icon
+// can appear twice on a page (blog share buttons), so ids repeat and a second
+// copy can pick up the first copy's clipPath. Rename repeats and their url(#)
+// and href references inside the same SVG.
+runWhenReady(function uniqueSvgIds() {
+    const seen = new Set();
+    let n = 0;
+    document.querySelectorAll("svg [id]").forEach((el) => {
+        const old = el.id;
+        if (!seen.has(old)) return seen.add(old);
+        const id = old + "-" + ++n;
+        el.id = id;
+        el.closest("svg").querySelectorAll("*").forEach((node) => {
+            for (const a of node.attributes) {
+                if (a.value === "#" + old) node.setAttribute(a.name, "#" + id);
+                else if (a.value.includes("url(#" + old + ")")) node.setAttribute(a.name, a.value.split("url(#" + old + ")").join("url(#" + id + ")"));
+            }
+        });
+    });
+});
+
 // --- Intro video modal ---
 // [data-modal-trigger="modal-intro"] opens .intro_modal_wrap. The YouTube src is
 // only set while open, so closing stops playback and nothing plays in the background.
