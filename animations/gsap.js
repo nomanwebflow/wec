@@ -459,6 +459,7 @@ runWhenReady(function initContentToc() {
     placeholder.setAttribute("aria-hidden", "true");
     const reviewsSection = toc.closest("section");
     let fab = false;
+    let flipId = 0;
     const toFab = (on) => {
         if (on === fab || !header) return;
         fab = on;
@@ -469,18 +470,26 @@ runWhenReady(function initContentToc() {
             // the layout and sits first via order (u-order-first). The placeholder
             // must take the same order and margins or it lands at the end and the
             // page jumps (and the FAB check reads the wrong spot and flickers).
-            const cs = getComputedStyle(toc);
-            placeholder.style.cssText = `height:${toc.offsetHeight}px;order:${cs.order};margin:${cs.margin};flex:none;`;
-            toc.before(placeholder);
+            // Still in place if the flip back to the bar hasn't finished.
+            if (!placeholder.isConnected) {
+                const cs = getComputedStyle(toc);
+                placeholder.style.cssText = `height:${toc.offsetHeight}px;order:${cs.order};margin:${cs.margin};flex:none;`;
+                toc.before(placeholder);
+            }
             // Float from <body>: an ancestor with container-type or z-index
             // (the blog layout has both) would trap position: fixed and z-index.
             document.body.appendChild(toc);
             toc.classList.add("is-fab");
         } else {
             toc.classList.remove("is-fab", "is-fab-away");
-            placeholder.replaceWith(toc);
+            // Keep the placeholder holding the bar's height while the box flips
+            // back (absolute, below); otherwise Flip animates the in-flow height
+            // from the FAB's 56px and the content under it shifts.
+            placeholder.before(toc);
+            if (!state) placeholder.remove();
         }
         if (state) {
+            const id = ++flipId;
             // While the box resizes, clip its contents; on the way back to the
             // bar, hold the label and chevron until there's room for them.
             const barContent = toc.querySelectorAll(".content_toc_title, .content_toc_icon");
@@ -490,9 +499,13 @@ runWhenReady(function initContentToc() {
                 duration: 0.55,
                 ease: "power3.inOut",
                 scale: false,
+                absolute: !on,
                 onComplete: () => {
-                    gsap.set(toc, { clearProps: "transform,width,height,top,left" });
+                    gsap.set(toc, { clearProps: "transform,width,height,top,left,position" });
                     toc.classList.remove("is-flipping");
+                    // Only the latest flip back may drop it; an older one completing
+                    // (getState or a newer flip interrupts it) must not.
+                    if (!on && id === flipId) placeholder.remove();
                 }
             });
             if (!on) gsap.to(barContent, { opacity: 1, duration: 0.25, delay: 0.38, ease: "power1.out", clearProps: "opacity" });
