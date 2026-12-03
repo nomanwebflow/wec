@@ -400,15 +400,34 @@ runWhenReady(function initContentToc() {
   /* Blog bar carries a 1px border on mobile; continue it around the open list. */
   .content_toc_wrap.is-blog.is-open:not(.is-fab) .content_toc_body { left: -1px; right: -1px; border: 1px solid var(--swatch--dark-900-o20); border-top: 0; }
   .content_toc_fab_icon { display: none; width: 1.375rem; height: 1.375rem; }
-  .content_toc_wrap.is-fab { position: fixed; top: auto; left: auto; right: 1rem; bottom: 1rem; width: 3.5rem; height: 3.5rem; margin: 0; z-index: 50; border-radius: 50%; box-shadow: 0 6px 14px -6px rgba(15, 45, 64, 0.45); opacity: 1 !important; transition: opacity 0.3s ease, scale 0.3s ease; }
+  /* The shadow is a drop-shadow on the wrap so it follows the clip-path as the
+     circle grows into the panel (a box-shadow would be clipped away). */
+  .content_toc_wrap.is-fab { position: fixed; top: auto; left: auto; right: 1rem; bottom: 1rem; width: 3.5rem; height: 3.5rem; margin: 0; z-index: 50; border-radius: 50%; box-shadow: none; filter: drop-shadow(0 4px 6px rgba(15, 45, 64, 0.18)) drop-shadow(0 0 0.5px rgba(15, 45, 64, 0.3)); opacity: 1 !important; transition: opacity 0.3s ease, scale 0.3s ease; }
   .is-fab.is-open { border-radius: 50%; }
-  .is-fab .content_toc_header { width: 100%; height: 100%; padding: 0; justify-content: center; }
-  .is-fab .content_toc_title, .is-fab .content_toc_icon { display: none; }
+  .is-fab .content_toc_header { position: relative; z-index: 2; width: 100%; height: 100%; padding: 0; justify-content: center; }
+  .is-fab .content_toc_icon { display: none; }
   .is-fab .content_toc_fab_icon { display: block; }
-  .is-fab .content_toc_body { top: auto; left: auto; right: 0; bottom: calc(100% + 0.75rem); width: min(20rem, calc(100vw - 2rem)); max-height: calc(100vh - 12rem); overflow: auto; border-radius: 1rem; }
-  .is-fab.is-open .content_toc_body { box-shadow: 0 0 0 1px rgba(15, 45, 64, 0.08), 0 12px 28px -14px rgba(15, 45, 64, 0.4); }
-  .is-fab .content_toc_list_wrap::before { content: ""; display: block; height: 1.25rem; }
+  /* Open = the button's circle grows into the panel: the panel sits on the
+     button's corner and its clip starts as exactly that circle. */
+  .is-fab .content_toc_body { top: auto; left: auto; right: 0; bottom: 0; z-index: 1; width: min(20rem, calc(100vw - 2rem)); max-height: calc(100vh - 8rem); overflow: auto; padding: 0 1.5rem 3.5rem; border-radius: 0; box-shadow: none !important; grid-template-rows: 1fr; visibility: hidden; background-color: var(--toc-fab-bg, #f3f1ec); clip-path: inset(calc(100% - 3.5rem) 0 0 calc(100% - 3.5rem) round 1.75rem); transition: clip-path 0.34s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, visibility 0s linear 0.34s; }
+  .is-fab.is-open .content_toc_body { visibility: visible; background-color: #fff; clip-path: inset(0 round 1rem); transition: clip-path 0.52s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease, visibility 0s; }
+  .is-fab .content_toc_list_wrap { opacity: 0; transform: translateY(0.5rem); transition: opacity 0.14s ease, transform 0.2s ease; }
+  .is-fab.is-open .content_toc_list_wrap { opacity: 1; transform: none; transition: opacity 0.28s ease 0.08s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s; }
+  .is-fab .content_toc_list_wrap::before { content: ""; display: block; height: 1.5rem; }
+  .is-fab .content_toc_list_wrap::after { height: 0.25rem; }
+  /* The bar's label returns as the panel's footer, left of the close button. */
+  .is-fab .content_toc_title { position: absolute; top: 50%; left: calc(3.5rem - min(20rem, 100vw - 2rem) + 1.5rem); translate: 0 -50%; visibility: hidden; opacity: 0; transition: opacity 0.12s ease, visibility 0s linear 0.12s; }
+  .is-fab.is-open .content_toc_title { visibility: visible; opacity: 1; transition: opacity 0.28s ease 0.14s, visibility 0s; }
+  /* Rail glyph morphs into a close X: the outer lines swing into the cross, the rest fade. */
+  .content_toc_fab_icon path { transform-box: fill-box; transform-origin: center; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+  .is-fab.is-open .toc-fab-l1 { transform: translate(-2px, 5px) rotate(45deg) scaleX(0.8); }
+  .is-fab.is-open .toc-fab-l2 { transform: scaleX(0); opacity: 0; }
+  .is-fab.is-open .toc-fab-l3 { transform: translate(-0.5px, -5px) rotate(-45deg) scaleX(1.143); }
+  .is-fab.is-open .toc-fab-rail { transform: translateX(-2px); opacity: 0; }
   .is-fab.is-fab-away { opacity: 0 !important; scale: 0.6; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-fab .content_toc_body, .is-fab .content_toc_list_wrap, .is-fab .content_toc_title, .content_toc_fab_icon path { transition: none !important; }
 }
 @media (min-width: 992px) {
   .content_toc_icon, .content_toc_fab_icon { display: none; }
@@ -424,10 +443,14 @@ runWhenReady(function initContentToc() {
         header.setAttribute("aria-label", title ? title.textContent.trim() : "On this page");
         // FAB glyph: the list's own rail, with its orange active marker.
         header.insertAdjacentHTML("beforeend", `<svg class="content_toc_fab_icon" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-  <path d="M8 6h10M8 11h10M8 16h7" stroke="#0f2d40" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M4 4.5v3" stroke="#e8512a" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M4 10v2M4 15v2" stroke="#0f2d40" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
+  <path class="toc-fab-l1" d="M8 6h10" stroke="#0f2d40" stroke-width="1.8" stroke-linecap="round"/>
+  <path class="toc-fab-l2" d="M8 11h10" stroke="#0f2d40" stroke-width="1.8" stroke-linecap="round"/>
+  <path class="toc-fab-l3" d="M8 16h7" stroke="#0f2d40" stroke-width="1.8" stroke-linecap="round"/>
+  <path class="toc-fab-rail" d="M4 4.5v3" stroke="#e8512a" stroke-width="2.2" stroke-linecap="round"/>
+  <path class="toc-fab-rail" d="M4 10v2M4 15v2" stroke="#0f2d40" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
 </svg>`);
+        // The panel starts in the button's own colour, then settles to white.
+        toc.style.setProperty("--toc-fab-bg", getComputedStyle(toc).backgroundColor);
         toc.classList.add("is-collapsible");
     }
     const isOpen = () => toc.classList.contains("is-open");
