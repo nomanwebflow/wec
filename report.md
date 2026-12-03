@@ -778,3 +778,11 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - **Category metas:** all 8 topic meta descriptions now say "Casey Morgan D.C." (no comma).
 - **Empty topics:** Pregnancy and Posture & Desk Work unpublished (both 404 now; /resources already hid their rows and pills). Posture was the "Also filed under" on *Why your lower back hurts after sitting*, which blocked unpublishing and linked to the empty page; removed from that post (still filed under Back Pain + Sciatica). Republish both topics when they get a post.
 - **/resources topic rows:** each row gets a copy of the featured slider's Button Arrow pair next to "See all" (Resources page footer code). Shown from 768px when the row has more cards than fit; hidden on phones (swipe). Labels "Previous/Next Back Pain articles". Verified at 1440: only Back Pain shows arrows, two Next clicks bring card 6 fully into view and Next disables.
+
+### QA 12-03 minor items (2026-12-03)
+- **Upscaled cover images:** gsap.js `fixCoverImageSizes` measures each `object-fit: cover` image once it loads; if the file is smaller than the cropped box needs, it sets `sizes` to the real width and the browser fetches a bigger file. Condition "How it works" background at 390 now loads `-p-1080` (needs 1004px) instead of `-p-500`. Verified no upscaled images on home and Sciatica at 1024, Sciatica 768, Migraines 768/320, Sciatica 390. Cost: an undersized image is fetched twice (small one first).
+- **Tap targets:** site head CSS. Post "More on <topic>" link 22 -> 24px; ratings-only reviews badge (Pregnancy reviews section) 14 -> 24px.
+- **Duplicate SVG ids:** gsap.js `uniqueSvgIds` renames repeats (blog share icons' `clip0_16434_*`) and their `url(#)`/`#` refs in the same SVG. Post now has 0 duplicate ids and every clip-path resolves. Runtime fix; the static HTML still repeats them (source is the share icon embeds, Designer-only).
+- **Process tabs:** no change. The component script already sets `aria-current="step"` on the active card as it changes (autoplay, click, keyboard); QA prompt now says so.
+- **/404:** QA prompt updated: uses the new design. `docs/qa/qa-prompt.md` is now tracked in git.
+- gsap.js `9a61fcc`, pin bumped, staging published.
