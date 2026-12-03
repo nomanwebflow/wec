@@ -3166,6 +3166,38 @@ runWhenReady(() => {
         });
     })();
 
+    // --- Mobile menu panel: open/close animation ---
+    // Webflow's navbar drew the drawer in one frame. Opening now wipes the
+    // white panel down from under the bar, then the rows rise in one after
+    // another and the two buttons follow; closing wipes it back up before
+    // Webflow hides it (its close takes 400ms). Webflow still owns show/hide:
+    // if this never runs, the menu simply appears as before.
+    (function initMobileMenuAnim() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const btn = document.querySelector(".nav_mobile_wrap .w-nav-button");
+        const panel = document.querySelector(".nav_mobile_menu_bg");
+        if (!btn || !panel) return;
+        const rows = panel.querySelectorAll(".nav_links_wrap > .nav_links_item");
+        const actions = panel.querySelectorAll(".nav_actions_wrap > *");
+        const rise = { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", clearProps: "transform,opacity" };
+        let open = false;
+        new MutationObserver(() => {
+            const now = btn.classList.contains("w--open");
+            if (now === open) return;
+            open = now;
+            gsap.killTweensOf([panel, ...rows, ...actions]);
+            if (now) {
+                gsap.fromTo(panel, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out", clearProps: "clipPath" });
+                gsap.fromTo(rows, { y: 18, opacity: 0 }, { ...rise, stagger: 0.045, delay: 0.12 });
+                gsap.fromTo(actions, { y: 18, opacity: 0 }, { ...rise, stagger: 0.06, delay: 0.32 });
+            } else {
+                // Left clipped (not cleared) so it doesn't flash back before
+                // Webflow hides it; the next open's fromTo resets it.
+                gsap.to(panel, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.3, ease: "power2.in" });
+            }
+        }).observe(btn, { attributes: true, attributeFilter: ["class"] });
+    })();
+
     // --- Resources slider dots: keep the 8px dot, give it a 24px tap area ---
     // ponytail: CSS injected here because Webflow styles can't set ::after.
     if (document.querySelector(".resources_slider_dots")) {
