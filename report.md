@@ -824,3 +824,12 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - On mobile, when the "On this page" FAB flipped back into the bar, the content under it shifted: the bar went back into the flow straight away and Flip animated its height from the FAB's 56px to 52px. A fast scroll up/down at the swap point could also leave the bar stuck in `<body>` (an older flip's cleanup removed the placeholder).
 - gsap.js: the placeholder now keeps holding the bar's space until the flip back finishes, and the bar flips with `absolute`; only the latest flip back removes the placeholder. `769478a`, pin bumped.
 - Verified live: Privacy Policy at 422px (Chromium, Lenis wheel scroll, incl. up/down jitter at the swap) and iPhone WebKit, plus a blog post: heading under the TOC stays put through every swap; no leftover placeholder or inline styles.
+
+### TOC FAB morphs into its popover (2026-12-03)
+- Mobile "On this page" button: opening used to pop a separate panel above it. Now the button's circle grows into the panel (clip-path from exactly the 56px circle to the rounded panel, beige to white), the list rises in as it lands, and the rail glyph's lines swing into a close X in the same corner. The bar's label comes back as the panel's footer, left of the X. Closing runs it back into the circle. Shadow is a drop-shadow on the wrap so it follows the clip. Reduced motion: no transitions. `9d443c4`, pin bumped.
+- Verified live: iPhone WebKit (Privacy Policy, iPhone SE width) and Chromium (blog post); per-frame clip and opacity sampled smooth; flip-to-bar regression test still steady.
+
+### ReviewWave e-signature terms pane (2026-12-03)
+- /forms and /personal-injury-forms, "Terms of consent": the widget sets every element to line-height 1 and strips margins and list markers, so the legal text overlapped (title and date on top of each other). Site head CSS now makes it a reading pane on the brand surface (#f3f1ec, 12px radius, no grey border): 1.65 line height re-inherited past the widget's `*` reset, paragraph spacing, numbered and bulleted lists back, muted date, quieter underlines. The pop-up's Continue label is centred (it sat left).
+- Verified live at 1343px and iPhone.
+- Note, not changed: the site's orange primary button (used across the site, including these forms) has a soft orange drop shadow.
