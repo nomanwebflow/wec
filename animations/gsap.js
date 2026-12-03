@@ -803,11 +803,17 @@ runWhenReady(() => {
         // finish. Drop it once the timeline is done, so a full-bleed image (e.g.
         // the About hero on phones) doesn't keep rounded corners; any rounding
         // the design wants comes from the element's own CSS border-radius.
+        // Same for .image_element: its hover zoom is a CSS transform
+        // (scale off the hover trigger), and the inline transform GSAP leaves
+        // after a reveal (ending at scale 1, x 0) overrides it, so hover did nothing.
         const clearClips = () => {
-            const wiped = tl.getChildren(true, true, false)
+            const tweens = tl.getChildren(true, true, false);
+            const wiped = tweens
                 .filter((t) => t.vars && t.vars.clipPath !== undefined)
                 .flatMap((t) => t.targets());
             if (wiped.length) gsap.set(wiped, { clearProps: "clipPath" });
+            const imgs = tweens.flatMap((t) => t.targets()).filter((el) => el instanceof Element && el.matches(".image_element"));
+            if (imgs.length) gsap.set(imgs, { clearProps: "transform,translate,rotate,scale" });
         };
 
         const settle = (skipToEnd) => {
