@@ -809,3 +809,8 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - **Aetna still soft:** Figma only has it as a 186x36 raster, smaller than it's shown. Needs a vector or large source (e.g. vectorize it in Figma like Ascension).
 - Medicare.gov and Meritain are now the same grey as the rest (were lighter).
 - Source files and the build script are in `assets/insurance-logos/` (gitignored). Old assets left in the library.
+
+### Image hover zoom after reveals (2026-12-03)
+- The home intro video thumbnail (and any revealed image) didn't zoom on hover: `.image_element` zooms with a CSS transform off the hover trigger, but the GSAP reveal left an inline `transform: translate(0,0)` that overrode it.
+- gsap.js `mountScrollTrigger` cleanup now also clears transform props on `.image_element` reveal targets once the timeline finishes (all such reveals end at scale 1 / x 0, so nothing jumps). `b55c41d`, pin bumped.
+- Verified in Chromium and WebKit at 1440: intro image goes scale 1 -> 1.05 on hover; no `.image_element` keeps an inline transform after reveal on home, Sciatica, About, Spinal Decompression.
