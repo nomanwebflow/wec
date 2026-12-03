@@ -819,3 +819,8 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 ### Mobile menu open animation (2026-12-03)
 - The drawer (below 1440px) appeared in one frame. gsap.js now animates it off the menu button's `w--open` class: the white panel wipes down from under the bar (clip-path, 0.55s), the five rows rise in one after another, then Book Your Visit / Call. Closing wipes the panel back up (0.3s) before Webflow hides it. Webflow still shows/hides the menu, so if the script doesn't run it opens as before; skipped with reduced motion. `c73833e`, pin bumped.
 - Verified live in WebKit (880 and iPhone) and Chromium: opens, settles with no inline styles left, closes, reopens fully visible, no errors.
+
+### TOC bar <-> FAB content shift (2026-12-03)
+- On mobile, when the "On this page" FAB flipped back into the bar, the content under it shifted: the bar went back into the flow straight away and Flip animated its height from the FAB's 56px to 52px. A fast scroll up/down at the swap point could also leave the bar stuck in `<body>` (an older flip's cleanup removed the placeholder).
+- gsap.js: the placeholder now keeps holding the bar's space until the flip back finishes, and the bar flips with `absolute`; only the latest flip back removes the placeholder. `769478a`, pin bumped.
+- Verified live: Privacy Policy at 422px (Chromium, Lenis wheel scroll, incl. up/down jitter at the swap) and iPhone WebKit, plus a blog post: heading under the TOC stays put through every swap; no leftover placeholder or inline styles.
