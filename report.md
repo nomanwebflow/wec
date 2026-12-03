@@ -793,3 +793,9 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 
 ### Blog copy-link feedback (2026-12-03)
 - The copy button copied the link but showed nothing: the post template script flashed "Link copied" into `.blog_share_label`, and the "Share" text is `.blog_label`. Selector now matches both (Blog Posts Template footer code). Verified: label reads "Link copied" for 2s then "Share", announced via aria-live, clipboard holds the post URL.
+
+### Ascension SmartHealth logo as SVG (2026-12-03)
+- The insurance logo row's Ascension logo was a blurry 248x80 raster. New SVG: the vectorized "ASCENSION" mark from Figma (node 16929:27141, fill #525252) plus the "SmartHealth®" line underneath ("Smart" Helvetica Neue Bold, "Health" Regular, outlined to paths), right-aligned to the wordmark like the original.
+- Two sizes matching the old files: grid 248x80 (`6b1116373fed4663ef40ab92`) and marquee 214x80 (`6b1116880c5c94c5085ad628`). Swapped in the Insurance Logos component (17 instances): the grid image and all 4 marquee copies. Alt text unchanged ("Ascension SmartHealth logo").
+- Source kept locally in `assets/` (gitignored): `ascension-smarthealth*.svg` and `ascension-smarthealth-build.py`, which rebuilds them from the Figma export. Old raster assets left in the library.
+- Verified live: home, /insurance (grid) and Sciatica (marquee) serve the SVGs; checked at 1440 and on iPhone (WebKit).
