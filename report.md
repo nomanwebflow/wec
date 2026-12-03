@@ -790,3 +790,6 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 ### Process tabs wait until on screen (2026-12-03)
 - The "Find it, fix it" autoplay started at page load, so by the time you scrolled to it the cycle was mid-way. The Services Process component embed (15 pages) now uses an IntersectionObserver: step 1's image fade and the 4s autoplay start when the section's top passes 70% of the viewport, and autoplay pauses when it scrolls away (resumes where it was). Click/keyboard/focus-pause unchanged.
 - Verified at 1440 on Sciatica: still step 1 after 9s off screen, step 1 on arrival, step 2 four seconds later, unchanged after 9s scrolled away.
+
+### Blog copy-link feedback (2026-12-03)
+- The copy button copied the link but showed nothing: the post template script flashed "Link copied" into `.blog_share_label`, and the "Share" text is `.blog_label`. Selector now matches both (Blog Posts Template footer code). Verified: label reads "Link copied" for 2s then "Share", announced via aria-live, clipboard holds the post URL.
