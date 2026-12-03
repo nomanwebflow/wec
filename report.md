@@ -799,3 +799,13 @@ Rule (HANDOFF): first mention on a page "Casey Morgan D.C.", then "Dr. Morgan"; 
 - Two sizes matching the old files: grid 248x80 (`6b1116373fed4663ef40ab92`) and marquee 214x80 (`6b1116880c5c94c5085ad628`). Swapped in the Insurance Logos component (17 instances): the grid image and all 4 marquee copies. Alt text unchanged ("Ascension SmartHealth logo").
 - Source kept locally in `assets/` (gitignored): `ascension-smarthealth*.svg` and `ascension-smarthealth-build.py`, which rebuilds them from the Figma export. Old raster assets left in the library.
 - Verified live: home, /insurance (grid) and Sciatica (marquee) serve the SVGs; checked at 1440 and on iPhone (WebKit).
+
+### Sharp insurance logos (2026-12-03)
+- Every logo in the insurance row was a 1x raster (248x80 shown at 248x80), soft on retina screens and phones; the marquee copies were 1.67x on phones.
+- Rebuilt 11 of 12 from the Figma Insurance Logos component (16858:26190), all in the current logo grey #444444 on transparent:
+  - SVG (from Figma vectors): BlueCross BlueShield, Humana, Curative, Surest, UMR, Medicare.gov, plus Ascension SmartHealth (re-coloured from #525252 to match).
+  - 3x AVIF (Figma's sources are 546-2000px): UnitedHealthcare, Ambetter, WebTPA, Meritain.
+  - Grid 248x80 and marquee versions (same widths as the old marquee files) for each. Swapped all 55 images in the Insurance Logos component (17 instances). Alt text re-set on the new assets (the images take alt from the asset; the first publish went out with empty alt for a few minutes).
+- **Aetna still soft:** Figma only has it as a 186x36 raster, smaller than it's shown. Needs a vector or large source (e.g. vectorize it in Figma like Ascension).
+- Medicare.gov and Meritain are now the same grey as the rest (were lighter).
+- Source files and the build script are in `assets/insurance-logos/` (gitignored). Old assets left in the library.
