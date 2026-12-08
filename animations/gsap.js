@@ -1209,7 +1209,7 @@ runWhenReady(() => {
         sections.forEach((sectionRoot) => {
             const icon = sectionRoot.querySelector(".heading_icon");
             const copy = sectionRoot.querySelector(".u-text.u-rich-text");
-            const callout = sectionRoot.querySelector(".services_who_content .card_quote_wrap");
+            const callout = sectionRoot.querySelectorAll(".services_who_content .card_quote_wrap");
             const buttons = sectionRoot.querySelectorAll(".u-button-wrapper .button_main_wrap");
             const largeImage = sectionRoot.querySelector(".services_who_visual_wrap.is-large");
             const smallImage = sectionRoot.querySelector(".services_who_visual_wrap.is-small");
@@ -1242,7 +1242,7 @@ runWhenReady(() => {
                 // Paragraph settles in slower and plainer — it's secondary, not a feature.
                 .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.6)
                 // The callout box lands after the paragraph, quiet and without anticipation.
-                .to(callout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.78)
+                .to(callout, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" }, 0.78)
                 // Button lands with a touch of anticipation, no cartoon bounce.
                 .to(buttons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 0.95)
                 // Large frame wipes open left-to-right; its photo settles back into place as the clip reveals it.
@@ -1286,7 +1286,7 @@ runWhenReady(() => {
                 // Paragraph settles in slower and plainer — it's secondary, not a feature.
                 .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.6)
                 // The callout box lands after the paragraph, quiet and without anticipation.
-                .to(callout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.78)
+                .to(callout, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" }, 0.78)
                 // The image wipes open left-to-right; the photo settles back into place as the clip reveals it.
                 // Paced to land alongside the text sequence instead of finishing early.
                 .fromTo(imageWrap, { clipPath: roundedClip("0px 100% 0px 0px") }, { immediateRender: false, clipPath: roundedClip("0px 0% 0px 0px"), duration: 1.2, ease: "power4.inOut" }, 0.2)
@@ -1403,10 +1403,10 @@ runWhenReady(() => {
             const words = splitHeadingIntoWords(sectionRoot, ".how_content > .u-heading, .timeline_cover_content > .u-heading");
 
             // Cover variant closes with a quote card under the steps.
-            const bottomCallout = sectionRoot.querySelector(".timeline_cover_bottom .card_quote_wrap");
-            if (bottomCallout) {
+            const bottomCallout = sectionRoot.querySelectorAll(".timeline_cover_bottom .card_quote_wrap");
+            if (bottomCallout.length) {
                 tl.set(bottomCallout, { opacity: 0, y: 14 }, 0)
-                    .to(bottomCallout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 1.25);
+                    .to(bottomCallout, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" }, 1.25);
             }
 
             tl.set(sectionRoot, { visibility: "visible" }, 0)
@@ -1454,7 +1454,7 @@ runWhenReady(() => {
         sections.forEach((sectionRoot) => {
             const icon = sectionRoot.querySelector(".heading_icon");
             const copy = sectionRoot.querySelector(".u-text.u-rich-text");
-            const callout = sectionRoot.querySelector(".services_timeline_content > .card_quote_wrap");
+            const callout = sectionRoot.querySelectorAll(".services_timeline_content > .card_quote_wrap");
             const listWrap = sectionRoot.querySelector(".services_timeline_list_list");
             const timelineCards = sectionRoot.querySelectorAll(".card_timeline_wrap");
             const words = splitHeadingIntoWords(sectionRoot, ".heading_wrap .u-heading");
@@ -1486,10 +1486,10 @@ runWhenReady(() => {
                 .set(listWrap, { clipPath: () => roundedClipTimeline("0% 0% 0% 0%") })
                 .to(timelineCards, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power3.out" }, 0.65);
 
-            if (callout) {
+            if (callout.length) {
                 tl.set(callout, { opacity: 0, y: 14 }, 0)
                     // The callout box lands after the paragraph, quiet and without anticipation.
-                    .to(callout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.78);
+                    .to(callout, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" }, 0.78);
             }
 
             // New-patients "New Visit Timeline" variant: a vertical rail with an
@@ -1907,7 +1907,7 @@ runWhenReady(() => {
         sections.forEach((sectionRoot) => {
             const icon = sectionRoot.querySelector(".heading_icon");
             const copy = sectionRoot.querySelector(".services_who_content .u-text.u-rich-text");
-            const callout = sectionRoot.querySelector(".services_who_content .card_quote_wrap");
+            const callout = sectionRoot.querySelectorAll(".services_who_content .card_quote_wrap");
             const buttons = sectionRoot.querySelectorAll(".u-button-wrapper .button_main_wrap");
             const imageWrap = sectionRoot.querySelector(".services_who_visual_wrap");
             const img = imageWrap && imageWrap.querySelector("img");
@@ -1932,7 +1932,7 @@ runWhenReady(() => {
                 // Paragraph settles in slower and plainer — it's secondary, not a feature.
                 .to(copy, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.6)
                 // The callout box lands after the paragraph, quiet and without anticipation.
-                .to(callout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.78)
+                .to(callout, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" }, 0.78)
                 // Button lands with a touch of anticipation, no cartoon bounce.
                 .to(buttons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 0.95)
                 // The image wipes open left-to-right alongside the text column's reveal.
@@ -1949,7 +1949,7 @@ runWhenReady(() => {
         sections.forEach((sectionRoot) => {
             const icon = sectionRoot.querySelector(".heading_icon");
             const copy = sectionRoot.querySelector(".split_content .u-text.u-rich-text");
-            const callout = sectionRoot.querySelector(".split_content .card_quote_wrap");
+            const callout = sectionRoot.querySelectorAll(".split_content .card_quote_wrap");
             const imageWrap = sectionRoot.querySelector(".split_visual_wrap .u-image-wrapper");
             const img = imageWrap && imageWrap.querySelector("img");
             const words = splitHeadingIntoWords(sectionRoot, ".split_content .heading_wrap .u-heading");
@@ -1982,9 +1982,9 @@ runWhenReady(() => {
                 .fromTo(imageWrap, { clipPath: closedClip }, { immediateRender: false, clipPath: openClip, duration: 1.2, ease: "power4.inOut" }, 0.2)
                 .to(img, { scale: 1, xPercent: 0, duration: 1.4, ease: "power3.out" }, 0.2);
 
-            if (callout) {
+            if (callout.length) {
                 tl.set(callout, { opacity: 0, y: 14 }, 0)
-                    .to(callout, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.78);
+                    .to(callout, { opacity: 1, y: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" }, 0.78);
             }
 
             // The CTA wrapper rises last (not the button itself, so the
