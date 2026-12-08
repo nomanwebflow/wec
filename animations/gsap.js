@@ -1690,8 +1690,17 @@ runWhenReady(() => {
             const cards = sectionRoot.querySelectorAll(".card_primary_element");
             const content = sectionRoot.querySelectorAll(".card_primary_content");
             const imgs = sectionRoot.querySelectorAll(".card_primary_image");
+            // Stat-style cards (For Attorneys "What your client can expect") and any
+            // note paragraph under the grid (Records footnote).
+            const stats = sectionRoot.querySelectorAll(".credentials_stats_item");
+            const footnote = sectionRoot.querySelectorAll(
+                ".card-group_contain > :not(.card-group_header):not(.card-group_layout) .u-text.u-rich-text"
+            );
 
             const tl = gsap.timeline({ paused: true });
+
+            rise(tl, stats, 0.55, { y: 24, stagger: 0.12, duration: 0.7, ease: "power3.out" });
+            rise(tl, footnote, cards.length ? 1.2 : 0.8, { ease: "power1.out" });
 
             tl.set(sectionRoot, { visibility: "visible" }, 0)
                 .set(headerWords, { yPercent: 115, rotate: 3 }, 0)
