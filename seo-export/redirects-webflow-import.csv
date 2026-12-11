@@ -79,7 +79,8 @@ source,target
 /new-patient-testimonial,/reviews
 /category/staff-testimonial,/reviews
 /staff-testimonial,/reviews
-/category/uncategorized,/resources
-/uncategorized,/resources
+/category/uncategorized,/
+/uncategorized,/
 /hot-tub-prescriptions-from-the-comfort-of-your-home,/online-hot-tub-prescriptions
 /family-care,/conditions/pregnancy-chiropractic
+/services-treatments/migraine,/conditions/migraines

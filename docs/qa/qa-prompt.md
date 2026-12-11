@@ -9,6 +9,11 @@ You are doing a thorough, **read-only** QA of the West End Chiropractic Webflow 
 **Staging:** https://west-end-chiropractic-staging.webflow.io
 **Figma file:** https://www.figma.com/design/Li5mNGvyQkweElAsK70gKw/WEC (page "All Pages", node `8001:999`)
 **Repo (copy and rules):** `/Users/noman/Projects/WIP/wec`. Copy docs are in `copy-docs/`, brand and copy rules in `docs/HANDOFF.md`, launch items in `launch-blockers.md`.
+**Client review PDF:** `/Users/noman/Downloads/West End New Website Review.pdf` (Casey's 24 review points). All points were done on staging as of 2026-12-08; check none have regressed.
+
+**Figma access:** the file is shared with a specific account. If the Figma MCP tools or Chrome say "couldn't find that one" or "no edit access", stop and ask the user to sign in with the account that has the WEC file. Don't report Figma items as unverifiable without saying why.
+
+**Use real browser checks.** Many sections reveal on scroll (GSAP). Before calling anything missing, scroll it into view and wait about 3 seconds. Check computed opacity, not just the HTML.
 
 ## What to check, per page
 
@@ -46,7 +51,29 @@ You are doing a thorough, **read-only** QA of the West End Chiropractic Webflow 
   - Photos on Sciatica, Herniated Disc and Why See a Chiropractor "Find it" sections differ from Figma on purpose (no touched-up originals exist for the Figma photos). Spinal Decompression uses a newer touched-up photo on purpose.
   - Inline text links under 24px tall (WCAG 2.5.8 exempts inline links), 12px captions and footer text, and anything at 280px wide or narrower.
   - Hero backgrounds slightly soft on 2560px+ monitors.
+  - **Dec 8 changes, all intentional:**
+    - `/for-attorneys` is a new page with no full Figma frame; it was built from the For Attorneys mockup PDF using existing components. It's in the main nav. "Attorneys: how to refer a client" links on Car Accident and Personal Injury go to `/for-attorneys#refer`. It must not name a law firm or mention "partner" or fees.
+    - Review sections show whole cards with no bottom fade, on every page (client request). Uneven column bottoms are expected.
+    - The CTA band's closing line reads "1611 W. 5th St., just off MoPac. Free covered garage parking. Mon–Thu 8 AM–1 PM and 3–5 PM. Closed Fri–Sun." The footer hours stay a day/time table (Mon–Thu / 8 AM–1 PM / 3–5 PM, Fri–Sun / Closed).
+    - Downtown's "Open at 8 AM Monday through Thursday. Come in before work, or before 1 PM on your lunch break." is the client's own wording.
+    - The directions block ("Just west of downtown at West 5th and MoPac…", "…between 1618 Asian Fusion and the nail salon.") lives on `/forms` and `/personal-injury-forms`, not Pregnancy.
+    - Contractions are used throughout our copy (client request). Legal pages, the footer Medicaid disclosure, and clause-ending phrases ("if it is", "if you have it", "what it is") stay uncontracted.
+    - "Using insurance?" is bold only on Headaches, Hip, Herniated, Migraines, Neck, Tech Neck, Sciatica, Shoulder, Pregnancy, Adjustments and Digital X-ray. Lower Back Pain, New Patients and Spinal Decompression never had it bold.
+    - About credentials heading: "Board Certified and Leading West End since 2016." (capital L on purpose).
+    - Legal dates read Dec 7, 2026 until the launch date is set.
+    - Sciatica, Lower Back Pain and Herniated share a mobile hero image, and Insurance and New Patients share another; their desktop heroes differ. This predates the review and isn't in it.
+  - **FAQ schema is a hand-kept copy** of each page's visible FAQ (JSON-LD in page settings). Do report any question or answer in the schema that doesn't match the visible FAQ text; all 149 matched on 12-08.
 - **Already logged, don't re-report unless it got worse:** CTA band is about 110px shorter than Figma on desktop (held); the auto accident intro photo is low-res (no original available); the quote credit inside the "Why your lower back hurts after sitting" post body still reads "Casey Morgan, D.C." (with a comma); the telehealth link text on the hot tub page drops the old page's trailing slash; the forms widget's "Terms of consent" link is `#` (ReviewWave's, not ours).
+- **Re-verify these Dec 8 fixes still hold:**
+  - Pricing: no heading promises a price; New Patients says "What your first visit covers".
+  - The new Medicare FAQ answer, on the page and in the schema.
+  - Unique hero photos on Car Accident, the four car accident guides and West Austin.
+  - Gabby's photo is not cut off on Our Team at 1280, 1366 and 1440 wide.
+  - Phone shows as (512) 472-1116 on Privacy and Credentials.
+  - Terms has no Civil Code 1542 paragraph.
+  - Credentials says Florida "Registered" and gives the records street address.
+  - For Attorneys stat cards and footnote, and both Pregnancy callouts, animate in and finish fully visible.
+  - Footer gsap pin is `6924b11` or newer.
 - **Re-verify these were fixed (12-01):** home "Pain that won't let up" image on the right; home final CTA heading "Ready to figure out what's going on?"; home team link "Meet the team"; `/insurance` marketplace callout is just the orange bar (no tinted box); forms "Get Started" button in the site's orange, sentence case; doctor naming (full name first) on `/new-patients`, the auto accident hub, Car Accident Injury Symptoms and What Doctor to See; no "Casey Morgan, D.C." comma on the blog author block, `/resources` or `/our-team`.
 
 ## Pages and Figma frames
@@ -90,6 +117,7 @@ You are doing a thorough, **read-only** QA of the West End Chiropractic Webflow 
 | Credentials & Compliance | [/credentials-compliance](https://west-end-chiropractic-staging.webflow.io/credentials-compliance) | [Credentials & Compliance / Desktop](https://www.figma.com/design/Li5mNGvyQkweElAsK70gKw/WEC?node-id=16858-42907) |
 | Privacy Policy | [/privacy-policy](https://west-end-chiropractic-staging.webflow.io/privacy-policy) | [Privacy Policy / Desktop](https://www.figma.com/design/Li5mNGvyQkweElAsK70gKw/WEC?node-id=16858-43120) |
 | Terms and Conditions | [/terms-and-conditions](https://west-end-chiropractic-staging.webflow.io/terms-and-conditions) | [Terms and Conditions / Desktop](https://www.figma.com/design/Li5mNGvyQkweElAsK70gKw/WEC?node-id=16858-43801) |
+| For Attorneys | [/for-attorneys](https://west-end-chiropractic-staging.webflow.io/for-attorneys) | No frame: mockup PDF in `~/Downloads/For Attorneys/Desktop (Mockup).pdf` |
 | Hot Tub Prescriptions | [/online-hot-tub-prescriptions](https://west-end-chiropractic-staging.webflow.io/online-hot-tub-prescriptions) | [Hot Tub / Desktop](https://www.figma.com/design/Li5mNGvyQkweElAsK70gKw/WEC?node-id=16899-30196) (layout reference only, see rules above) |
 
 **Shared pieces to check once:**
