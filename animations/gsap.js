@@ -2302,29 +2302,46 @@ runWhenReady(() => {
         if (!charts.length) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        // Fraction (0-1) along a path of the point nearest to x,y.
-        function fractionNear(path, x, y) {
+        // getPointAtLength and getTotalLength cost ~0.3 ms each on these paths
+        // (1+ ms on a throttled phone); the old 800-sample scan blocked the main
+        // thread ~900 ms. Sample the path once, then refine each answer locally.
+        function pathSampler(path) {
             const total = path.getTotalLength();
-            let best = 0;
-            let bestDist = Infinity;
-            for (let i = 0; i <= 400; i += 1) {
-                const p = path.getPointAtLength((total * i) / 400);
-                const dist = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
-                if (dist < bestDist) {
-                    bestDist = dist;
-                    best = i / 400;
-                }
-            }
-            return best;
-        }
-
-        // Fraction (0-1) along a path where it first reaches y.
-        function fractionAtY(path, y) {
-            const total = path.getTotalLength();
-            for (let i = 0; i <= 400; i += 1) {
-                if (path.getPointAtLength((total * i) / 400).y >= y) return i / 400;
-            }
-            return 1;
+            const at = (f) => path.getPointAtLength(total * f);
+            const STEPS = 24;
+            const samples = [];
+            for (let i = 0; i <= STEPS; i += 1) samples.push(at(i / STEPS));
+            return {
+                // Fraction (0-1) of the point nearest to x,y: best sample, then a
+                // golden-section search inside its neighbouring steps.
+                near(x, y) {
+                    const dist = (p) => (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+                    let best = 0;
+                    samples.forEach((p, i) => { if (dist(p) < dist(samples[best])) best = i; });
+                    let lo = Math.max(0, best - 1) / STEPS;
+                    let hi = Math.min(STEPS, best + 1) / STEPS;
+                    for (let i = 0; i < 10; i += 1) {
+                        const m1 = lo + (hi - lo) * 0.382;
+                        const m2 = lo + (hi - lo) * 0.618;
+                        if (dist(at(m1)) < dist(at(m2))) hi = m2; else lo = m1;
+                    }
+                    return (lo + hi) / 2;
+                },
+                // Fraction (0-1) where the path first reaches y: first sample past
+                // it, then bisect inside that step.
+                atY(y) {
+                    const i = samples.findIndex((p) => p.y >= y);
+                    if (i < 0) return 1;
+                    if (i === 0) return 0;
+                    let lo = (i - 1) / STEPS;
+                    let hi = i / STEPS;
+                    for (let k = 0; k < 6; k += 1) {
+                        const mid = (lo + hi) / 2;
+                        if (at(mid).y >= y) hi = mid; else lo = mid;
+                    }
+                    return hi;
+                },
+            };
         }
 
         charts.forEach((root) => {
@@ -2347,12 +2364,14 @@ runWhenReady(() => {
             const labels = root.querySelectorAll(".rof-graph__label");
             if (!decline || !climb || !then || !arrow || !fallDot || !findDot || !zone) return;
 
-            const length = (path) => path.getTotalLength();
+            const lengths = new Map([decline, climb, then].map((path) => [path, path.getTotalLength()]));
+            const length = (path) => lengths.get(path);
             // Where the hollow dot ("fell off the horse") and the symptom-zone line
             // sit along the decline path, so the timing follows the drawing.
             const fall = decline.dataset.fall.split(",").map(Number);
-            const fractionFall = fractionNear(decline, fall[0], fall[1]);
-            const fractionZone = fractionAtY(decline, Number(decline.dataset.zoneY));
+            const declineSampler = pathSampler(decline);
+            const fractionFall = declineSampler.near(fall[0], fall[1]);
+            const fractionZone = declineSampler.atY(Number(decline.dataset.zoneY));
 
             // Lines start undrawn and hidden: a round cap on a zero-length dash
             // would otherwise leave a dot at the path's origin.
