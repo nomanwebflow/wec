@@ -967,6 +967,11 @@ runWhenReady(() => {
         // heroRoot-wide query would return every split heading's words
         // pooled together instead of just this call's own.
         if (!h2) return [];
+        // Page H1s stay as plain text: splitting re-renders the heading after
+        // the scripts load, and Chrome counts that as the page's Largest
+        // Contentful Paint (2.6 s on mobile instead of ~1.2 s). Returning no
+        // words leaves the H1 static; the rest of the hero still animates.
+        if (h2.tagName === "H1") return [];
         if (h2.dataset.split) return h2.querySelectorAll(".word-inner");
 
         // Screen readers get the original text (aria-label on headings, a hidden copy
